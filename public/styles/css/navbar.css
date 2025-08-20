@@ -1,0 +1,118 @@
+.header-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    transition: all .5s ease 0s;
+    padding-left: 3px;
+}
+
+header.header-sticky {
+    position: fixed;
+    background-color: var(--bg-blue);
+    top: 0;
+    left: 0;
+    box-shadow: 0px 5px 15px rgba(255, 255, 255, 0.8);
+}
+
+.header-area .site-title {
+    font-size: 16px;
+    line-height: 18px;
+    font-weight: 500;
+    width: 150px;
+    color: var(--color-yellow);
+}
+
+.header-area .logo img {
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+    object-position: top center;
+}
+
+.header-area nav {
+    min-height: 80px;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.header-area nav ul.nav-bar {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.header-area nav ul.nav-bar li a {
+    font-size: 20px;
+    line-height: 50px;
+    padding: 0 15px;
+}
+.header-area nav ul.nav-bar li:hover {
+    background-color: var(--color-yellow);
+    color: var(--txt-blue);
+}
+.header-area nav ul.nav-bar .active {
+    color: var(--color-yellow);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.header-area .btn-toggle-menu {
+    display: none;
+    z-index: 70;
+}
+
+.header-area .btn-toggle-menu i {
+    color: var(--txt-white);
+}
+
+@media screen and (max-width: 893px) {
+    .header-area .btn-toggle-menu {
+        display: block;
+    }
+    .header-area nav ul.nav-bar {
+        position: absolute;
+        flex-direction: column;
+        background-color: var(--bg-blue);
+        padding: 8px 0;
+        top: 60px;
+        right: -100%;
+        opacity: 0;
+        width: 250px;
+        z-index: 60;
+        transition: all 1.2s ease-in-out;
+        align-items: flex-start;
+    }
+    .header-area nav ul.nav-bar li {
+        width: 100%;
+    }
+    .header-area nav ul.nav-toggle {
+        right: 0%;
+        opacity: 0.8;
+    }
+}
+
+.back-to-top{
+    position: fixed;
+    right: 20px;
+    bottom: 40px;
+    width: 40px;
+    height: 40px;
+    line-height: 35px;
+    background-color: var(--color-yellow);
+    color: var(--txt-white);
+    font-size: 28px;
+    border-radius: 5px;
+    z-index: 99;
+    text-align: center;
+    transition: all 0.4s linear;
+    display: none;
+}
+.back-to-top:hover{
+    color: var(--txt-white);
+    background-color: var(--bg-blue);
+}
