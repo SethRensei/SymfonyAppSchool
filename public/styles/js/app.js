@@ -1,9 +1,9 @@
 $(document).ready(() => {
-    const nav_bar = $('.nav-bar'),
-        header = $('.header-area'),
+    const nav_bar = $(".nav-bar"),
+        header = $(".header-area"),
         toggle_menu = $("#menu");
-    toggle_menu.click(function (e) { 
-        nav_bar.toggleClass('nav-toggle');        
+    toggle_menu.click(function (e) {
+        nav_bar.toggleClass("nav-toggle");
     });
 
     $(window).on("scroll", function () {
@@ -19,6 +19,56 @@ $(document).ready(() => {
 
     $(".back-to-top").click(function () {
         $("html, body").animate({ scrollTop: 0 }, 800);
-        
     });
-})
+
+    // ADMIN
+    /* ========= Add Box Shadow in Header on Scroll ======== */
+    $(window).on("scroll", function () {
+        if ($(this).scrollTop() > 0) {
+            $(".header").css(
+                "box-shadow",
+                "0px 0px 30px 0px rgba(200, 208, 216, 0.30)"
+            );
+        } else {
+            $(".header").css("box-shadow", "none");
+        }
+    });
+
+    /* ========= sidebar toggle ======== */
+    const $sidebarNavWrapper = $(".sidebar-nav-wrapper");
+    const $mainWrapper = $(".main-wrapper");
+    const $menuToggleButton = $("#menu-toggle");
+    const $menuToggleButtonIcon = $("#menu-toggle i");
+    const $overlay = $(".overlay");
+
+    $menuToggleButton.on("click", function () {
+        $sidebarNavWrapper.toggleClass("active");
+        
+        $overlay.addClass("active");
+        $mainWrapper.toggleClass("active");
+
+        if ($(window).width() > 1200) {
+            if ($menuToggleButtonIcon.hasClass("fa-chevron-left")) {
+                $menuToggleButtonIcon
+                    .removeClass("fa-chevron-left")
+                    .addClass("fa-bars");
+            } else {
+                $menuToggleButtonIcon
+                    .removeClass("fa-bars")
+                    .addClass("fa-chevron-left");
+            }
+        } else {
+            if ($menuToggleButtonIcon.hasClass("fa-chevron-left")) {
+                $menuToggleButtonIcon
+                    .removeClass("fa-chevron-left")
+                    .addClass("fa-bars");
+            }
+        }
+    });
+
+    $overlay.on("click", function () {
+        $sidebarNavWrapper.removeClass("active");
+        $overlay.removeClass("active");
+        $mainWrapper.removeClass("active");
+    });
+});

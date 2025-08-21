@@ -12,7 +12,7 @@
     --bg-default: #d4d8df;
     --bg-blue: #004080;
     --bg-light-blue: #e6f0ff;
-    --txt-blue: #00d2ff;
+    --txt-blue: #30BAB3;
     --txt-blue-2: #003366;
     --txt-white: #ffffff;
     --color-yellow: #ffd25d;
@@ -48,8 +48,8 @@ img {
 /* MAIN/INDEX ---> HOME PAGE */
 section#hero {
     min-height: 100vh;
-    background: url("../../images/batiment.jpg") no-repeat;
-    background-position: top center;
+    background: url("../../images/sharon_schoolyard.jpg") no-repeat;
+    background-position: center;
     background-size: cover;
 }
 
@@ -120,7 +120,7 @@ div.page-title h1 {
     width: 100%;
     height: 380px;
     object-fit: cover;
-    object-position: top center;
+    object-position: center;
 }
 
 @media screen and (max-width: 520px) {

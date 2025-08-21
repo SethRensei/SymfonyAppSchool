@@ -28,7 +28,7 @@ header.header-sticky {
     width: 75px;
     height: 75px;
     object-fit: cover;
-    object-position: top center;
+    object-position: center;
 }
 
 .header-area nav {

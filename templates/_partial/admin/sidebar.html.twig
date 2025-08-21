@@ -1,0 +1,122 @@
+<aside class="sidebar-nav-wrapper">
+    <div class="navbar-logo">
+        <a href="{{ path('app_home') }}">
+            <img src="{{ asset('images/logo.png') }}" alt="logo"/>
+        </a>
+    </div>
+    <nav class="sidebar-nav">
+        <ul>
+            <li class="nav-item">
+                <a href="{{ path('admin_home') }}">
+                    <span class="icon"><i class="fas fa-table"></i></span>
+                    <span class="text">Tableaux de bord</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#">
+                    <span class="icon"><i class="fas fa-money-bill-1"></i></span>
+                    <span class="text">Finances</span>
+                </a>
+            </li>
+            <span class="divider"><hr/></span>
+            <li class="nav-item nav-item-has-children">
+                <a href="#0" class="collapsed" data-bs-toggle="collapse" data-bs-target="#ddmenu_2" aria-controls="ddmenu_2" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="icon"><i class="fas fa-users"></i></span>
+                    <span class="text">Elèves</span>
+                </a>
+                <ul id="ddmenu_2" class="collapse dropdown-nav">
+                    <li>
+                        <a href="#">Inscription</a>
+                    </li>
+                    <li>
+                        <a href="#">Liste des élèves</a>
+                    </li>
+                    <li>
+                        <a href="#">Liste des démissions</a>
+                    </li>
+                    <li>
+                        <a href="#">Parents d'élèves</a>
+                    </li>
+                </ul>
+            </li>
+            <li class="nav-item nav-item-has-children">
+                <a href="#0" class="collapsed" data-bs-toggle="collapse" data-bs-target="#ddmenu_3" aria-controls="ddmenu_3" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="icon"><i class="fas fa-user-tie"></i></span>
+                    <span class="text">Personnel</span>
+                </a>
+                <ul id="ddmenu_3" class="collapse dropdown-nav">
+                    <li>
+                        <a href="#">Ajouter personnel</a>
+                    </li>
+                    <li>
+                        <a href="#">Liste du personnel</a>
+                    </li>
+                    <li>
+                        <a href="#">Démissions</a>
+                    </li>
+                    <li>
+                        <a href="#">Gestion Rubriques</a>
+                    </li>
+                    <li>
+                        <a href="#">Gestion Fonctions</a>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">Acomptes</a>
+                    </li>
+                </ul>
+            </li>
+            <li class="nav-item nav-item-has-children">
+                <a href="#0" class="collapsed" data-bs-toggle="collapse" data-bs-target="#ddmenu_4" aria-controls="ddmenu_4" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="icon"><i class="fas fa-message"></i></span>
+                    <span class="text">Messages</span>
+                </a>
+                <ul id="ddmenu_4" class="collapse dropdown-nav">
+                    <li>
+                        <a href="#">Envoyer Messages</a>
+                    </li>
+                    <li>
+                        <a href="#">Messages Envoyés</a>
+                    </li>
+                    <li>
+                        <a href="#">Modèles Messages</a>
+                    </li>
+                </ul>
+            </li>
+            <li class="nav-item nav-item-has-children">
+                <a href="#" class="collapsed" data-bs-toggle="collapse" data-bs-target="#ddmenu_5" aria-controls="ddmenu_5" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="icon"><i class="fas fa-school-circle-check"></i></span>
+                    <span class="text">Classes</span>
+                    <ul id="ddmenu_5" class="collapse dropdown-nav">
+                        <li>
+                            <a href="#">Ajouter classe</a>
+                        </li>
+                        <li>
+                            <a href="#">Liste des classes</a>
+                        </li>
+                        <li>
+                            <a href="#">Matières</a>
+                        </li>
+                        <li>
+                            <a href="#">Matières - Classes</a>
+                        </li>
+                    </ul>
+                </a>
+            </li>
+            <span class="divider"><hr/></span>
+            <li class="nav-item">
+                <a href="#">
+                    <span class="icon"><i class="fas fa-file"></i></span>
+                    <span class="text">Bulletins</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#">
+                    <span class="icon"><i class="fas fa-chart-line"></i></span>
+                    <span class="text">Rapports</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</aside>
+<div class="overlay"></div>
