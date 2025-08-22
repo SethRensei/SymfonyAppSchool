@@ -5,8 +5,11 @@ namespace App\Entity;
 use App\Enum\{Category, Cycle};
 use App\Repository\ClasseRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: ClasseRepository::class)]
+#[UniqueEntity(fields: ['name'], message: 'Cette classe existe déjà.')]
 class Classe
 {
     #[ORM\Id]
@@ -15,6 +18,8 @@ class Classe
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'Ce champ ne doit pas être vide.')]
+    #[Assert\Length(min: 2, max: 100, minMessage: 'Le nom de la classe doit contenir au moins {{ limit }} caractères.', maxMessage: 'Le nom de la classe ne peut pas dépasser {{ limit }} caractères.')]
     private ?string $name = null;
 
     #[ORM\Column(enumType: Cycle::class)]
@@ -33,7 +38,7 @@ class Classe
         return $this->name;
     }
 
-    public function setName(string $name): static
+    public function setName(?string $name): static
     {
         $this->name = $name;
 
@@ -45,7 +50,7 @@ class Classe
         return $this->cycle;
     }
 
-    public function setCycle(Cycle $cycle): static
+    public function setCycle(?Cycle $cycle): static
     {
         $this->cycle = $cycle;
 
@@ -57,7 +62,7 @@ class Classe
         return $this->category;
     }
 
-    public function setCategory(Category $category): static
+    public function setCategory(?Category $category): static
     {
         $this->category = $category;
 

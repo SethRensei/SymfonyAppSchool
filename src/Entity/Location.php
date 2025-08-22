@@ -17,12 +17,12 @@ class Location
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
-    #[Assert\NotBlank(message: 'Le nom de lieu ne peut pas être vide.')]
+    #[Assert\NotBlank(message: 'Ce champ ne doit pas être vide.')]
     #[Assert\Length(min: 2, max: 100, minMessage: 'Le nom de lieu doit contenir au moins {{ limit }} caractères.', maxMessage: 'Le nom de lieu ne peut pas dépasser {{ limit }} caractères.')]
     private ?string $name = null;
 
     #[ORM\Column(length: 255)]
-    #[Assert\NotBlank(message: 'L\'adresse ne peut pas être vide.')]
+    #[Assert\NotBlank(message: 'Ce champ ne doit pas être vide.')]
     #[Assert\Length(min: 5, max: 255, minMessage: 'L\'adresse doit contenir au moins {{ limit }} caractères.', maxMessage: 'L\'adresse ne peut pas dépasser {{ limit }} caractères.')]
     private ?string $address = null;
 
@@ -44,7 +44,7 @@ class Location
         return $this->name;
     }
 
-    public function setName(string $name): static
+    public function setName(?string $name): static
     {
         $this->name = $name;
 
@@ -56,7 +56,7 @@ class Location
         return $this->address;
     }
 
-    public function setAddress(string $address): static
+    public function setAddress(?string $address): static
     {
         $this->address = $address;
 
@@ -68,7 +68,7 @@ class Location
         return $this->created_at;
     }
 
-    public function setCreatedAt(\DateTimeImmutable $created_at): static
+    public function setCreatedAt(?\DateTimeImmutable $created_at): static
     {
         $this->created_at = $created_at;
 

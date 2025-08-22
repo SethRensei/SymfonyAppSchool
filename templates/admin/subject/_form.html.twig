@@ -1,0 +1,12 @@
+{{ form_start(form, {
+        attr: { 'class': 'row gap-x-3 fs-4' }
+    }) }}
+    <div class="col-9">
+        <label for="{{ field_id(form.name) }}" class="form-label">{{ field_label(form.name) }}</label>
+        {{ form_widget(form.name) }}
+        {{ form_errors(form.name, { attr: {'class': 'mt-2'} }) }}
+    </div>
+    <div class="col-3 align-self-end">
+        <button type="submit" class="btn btn-outline-success">{{ button_label|default('Enregistrer') }}</button>
+    </div>
+{{ form_end(form) }}

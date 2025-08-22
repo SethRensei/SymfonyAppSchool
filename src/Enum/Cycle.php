@@ -4,8 +4,8 @@ namespace App\Enum;
 
 enum Cycle : string
 {
-    case MATERNEL = 'maternelle';
-    case PRIMAIRE = 'primaire';
-    case COLLEGE = 'college';
-    case LYCEE = 'lycee';
+    case KINDERGARTEN = 'Maternelle';
+    case ELEMENTARY_SCHOOL = 'Primaire';
+    case MIDDLE_SCHOOL = 'Collège';
+    case HIGH_SCHOOL = 'Lycée';
 }

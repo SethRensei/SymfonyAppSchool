@@ -1,6 +1,4 @@
-*,
-::before,
-::after {
+*, ::before, ::after {
     margin: 0;
     padding: 0;
     outline: none;
@@ -18,15 +16,14 @@
     --color-yellow: #ffd25d;
 }
 
-html,
-body {
+html, body {
     scroll-behavior: smooth;
-    letter-spacing: 1.33px;
     overflow-x: hidden;
 }
 
 body {
     min-height: 100vh;
+    letter-spacing: 1.33px;
     color: var(--txt-white);
     background-color: var(--bg-default);
 }
@@ -49,7 +46,7 @@ img {
 section#hero {
     min-height: 100vh;
     background: url("../../images/sharon_schoolyard.jpg") no-repeat;
-    background-position: center;
+    background-position: center center;
     background-size: cover;
 }
 

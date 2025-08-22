@@ -5,6 +5,8 @@
 /config/secrets/prod/prod.decrypt.private.php
 /public/bundles/
 /public/images/
+/public/styles/bootstrap/
+/public/styles/fontawesome/
 /var/
 /vendor/
 ###< symfony/framework-bundle ###

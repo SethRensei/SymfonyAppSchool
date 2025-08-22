@@ -1,0 +1,32 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Modification de classe | Sharon School - Admin{% endblock %}
+
+{% block body %}
+    {{ include('_partial/admin/headSection.html.twig', 
+        {
+            'title': 'Modifier une classe',
+            'prevPages': [
+                {'url': path('admin_home'), 'title': 'Tableaux'},
+                {'url': path('admin_classe'), 'title': 'Classes'}
+            ],
+            'currentPage': 'edit'
+        }
+    ) }}
+
+    {{ form_start(form, { 'attr': { 'class': 'row justify-content-center mt-3' } }) }}
+        <div class="col-9 mb-3">
+            {{ form_row(form.name, { 'label': 'Nom de la classe' }) }}
+        </div>
+        <div class="col-4 mb-3">
+            {{ form_row(form.cycle, { 'label': 'Cycle' }) }}
+        </div>
+        <div class="col-5 mb-3">
+            {{ form_row(form.category, { 'label': 'Catégorie' }) }}
+        </div>
+        <div class="col-6">
+            <button type="submit" class="btn btn-outline-success">Valider</button>
+        </div>
+    {{ form_end(form) }}
+
+{% endblock %}

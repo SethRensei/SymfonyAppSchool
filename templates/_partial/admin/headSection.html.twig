@@ -1,0 +1,28 @@
+<div class="title-wrapper pt-2 pe-4">
+    <div class="row align-items-center">
+        <div class="col-md-6">
+        <div class="title">
+            <h2>{{ title }}</h2>
+        </div>
+        </div>
+        <!-- end col -->
+        <div class="col-md-6">
+        <div class="breadcrumb-wrapper">
+            <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                {% if prevPages is defined %}
+                {% for item in prevPages %}
+                    <li class="breadcrumb-item">
+                        <a href="{{ item.url }}">{{ item.title }}</a>
+                    </li>
+                {% endfor %}
+                {% endif %}
+                <li class="breadcrumb-item active" aria-current="page">{{ currentPage }}</li>
+            </ol>
+            </nav>
+        </div>
+        </div>
+        <!-- end col -->
+    </div>
+    <!-- end row -->
+    </div>

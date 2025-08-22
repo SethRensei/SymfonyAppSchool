@@ -1,0 +1,66 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Classes Accueil | Sharon School - Admin{% endblock %}
+
+{% set category_colors = {
+    'Classe d\'examen': 'bg-secondary',
+    'Classe de passage': 'bg-success'
+} %}
+{% set cycle_colors = {
+    'Maternelle': 'bg-primary',
+    'Collège': 'bg-secondary',
+    'Primaire': 'bg-info',
+    'Lycée': 'bg-success'
+} %}
+
+{% block body %}
+<div class="mb-5">
+        <h4 class="mb-3">Ajouter une classe</h4>
+        {{ include("admin/classe/_form.html.twig") }}
+    </div>
+    {{ include('_partial/flash_messages.html.twig') }}
+    <h3 class="mb-4">Liste des classes</h3>
+
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">#Id</th>
+                    <th scope="col">Nom</th>
+                    <th scope="col">Cycle</th>
+                    <th scope="col">Categorie</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for classe in classes %}
+                <tr>
+                    <td scope="row">#{{ classe.id }}</td>
+                    <td>{{ classe.name }}</td>
+                    <td>
+                        <span class="badge rounded-pill {{ cycle_colors[classe.cycle.value]|default('bg-primary') }}">
+                            {{ classe.cycle.value }}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge rounded-pill {{ category_colors[classe.category.value]|default('bg-primary') }}">
+                            {{ classe.category.value }}
+                        </span>
+                    </td>
+                    <td>
+                        <a href="{{ path('admin_classe_edit', {'id': classe.id}) }}" class="btn btn-sm btn-outline-primary">edit</a>
+                        <form class="d-inline" method="post" action="{{ path('admin_classe_delete', {'id': classe.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet élément ?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ classe.id) }}">
+                            <button class="btn d-inline"><i class="fas fa-trash text-danger"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5" class="text-center fs-3">no records found</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

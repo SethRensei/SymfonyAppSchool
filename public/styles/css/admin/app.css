@@ -1,6 +1,4 @@
-*,
-::before,
-::after {
+*, ::before, ::after {
     margin: 0;
     padding: 0;
     outline: none;
@@ -18,17 +16,22 @@
     --color-yellow: #ffd25d;
 }
 
-html,
-body {
+html, body {
     scroll-behavior: smooth;
-    letter-spacing: 1.33px;
     overflow-x: hidden;
 }
 
 body {
     min-height: 100vh;
+    letter-spacing: 1.33px;
     color: var(--txt-white);
     background-color: var(--bg-default);
+}
+
+ul, ol {
+    margin: 0px;
+    padding: 0px;
+    list-style: none;
 }
 
 body a {
@@ -45,11 +48,21 @@ img {
     color: var(--txt-blue-2);
 }
 
+.p-text {
+    font-size: 0.9em;
+}
+
+@media only screen and (min-width: 480px) {
+    .p-text {
+        font-size: 2.4vmin;
+    }
+}
+
 .main-wrapper {
     transition: all 0.3s ease-out 0s;
     margin-left: 240px;
     min-height: 100vh;
-    padding-bottom: 85px;
+    padding-bottom: 15px;
     position: relative;
 }
 .main-wrapper.active {
@@ -67,3 +80,32 @@ img {
         padding-bottom: 110px;
     }
 }
+
+.title-wrapper .breadcrumb-wrapper, .title-wrapper .title {
+    margin-bottom: 30px;
+}
+@media (max-width: 767px) {
+    .title-wrapper .breadcrumb-wrapper, .title-wrapper .title {
+        margin-bottom: 10px;
+    }
+}
+
+.breadcrumb-wrapper {
+    display: flex;
+    justify-content: flex-end;
+}
+@media (max-width: 767px) {
+    .breadcrumb-wrapper {
+        justify-content: flex-start;
+    }
+}
+.breadcrumb-wrapper .breadcrumb li {
+    font-size: 18px;
+}
+.breadcrumb-wrapper .breadcrumb li a:hover {
+    padding: 3px 8px;
+    color: var(--txt-white);
+}
+ .breadcrumb-wrapper .breadcrumb li.active {
+    color: #198754;
+ }
