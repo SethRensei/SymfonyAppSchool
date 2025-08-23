@@ -1,0 +1,18 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}New Sections{% endblock %}
+
+{% block body %}
+    {{ include('_partial/admin/headSection.html.twig', 
+        {
+            'title': 'Ajout de Rubrique',
+            'prevPages': [
+                {'url': path('admin_home'), 'title': 'Tableaux'},
+                {'url': path('admin_sections'), 'title': 'Rubriques'}
+            ],
+            'currentPage': 'Ajout'
+        }
+    ) }}
+
+    {{ include('admin/sections/_form.html.twig') }}
+{% endblock %}

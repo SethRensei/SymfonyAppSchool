@@ -1,0 +1,14 @@
+{{ form_start(form, {'attr': {'class': 'row gap-2 mt-3 fs-4 align-items-center justify-content-center'}}) }}
+    <div class="col-4">
+        {{ form_row(form.name) }}
+    </div>
+    <div class="col-4">
+        {{ form_row(form.type) }}
+    </div>
+    <div class="col-8">
+        {{ form_row(form.description) }}
+    </div>
+    <div class="col-8">
+        <button class="btn btn-outline-success">{{ button_label|default('Enregistrer') }}</button>
+    </div>
+{{ form_end(form) }}

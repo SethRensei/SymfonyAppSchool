@@ -1,0 +1,60 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Fonctions du personnel | Sharon School - Admin{% endblock %}
+
+{% block body %}
+    <div class="mb-5">
+        <h4 class="mb-3">Ajouter une fonction</h4>
+        {{ include("admin/staff_roles/_form.html.twig") }}
+    </div>
+    {{ include('_partial/flash_messages.html.twig') }}
+    <h3 class="mb-4">Fonctions du personnel</h3>
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">#Id</th>
+                    <th scope="col">Fonction P</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="align-middle">
+            {% for st_r in staffRoles %}
+                <tr>
+                    <td scope="row">#{{ st_r.id }}</td>
+                    <td>{{ st_r.name|upper }}</td>
+                    <td>{{ st_r.description|capitalize|u.truncate(25, '…', true) }}</td>
+                    <td>{{ st_r.createdAt ? st_r.createdAt|date('d/m/Y H:i:s') : '' }}</td>
+                    <td>
+                        <button type="button" class="btn btn-link" data-bs-toggle="modal" data-bs-target="#mod-{{ st_r.id }}">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <a href="{{ path('admin_staffr_edit', {'id': st_r.id}) }}"><i class="fas fa-edit"></i></a>
+                        <form class="d-inline" method="post" action="{{ path('admin_staffr_delete', {'id': st_r.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet élément ?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ st_r.id) }}">
+                            <button class="btn d-inline"><i class="fas fa-trash text-danger"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5" class="text-center fs-4">no records found</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="col-12">
+        {% for item in staffRoles %}
+            {{ include('_partial/admin/modal.html.twig', {
+                'target': 'mod-' ~ item.id,
+                'modalTitle': 'Fonction : ' ~ item.name|upper,
+                'modalBody': '<p class="mb-2 fs-5">' ~ item.description|capitalize
+            }) }}
+        {% endfor %}
+    </div>
+
+{% endblock %}

@@ -32,18 +32,18 @@
                     <th scope="col">Actions</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody class="align-middle">
             {% for classe in classes %}
                 <tr>
                     <td scope="row">#{{ classe.id }}</td>
                     <td>{{ classe.name }}</td>
                     <td>
-                        <span class="badge rounded-pill {{ cycle_colors[classe.cycle.value]|default('bg-primary') }}">
+                        <span class="badge p-2 {{ cycle_colors[classe.cycle.value]|default('bg-primary') }}">
                             {{ classe.cycle.value }}
                         </span>
                     </td>
                     <td>
-                        <span class="badge rounded-pill {{ category_colors[classe.category.value]|default('bg-primary') }}">
+                        <span class="badge p-2 {{ category_colors[classe.category.value]|default('bg-primary') }}">
                             {{ classe.category.value }}
                         </span>
                     </td>

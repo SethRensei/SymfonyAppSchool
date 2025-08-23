@@ -1,0 +1,18 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Edit StaffRoles{% endblock %}
+
+{% block body %}
+    {{ include('_partial/admin/headSection.html.twig', 
+        {
+            'title': 'Modification Fonction Personnel',
+            'prevPages': [
+                {'url': path('admin_home'), 'title': 'Tableaux'},
+                {'url': path('admin_staffr'), 'title': 'Fonctions'}
+            ],
+            'currentPage': 'Modification'
+        }
+    ) }}
+
+    {{ include('admin/staff_roles/_form.html.twig', {'button_label': 'Update'}) }}
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Nos Rubriques | Sharon School - Admin{% endblock %}
+
+{% set type_colors = {
+    'GAIN': 'bg-primary',
+    'Collège': 'bg-secondary',
+    'Primaire': 'bg-info',
+    'Lycée': 'bg-success'
+} %}
+
+{% block body %}
+    {{ include('_partial/flash_messages.html.twig') }}
+    <div class="mt-5 mb-4">
+        <a href="{{ path('admin_sections_new') }}" class="p-2 fs-5 bg-primary text-white rounded-3"><i class="fas fa-plus"></i> Rubrique</a>
+    </div>
+    <h3 class="mb-4">Nos rubriques</h3>
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">#Ordre</th>
+                    <th scope="col">Rubrique</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="align-middle">
+            {% for section in sections %}
+                <tr>
+                    <td scope="row">#{{ section.id }}</td>
+                    <td>{{ section.name|upper }}</td>
+                    <td>{{ section.description|capitalize|u.truncate(25, '…', true) }}</td>
+                    <td>
+                        <span class="p-2 badge {{ type_colors[section.type.name] }}">{{ section.type.value }}</span>
+                    </td>
+                    <td>{{ section.createdAt ? section.createdAt|date('d/m/Y H:i:s') : '' }}</td>
+                    <td>
+                        <button type="button" class="btn btn-link" data-bs-toggle="modal" data-bs-target="#mod-{{ section.id }}">
+                            <i class="fas fa-eye"></i>
+                        </button>                            
+                        <a href="{{ path('admin_sections_edit', {'id': section.id}) }}"><i class="fas fa-edit"></i></a>
+                        <form class="d-inline" method="post" action="{{ path('admin_sections_delete', {'id': section.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet élément ?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ section.id) }}">
+                            <button class="btn d-inline"><i class="fas fa-trash text-danger"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="6" class="text-center fs-4">no records found</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="md-2">
+        {% for item in sections %}
+            {{ include('_partial/admin/modal.html.twig', {
+                'target': 'mod-' ~ item.id,
+                'modalTitle': 'Rubrique : ' ~ item.name|upper,
+                'modalBody': '<p class="mb-2 fs-5">' ~ item.description ~ '</p><br> 
+                    Type: <span class="badge bg-secondary p-2">' ~
+                 item.type.value ~ '</span>'
+            }) }}
+        {% endfor %}
+    </div>
+{% endblock %}
