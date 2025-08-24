@@ -1,0 +1,18 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Edit Staff{% endblock %}
+
+{% block body %}
+    {{ include('_partial/admin/headSection.html.twig', 
+        {
+            'title': 'Modifier un personnel',
+            'prevPages': [
+                {'url': path('admin_home'), 'title': 'Tableaux'},
+                {'url': path('admin_staff'), 'title': 'Liste Personnel'}
+            ],
+            'currentPage': 'Modification'
+        }
+    ) }}
+
+    {{ include('admin/staff/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
+{% endblock %}

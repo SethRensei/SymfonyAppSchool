@@ -1,0 +1,18 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}New Staff{% endblock %}
+
+{% block body %}
+    {{ include('_partial/admin/headSection.html.twig', 
+        {
+            'title': 'Ajouter un personnel ',
+            'prevPages': [
+                {'url': path('admin_home'), 'title': 'Tableaux'},
+                {'url': path('admin_staff'), 'title': 'Liste Personnel'}
+            ],
+            'currentPage': 'Ajout'
+        }
+    ) }}
+
+    {{ include('admin/staff/_form.html.twig') }}
+{% endblock %}

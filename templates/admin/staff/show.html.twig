@@ -1,0 +1,102 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Staff{% endblock %}
+
+{% block body %}
+    <h1>Staff</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ staff.id }}</td>
+            </tr>
+            <tr>
+                <th>Lastname</th>
+                <td>{{ staff.lastname }}</td>
+            </tr>
+            <tr>
+                <th>Firstname</th>
+                <td>{{ staff.firstname }}</td>
+            </tr>
+            <tr>
+                <th>Photo</th>
+                <td>{{ staff.photo }}</td>
+            </tr>
+            <tr>
+                <th>Birthday</th>
+                <td>{{ staff.birthday ? staff.birthday|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Birthplace</th>
+                <td>{{ staff.birthplace }}</td>
+            </tr>
+            <tr>
+                <th>Gender</th>
+                <td>{{ staff.gender }}</td>
+            </tr>
+            <tr>
+                <th>Nationality</th>
+                <td>{{ staff.nationality }}</td>
+            </tr>
+            <tr>
+                <th>Address</th>
+                <td>{{ staff.address }}</td>
+            </tr>
+            <tr>
+                <th>Phone_number_1</th>
+                <td>{{ staff.phoneNumber1 }}</td>
+            </tr>
+            <tr>
+                <th>Phone_number_2</th>
+                <td>{{ staff.phoneNumber2 }}</td>
+            </tr>
+            <tr>
+                <th>Email</th>
+                <td>{{ staff.email }}</td>
+            </tr>
+            <tr>
+                <th>Marital_status</th>
+                <td>{{ staff.maritalStatus }}</td>
+            </tr>
+            <tr>
+                <th>Emc_name</th>
+                <td>{{ staff.emcName }}</td>
+            </tr>
+            <tr>
+                <th>Emc_phone</th>
+                <td>{{ staff.emcPhone }}</td>
+            </tr>
+            <tr>
+                <th>Bank_name</th>
+                <td>{{ staff.bankName }}</td>
+            </tr>
+            <tr>
+                <th>Bank_account</th>
+                <td>{{ staff.bankAccount }}</td>
+            </tr>
+            <tr>
+                <th>Bank_RIB</th>
+                <td>{{ staff.bankRIB }}</td>
+            </tr>
+            <tr>
+                <th>Hiring_date</th>
+                <td>{{ staff.hiringDate ? staff.hiringDate|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Created_at</th>
+                <td>{{ staff.createdAt ? staff.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Updated_at</th>
+                <td>{{ staff.updatedAt ? staff.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('admin_staff') }}">back to list</a>
+
+    <a href="{{ path('admin_staff_edit', {'id': staff.id}) }}">edit</a>
+
+    {{ include('admin/staff/_delete_form.html.twig') }}
+{% endblock %}

@@ -4,6 +4,8 @@ namespace App\Entity;
 
 use App\Enum\SectionType;
 use App\Repository\SectionsRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
@@ -33,9 +35,16 @@ class Sections
     #[ORM\Column]
     private ?\DateTimeImmutable $created_at = null;
 
+    /**
+     * @var Collection<int, StaffSections>
+     */
+    #[ORM\OneToMany(targetEntity: StaffSections::class, mappedBy: 'section', orphanRemoval: true)]
+    private Collection $staffSections;
+
     public function __construct()
     {
         $this->created_at = new \DateTimeImmutable();
+        $this->staffSections = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -84,6 +93,36 @@ class Sections
     public function setCreatedAt(?\DateTimeImmutable $created_at): static
     {
         $this->created_at = $created_at;
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, StaffSections>
+     */
+    public function getStaffSections(): Collection
+    {
+        return $this->staffSections;
+    }
+
+    public function addStaffSection(StaffSections $staffSection): static
+    {
+        if (!$this->staffSections->contains($staffSection)) {
+            $this->staffSections->add($staffSection);
+            $staffSection->setSection($this);
+        }
+
+        return $this;
+    }
+
+    public function removeStaffSection(StaffSections $staffSection): static
+    {
+        if ($this->staffSections->removeElement($staffSection)) {
+            // set the owning side to null (unless already changed)
+            if ($staffSection->getSection() === $this) {
+                $staffSection->setSection(null);
+            }
+        }
+
         return $this;
     }
 }

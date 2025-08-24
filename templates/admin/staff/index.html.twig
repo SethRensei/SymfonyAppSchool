@@ -1,0 +1,53 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Staff index{% endblock %}
+
+{% block body %}
+
+    {{ include('_partial/flash_messages.html.twig') }}
+    <div class="mt-5 mb-4 fs-5 d-flex justify-content-between align-items-center">
+        <a href="{{ path('admin_staff_new') }}" class="p-2 bg-primary text-white rounded-3"><i class="fas fa-plus"></i> Personnel</a>
+        <p class="mb-0 me-3">Total: {{ staff|length }}</p>
+    </div>
+    <h3 class="mb-4">Notre personnel</h3>
+
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Nom & Prénom</th>
+                    <th>Sexe</th>
+                    <th>Nationalité</th>
+                    <th>Téléphone</th>
+                    <th>Adresse</th>
+                    <th>actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for staff in staff %}
+                <tr>
+                    <td>{{ staff.id }}</td>
+                    <td>{{ staff.lastname }} {{ staff.firstname }}</td>
+                    <td>{{ staff.gender.value }}</td>
+                    <td>{{ staff.nationality }}</td>
+                    <td>{{ staff.phoneNumber1 }} / {{ staff.phoneNumber2 }}</td>
+                    <td>{{ staff.address }}</td>
+                    <td>
+                        <a href="{{ path('admin_staff_show', {'id': staff.id}) }}" class="btn btn-link"><i class="fas fa-eye"></i></a>
+                        <a href="{{ path('admin_staff_edit', {'id': staff.id}) }}"><i class="fas fa-edit"></i></a>
+                        <form class="d-inline" method="post" action="{{ path('admin_staff_delete', {'id': staff.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet élément ?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ staff.id) }}">
+                            <button class="btn d-inline"><i class="fas fa-trash text-danger"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="7" class="text-center fs-4">no records found</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

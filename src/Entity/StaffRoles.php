@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\StaffRolesRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -28,9 +30,16 @@ class StaffRoles
     #[ORM\Column]
     private ?\DateTimeImmutable $created_at = null;
 
+    /**
+     * @var Collection<int, StaffAndRoles>
+     */
+    #[ORM\OneToMany(targetEntity: StaffAndRoles::class, mappedBy: 'roles', orphanRemoval: true)]
+    private Collection $staffAndRoles;
+
     public function __construct()
     {
         $this->created_at = new \DateTimeImmutable();
+        $this->staffAndRoles = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -68,6 +77,36 @@ class StaffRoles
     public function setCreatedAt(?\DateTimeImmutable $created_at): static
     {
         $this->created_at = $created_at;
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, StaffAndRoles>
+     */
+    public function getStaffAndRoles(): Collection
+    {
+        return $this->staffAndRoles;
+    }
+
+    public function addStaffAndRole(StaffAndRoles $staffAndRole): static
+    {
+        if (!$this->staffAndRoles->contains($staffAndRole)) {
+            $this->staffAndRoles->add($staffAndRole);
+            $staffAndRole->setRoles($this);
+        }
+
+        return $this;
+    }
+
+    public function removeStaffAndRole(StaffAndRoles $staffAndRole): static
+    {
+        if ($this->staffAndRoles->removeElement($staffAndRole)) {
+            // set the owning side to null (unless already changed)
+            if ($staffAndRole->getRoles() === $this) {
+                $staffAndRole->setRoles(null);
+            }
+        }
+
         return $this;
     }
 }
