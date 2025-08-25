@@ -1,0 +1,49 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}ParentStudent index{% endblock %}
+
+{% block body %}
+    <h1>ParentStudent index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Lastname</th>
+                <th>Firstname</th>
+                <th>Address</th>
+                <th>Phone_number</th>
+                <th>Email</th>
+                <th>Profession</th>
+                <th>Emergency_contact</th>
+                <th>Created_at</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for parent_student in parent_students %}
+            <tr>
+                <td>{{ parent_student.id }}</td>
+                <td>{{ parent_student.lastname }}</td>
+                <td>{{ parent_student.firstname }}</td>
+                <td>{{ parent_student.address }}</td>
+                <td>{{ parent_student.phoneNumber }}</td>
+                <td>{{ parent_student.email }}</td>
+                <td>{{ parent_student.profession }}</td>
+                <td>{{ parent_student.emergencyContact }}</td>
+                <td>{{ parent_student.createdAt ? parent_student.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+                <td>
+                    <a href="{{ path('admin_parent_show', {'id': parent_student.id}) }}">show</a>
+                    <a href="{{ path('admin_parent_edit', {'id': parent_student.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="10">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('admin_parent_new') }}">Create new</a>
+{% endblock %}

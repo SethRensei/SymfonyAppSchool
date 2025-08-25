@@ -15,6 +15,9 @@ use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
 #[ORM\Entity(repositoryClass: StaffRepository::class)]
 #[UniqueEntity(fields: ['lastname', 'firstname'], message: 'Il existe déjà un membre du personnel avec ce nom et ce prénom.')]
+#[UniqueEntity(fields: ['email'], message: 'Cet email existe déjà.')]
+#[UniqueEntity(fields: ['phone_number_1'], message: 'Ce numéro de téléphone existe déjà.')]
+#[UniqueEntity(fields: ['phone_number_2'], message: 'Ce numéro de téléphone existe déjà.')]
 #[Vich\Uploadable]
 class Staff
 {
@@ -25,10 +28,12 @@ class Staff
 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank(message: 'Ce champ ne doit pas être vide.')]
+    #[Assert\Length(max: 120, maxMessage: 'Le nom ne peut pas dépasser {{ limit }} caractères.')]
     private ?string $lastname = null;
 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank(message: 'Ce champ ne doit pas être vide.')]
+    #[Assert\Length(max: 100, maxMessage: 'Le prénom ne peut pas dépasser {{ limit }} caractères.')]
     private ?string $firstname = null;
 
     #[Vich\UploadableField(mapping: 'staff_images', fileNameProperty: 'photo')]
@@ -58,16 +63,28 @@ class Staff
 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank(message: 'Ce champ ne doit pas être vide.')]
+    #[Assert\Length(max: 200, maxMessage: 'L\'adresse ne peut pas dépasser {{ limit }} caractères.')]
     private ?string $address = null;
 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank(message: 'Ce champ ne doit pas être vide.')]
+    #[Assert\Length(max: 20, maxMessage: 'Le numéro de téléphone ne peut pas dépasser {{ limit }} caractères.')]
+    #[Assert\Regex(
+        pattern: '/^(?:\+)?[0-9 ]+$/',
+        message: 'Format de numéro incorrect.'
+    )]
     private ?string $phone_number_1 = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\Length(max: 20, maxMessage: 'Le numéro de téléphone ne peut pas dépasser {{ limit }} caractères.')]
+    #[Assert\Regex(
+        pattern: '/^(?:\+)?[0-9 ]+$/',
+        message: 'Format de numéro incorrect.'
+    )]
     private ?string $phone_number_2 = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\Email(message: 'L\'adresse email n\'est pas valide.')]
     private ?string $email = null;
 
     #[ORM\Column(length: 255, nullable: true)]

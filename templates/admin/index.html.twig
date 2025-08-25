@@ -2,6 +2,12 @@
 {% block title %}Administration | Sharon School{% endblock %}
 
 {% block body %}
+    <div class="d-flex justify-content-end my-4">
+        <a href="{{ path('admin_schoolyear_new') }}" class="btn btn-outline-primary">
+            Nouvelle Année
+        </a>
+    </div>
+    {{ include('_partial/flash_messages.html.twig') }}
     <div class="container-xl mt-5">
         <h1>Welcome to the Administration Panel</h1>
         <p>Manage your school efficiently with our admin tools.</p>
