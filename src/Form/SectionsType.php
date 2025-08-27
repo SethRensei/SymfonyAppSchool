@@ -17,7 +17,7 @@ class SectionsType extends AbstractType
     {
         $builder
             ->add('name', TextType::class, [
-                'label' => 'Nom',
+                'label' => 'Nom *',
                 'required' => false,
                 'attr' => [
                     'class' => 'form-control',
@@ -34,6 +34,7 @@ class SectionsType extends AbstractType
                 ]
             ])
             ->add('type', ChoiceType::class, [
+                'label' => 'Type *',
                 'choices' => SectionType::cases(),
                 'choice_label' => fn(?SectionType $type) => $type?->value,
                 'attr' => [

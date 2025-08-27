@@ -31,7 +31,7 @@ final class SubjectController extends AbstractController
         }
 
         return $this->render('admin/subject/index.html.twig', [
-            'subjects' => $repository->findAll(),
+            'subjects' => $repository->findBy([], ['id' => 'DESC']),
             'form' => $form,
         ]);
     }

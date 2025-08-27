@@ -4,9 +4,7 @@
 
 {% set type_colors = {
     'GAIN': 'bg-primary',
-    'BONUS': 'bg-success',
     'DEDUCTION': 'bg-info',
-    'LOSS': 'bg-danger'
 } %}
 
 {% block body %}
@@ -51,7 +49,7 @@
                 </tr>
             {% else %}
                 <tr>
-                    <td colspan="6" class="text-center fs-4">no records found</td>
+                    <td colspan="6" class="text-center fs-4">Aucun enregistrement trouvé</td>
                 </tr>
             {% endfor %}
             </tbody>

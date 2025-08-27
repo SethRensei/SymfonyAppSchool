@@ -30,7 +30,7 @@ final class StaffRolesController extends AbstractController
         }
         
         return $this->render('admin/staff_roles/index.html.twig', [
-            'staffRoles' => $staffRolesRepository->findAll(),
+            'staffRoles' => $staffRolesRepository->findBy([], ['id' => 'DESC']),
             'form' => $form,
         ]);
     }

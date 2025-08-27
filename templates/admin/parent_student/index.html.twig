@@ -1,49 +1,51 @@
 {% extends 'admin/base.html.twig' %}
 
-{% block title %}ParentStudent index{% endblock %}
+{% block title %}Parents d'élèves | Sharon School - Admin{% endblock %}
 
-{% block body %}
-    <h1>ParentStudent index</h1>
+{% block body %}    
+    {{ include('_partial/flash_messages.html.twig') }}
+    <div class="mt-5 mb-4 fs-5 d-flex justify-content-between align-items-center">
+        <a href="{{ path('admin_parent_new') }}" class="p-2 bg-primary text-white rounded-3"><i class="fas fa-plus"></i> Parent/Tuteur</a>
+        <p class="mb-0 me-3">Total: {{ parent_students|length }}</p>
+    </div>
+    <h3 class="mb-4">Liste des parents d'élèves</h3>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Lastname</th>
-                <th>Firstname</th>
-                <th>Address</th>
-                <th>Phone_number</th>
-                <th>Email</th>
-                <th>Profession</th>
-                <th>Emergency_contact</th>
-                <th>Created_at</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for parent_student in parent_students %}
-            <tr>
-                <td>{{ parent_student.id }}</td>
-                <td>{{ parent_student.lastname }}</td>
-                <td>{{ parent_student.firstname }}</td>
-                <td>{{ parent_student.address }}</td>
-                <td>{{ parent_student.phoneNumber }}</td>
-                <td>{{ parent_student.email }}</td>
-                <td>{{ parent_student.profession }}</td>
-                <td>{{ parent_student.emergencyContact }}</td>
-                <td>{{ parent_student.createdAt ? parent_student.createdAt|date('Y-m-d H:i:s') : '' }}</td>
-                <td>
-                    <a href="{{ path('admin_parent_show', {'id': parent_student.id}) }}">show</a>
-                    <a href="{{ path('admin_parent_edit', {'id': parent_student.id}) }}">edit</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="10">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
-
-    <a href="{{ path('admin_parent_new') }}">Create new</a>
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">Nom & Prénom</th>
+                    <th scope="col">Adresse</th>
+                    <th scope="col">Téléphone</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Profession</th>
+                    <th scope="col">Contact d'urgence</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="align-middle">
+            {% for parent_student in parent_students %}
+                <tr>
+                    <td scope="row">{{ parent_student.lastname }} {{ parent_student.firstname }}</td>
+                    <td>{{ parent_student.address }}</td>
+                    <td>{{ parent_student.phoneNumber }}</td>
+                    <td>{{ parent_student.email }}</td>
+                    <td>{{ parent_student.profession }}</td>
+                    <td>{{ parent_student.emergencyContact }}</td>
+                    <td>
+                        <a href="{{ path('admin_parent_edit', {'id': parent_student.id}) }}" class="btn btn-sm btn-outline-primary">edit</a>
+                        <form class="d-inline" method="post" action="{{ path('admin_parent_delete', {'id': parent_student.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet élément ?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ parent_student.id) }}">
+                            <button class="btn d-inline"><i class="fas fa-trash text-danger"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="8" class="text-center fs-3">Aucun enregistrement trouvé</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
 {% endblock %}

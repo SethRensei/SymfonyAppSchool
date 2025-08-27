@@ -24,7 +24,7 @@ class StaffSectionsType extends AbstractType
             ])
             ->add('section', EntityType::class, [
                 'class' => Sections::class,
-                'choice_label' => fn(Sections $s) => strtoupper($s->getName()) . ' -> ' . strtoupper($s->getType()->value),
+                'choice_label' => fn(Sections $s) => $s->getName() . ' -> ' . $s->getType()->value,
             ])
         ;
     }

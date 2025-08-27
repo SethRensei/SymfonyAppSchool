@@ -1,13 +1,18 @@
 {% extends 'admin/base.html.twig' %}
 
-{% block title %}Edit ParentStudent{% endblock %}
+{% block title %}Modification informations parent ou tuteur | Sharon School - Admin{% endblock %}
 
 {% block body %}
-    <h1>Edit ParentStudent</h1>
+    {{ include('_partial/admin/headSection.html.twig', 
+        {
+            'title': 'Modifier un parent/tuteur',
+            'prevPages': [
+                {'url': path('admin_home'), 'title': 'Tableaux'},
+                {'url': path('admin_parents'), 'title': 'Liste des parents'}
+            ],
+            'currentPage': 'Modification'
+        }
+    ) }}
 
-    {{ include('admin/parent_student/_form.html.twig', {'button_label': 'Update'}) }}
-
-    <a href="{{ path('admin_parent') }}">back to list</a>
-
-    {{ include('admin/parent_student/_delete_form.html.twig') }}
+    {{ include('admin/parent_student/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
 {% endblock %}

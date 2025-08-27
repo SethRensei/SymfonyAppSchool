@@ -14,11 +14,11 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/admin/parent/student')]
 final class ParentStudentController extends AbstractController
 {
-    #[Route(name: 'admin_parent', methods: ['GET'])]
+    #[Route(name: 'admin_parents', methods: ['GET'])]
     public function index(ParentStudentRepository $parentStudentRepository): Response
     {
         return $this->render('admin/parent_student/index.html.twig', [
-            'parent_students' => $parentStudentRepository->findAll(),
+            'parent_students' => $parentStudentRepository->findBy([], ['id' => 'DESC']),
         ]);
     }
 
@@ -33,7 +33,8 @@ final class ParentStudentController extends AbstractController
             $entityManager->persist($parentStudent);
             $entityManager->flush();
 
-            return $this->redirectToRoute('admin_parent', [], Response::HTTP_SEE_OTHER);
+            $this->addFlash('success', 'Parent/Tuteur ajouté avec succès.');
+            return $this->redirectToRoute('admin_parents', [], Response::HTTP_SEE_OTHER);
         }
 
         return $this->render('admin/parent_student/new.html.twig', [
@@ -51,7 +52,8 @@ final class ParentStudentController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
 
-            return $this->redirectToRoute('admin_parent', [], Response::HTTP_SEE_OTHER);
+            $this->addFlash('success', 'Parent/Tuteur modifié avec succès.');
+            return $this->redirectToRoute('admin_parents', [], Response::HTTP_SEE_OTHER);
         }
 
         return $this->render('admin/parent_student/edit.html.twig', [
@@ -66,8 +68,9 @@ final class ParentStudentController extends AbstractController
         if ($this->isCsrfTokenValid('delete'.$parentStudent->getId(), $request->getPayload()->getString('_token'))) {
             $entityManager->remove($parentStudent);
             $entityManager->flush();
+            $this->addFlash('success', 'Parent/Tuteur supprimé avec succès.');
         }
 
-        return $this->redirectToRoute('admin_parent', [], Response::HTTP_SEE_OTHER);
+        return $this->redirectToRoute('admin_parents', [], Response::HTTP_SEE_OTHER);
     }
 }

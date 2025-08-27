@@ -1,9 +1,9 @@
 {% extends 'admin/base.html.twig' %}
 
-{% block title %}Staff{% endblock %}
+{% block title %}Informations du personnel | Sharon School - Admin{% endblock %}
 
 {% block body %}
-    <h1>Staff</h1>
+    <h1>Informations du personnel</h1>
 
     <table class="table">
         <tbody>
@@ -33,7 +33,7 @@
             </tr>
             <tr>
                 <th>Gender</th>
-                <td>{{ staff.gender }}</td>
+                <td>{{ staff.gender.value }}</td>
             </tr>
             <tr>
                 <th>Nationality</th>
@@ -94,9 +94,5 @@
         </tbody>
     </table>
 
-    <a href="{{ path('admin_staff') }}">back to list</a>
-
     <a href="{{ path('admin_staff_edit', {'id': staff.id}) }}">edit</a>
-
-    {{ include('admin/staff/_delete_form.html.twig') }}
 {% endblock %}

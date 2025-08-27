@@ -4,12 +4,15 @@ namespace App\Entity;
 
 use App\Enum\Gender;
 use App\Repository\StudentRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: StudentRepository::class)]
+#[UniqueEntity(fields: ['matricule'], message: 'Elève déjà inscrit.')]
 #[UniqueEntity(fields: ['lastname', 'firstname'], message: 'Elève déjà inscrit.')]
 #[UniqueEntity(fields: ['email'], message: 'Cet email existe déjà.')]
 #[UniqueEntity(fields: ['phone_number'], message: 'Ce numéro de téléphone existe déjà.')]
@@ -19,6 +22,9 @@ class Student
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
+
+    #[ORM\Column(length: 25, nullable: true)]
+    private ?string $matricule = null;
 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank(message: 'Ce champ ne doit pas être vide.')]
@@ -57,6 +63,9 @@ class Student
     private ?string $phone_number = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    private ?string $home_institution = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
     #[Assert\Email(message: 'L\'adresse email n\'est pas valide.')]
     private ?string $email = null;
 
@@ -72,15 +81,33 @@ class Student
     #[ORM\Column]
     private ?\DateTimeImmutable $created_at = null;
 
+    /**
+     * @var Collection<int, Enrollment>
+     */
+    #[ORM\OneToMany(targetEntity: Enrollment::class, mappedBy: 'student', cascade: ['persist', 'remove'])]
+    private Collection $enrollments;
+
     public function __construct()
     {
         $this->is_orphan = false;
         $this->created_at = new \DateTimeImmutable();
+        $this->enrollments = new ArrayCollection();
     }
 
     public function getId(): ?int
     {
         return $this->id;
+    }
+
+    public function getMatricule(): ?string
+    {
+        return $this->matricule;
+    }
+
+    public function setMatricule(?string $matricule): static
+    {
+        $this->matricule = strtoupper($matricule);
+        return $this;
     }
 
     public function getLastname(): ?string
@@ -171,6 +198,17 @@ class Student
         return $this;
     }
 
+    public function getHomeInstitution(): ?string
+    {
+        return $this->home_institution;
+    }
+
+    public function setHomeInstitution(?string $home_institution): static
+    {
+        $this->home_institution = $home_institution;
+        return $this;
+    }
+
     public function getEmail(): ?string
     {
         return $this->email;
@@ -225,4 +263,35 @@ class Student
         $this->created_at = $created_at;
         return $this;
     }
+
+    /**
+     * @return Collection<int, Enrollment>
+     */
+    public function getEnrollments(): Collection
+    {
+        return $this->enrollments;
+    }
+
+    public function addEnrollment(Enrollment $enrollment): static
+    {
+        if (!$this->enrollments->contains($enrollment)) {
+            $this->enrollments->add($enrollment);
+            $enrollment->setStudent($this);
+        }
+
+        return $this;
+    }
+
+    public function removeEnrollment(Enrollment $enrollment): static
+    {
+        if ($this->enrollments->removeElement($enrollment)) {
+            // set the owning side to null (unless already changed)
+            if ($enrollment->getStudent() === $this) {
+                $enrollment->setStudent(null);
+            }
+        }
+
+        return $this;
+    }
+
 }

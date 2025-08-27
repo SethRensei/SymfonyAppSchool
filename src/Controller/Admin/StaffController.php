@@ -18,7 +18,7 @@ final class StaffController extends AbstractController
     public function index(StaffRepository $staffRepository): Response
     {
         return $this->render('admin/staff/index.html.twig', [
-            'staff' => $staffRepository->findAll(),
+            'staff' => $staffRepository->findBy([], ['id' => 'DESC']),
         ]);
     }
 

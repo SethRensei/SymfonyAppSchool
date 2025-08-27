@@ -18,7 +18,7 @@ final class SectionsController extends AbstractController
     public function index(SectionsRepository $sectionsRepository): Response
     {
         return $this->render('admin/sections/index.html.twig', [
-            'sections' => $sectionsRepository->findAll(),
+            'sections' => $sectionsRepository->findBy([], ['id' => 'DESC']),
         ]);
     }
 

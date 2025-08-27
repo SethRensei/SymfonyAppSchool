@@ -56,6 +56,7 @@ class Staff
     private ?string $birthplace = null;
 
     #[ORM\Column(enumType: Gender::class)]
+    #[Assert\NotBlank(message: 'Ce champ ne doit pas être vide.')]
     private ?Gender $gender = null;
 
     #[ORM\Column(length: 255, nullable: true)]
@@ -87,7 +88,8 @@ class Staff
     #[Assert\Email(message: 'L\'adresse email n\'est pas valide.')]
     private ?string $email = null;
 
-    #[ORM\Column(length: 255, nullable: true)]
+    #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'Ce champ ne doit pas être vide.')]
     private ?string $marital_status = null;
 
     #[ORM\Column(length: 255, nullable: true)]

@@ -19,11 +19,11 @@ class StaffType extends AbstractType
     {
         $builder
             ->add('lastname', TextType::class, [
-                'label' => 'Nom(s)',
+                'label' => 'Nom(s) *',
                 'required' => false,
             ])
             ->add('firstname', TextType::class, [
-                'label' => 'Prénom(s)',
+                'label' => 'Prénom(s) *',
                 'required' => false,
             ])
             ->add('imageFile', VichImageType::class, [
@@ -56,8 +56,7 @@ class StaffType extends AbstractType
                 'required' => false,
             ])
             ->add('gender', ChoiceType::class, [
-                'label' => 'Sexe',
-                'required' => false,
+                'label' => 'Sexe *',
                 'choices' => Gender::cases(),
                 'choice_label' => fn(Gender $gender) => $gender->value,
                 'choice_value' => fn(?Gender $gender) => $gender?->name,
@@ -67,11 +66,11 @@ class StaffType extends AbstractType
                 'required' => false,
             ])
             ->add('address', TextType::class, [
-                'label' => 'Adresse',
+                'label' => 'Adresse *',
                 'required' => false,
             ])
             ->add('phone_number_1', TextType::class, [
-                'label' => 'Tel 1',
+                'label' => 'Tel 1 *',
                 'required' => false,
             ])
             ->add('phone_number_2', TextType::class, [
@@ -83,8 +82,7 @@ class StaffType extends AbstractType
                 'required' => false,
             ])
             ->add('marital_status', ChoiceType::class, [
-                'label' => 'Statut matrimonial',
-                'required' => false,
+                'label' => 'Statut matrimonial *',
                 'choices' => [
                     'Célibataire' => 'single',
                     'Marié(e)' => 'married',

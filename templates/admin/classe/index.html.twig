@@ -14,7 +14,7 @@
 } %}
 
 {% block body %}
-<div class="mb-5">
+    <div class="mb-5">
         <h4 class="mb-3">Ajouter une classe</h4>
         {{ include("admin/classe/_form.html.twig") }}
     </div>
@@ -57,7 +57,7 @@
                 </tr>
             {% else %}
                 <tr>
-                    <td colspan="5" class="text-center fs-3">no records found</td>
+                    <td colspan="5" class="text-center fs-3">Aucun enregistrement trouvé</td>
                 </tr>
             {% endfor %}
             </tbody>

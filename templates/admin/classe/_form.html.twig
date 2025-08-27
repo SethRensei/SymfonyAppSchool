@@ -1,12 +1,17 @@
+{{ include('_partial/banner_info.html.twig', { 
+    label: 'info', 
+    message: 'Les champs avec le symbole * sont obligatoires.' 
+}) }}
+
 {{ form_start(form, { 'attr': { 'class': 'row' } }) }}
     <div class="col-3">
-        {{ form_row(form.name, { 'label': 'Nom de la classe' }) }}
+        {{ form_row(form.name, { 'label': 'Nom *' }) }}
     </div>
     <div class="col-3">
-        {{ form_row(form.cycle, { 'label': 'Cycle' }) }}
+        {{ form_row(form.cycle, { 'label': 'Cycle *' }) }}
     </div>
     <div class="col-3">
-        {{ form_row(form.category, { 'label': 'Catégorie' }) }}
+        {{ form_row(form.category, { 'label': 'Catégorie *' }) }}
     </div>
     <div class="col-3 align-self-center">
         <button type="submit" class="btn btn-outline-success">{{ button_label|default('Valider') }}</button>

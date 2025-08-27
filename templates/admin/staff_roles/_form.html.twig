@@ -1,8 +1,13 @@
+{{ include('_partial/banner_info.html.twig', { 
+    label: 'info', 
+    message: 'Les champs avec le symbole * sont obligatoires.' 
+}) }}
+
 {{ form_start(form, {
         attr: { 'class': 'row gap-x-3 fs-4' }
     }) }}
     <div class="col-4">
-        <label for="{{ field_id(form.name) }}" class="form-label">{{ field_label(form.name) }}</label>
+        <label for="{{ field_id(form.name) }}" class="form-label">Nom *</label>
         {{ form_widget(form.name) }}
         {{ form_errors(form.name, { attr: {'class': 'mt-2'} }) }}
     </div>

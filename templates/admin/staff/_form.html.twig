@@ -1,3 +1,8 @@
+{{ include('_partial/banner_info.html.twig', { 
+    label: 'info', 
+    message: 'Les champs avec le symbole * sont obligatoires.' 
+}) }}
+
 {{ form_start(form, { 'attr': { 'class': 'row fs-5' } }) }}
 
     <div class="col-6 pe-5">
@@ -130,6 +135,7 @@
                 <div class='col-12 mt-2 d-flex justify-content-end'>
                     <button type='button' class='btn btn-outline-danger remove-item'>Supprimer</button>
                 </div>
+            </div>
             ">
             <h5 class="mb-3 btn btn-warning">RUBRIQUE (Primes, Retenues,...)</h5>
             {% for staffRoleForm in form.staffSections %}

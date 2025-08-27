@@ -14,7 +14,7 @@ class SubjectsType extends AbstractType
     {
         $builder
             ->add('name', TextType::class, [
-                'label' => 'Nom',
+                'label' => 'Nom *',
                 'required' => false,
                 'attr' => [
                     'class' => 'form-control',

@@ -1,6 +1,6 @@
 {% extends 'admin/base.html.twig' %}
 
-{% block title %}Staff index{% endblock %}
+{% block title %}Notre personnel | Sharon School - Admin{% endblock %}
 
 {% block body %}
 
@@ -19,7 +19,7 @@
                     <th>Nom & Prénom</th>
                     <th>Sexe</th>
                     <th>Nationalité</th>
-                    <th>Téléphone</th>
+                    <th>Téléphone (s)</th>
                     <th>Adresse</th>
                     <th>actions</th>
                 </tr>
@@ -31,7 +31,7 @@
                     <td>{{ staff.lastname }} {{ staff.firstname }}</td>
                     <td>{{ staff.gender.value }}</td>
                     <td>{{ staff.nationality }}</td>
-                    <td>{{ staff.phoneNumber1 }} / {{ staff.phoneNumber2 }}</td>
+                    <td>{{ staff.phoneNumber1 }} <br> {{ staff.phoneNumber2 }}</td>
                     <td>{{ staff.address }}</td>
                     <td>
                         <a href="{{ path('admin_staff_show', {'id': staff.id}) }}" class="btn btn-link"><i class="fas fa-eye"></i></a>
@@ -44,7 +44,7 @@
                 </tr>
             {% else %}
                 <tr>
-                    <td colspan="7" class="text-center fs-4">no records found</td>
+                    <td colspan="7" class="text-center fs-4">Aucun enregistrement trouvé</td>
                 </tr>
             {% endfor %}
             </tbody>

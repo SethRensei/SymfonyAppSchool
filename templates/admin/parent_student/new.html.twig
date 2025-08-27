@@ -1,11 +1,18 @@
 {% extends 'admin/base.html.twig' %}
 
-{% block title %}New ParentStudent{% endblock %}
+{% block title %}Enregistrement d'un parent ou tuteur | Sharon School - Admin{% endblock %}
 
 {% block body %}
-    <h1>Create new ParentStudent</h1>
+    {{ include('_partial/admin/headSection.html.twig', 
+        {
+            'title': 'Ajouter un parent/tuteur',
+            'prevPages': [
+                {'url': path('admin_home'), 'title': 'Tableaux'},
+                {'url': path('admin_parents'), 'title': 'Liste des parents'}
+            ],
+            'currentPage': 'Ajout'
+        }
+    ) }}
 
     {{ include('admin/parent_student/_form.html.twig') }}
-
-    <a href="{{ path('admin_parent') }}">back to list</a>
 {% endblock %}

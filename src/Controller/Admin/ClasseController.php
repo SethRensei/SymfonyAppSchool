@@ -30,7 +30,7 @@ final class ClasseController extends AbstractController
         }
 
         return $this->render('admin/classe/index.html.twig', [
-            'classes' => $repository->findAll(),
+            'classes' => $repository->findBy([], ['id' => 'DESC']),
             'form' => $form,
         ]);
     }

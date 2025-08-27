@@ -13,7 +13,7 @@ class SchoolYearManager
         private SchoolYearRepository $rep
     ) {}
 
-    public function newSchoolYear(): SchoolYear
+    public function newSchoolYear(): ?SchoolYear
     {
         $lastSchoolYear = $this->rep->lastSchoolYear();
         if (!$lastSchoolYear) {
@@ -27,6 +27,10 @@ class SchoolYearManager
             $end = $start + 1;
             $label = "$start-$end";
             $ongoing = $lastSchoolYear->getOngoing() + 2;
+        }
+        // Vérification de la limite d'année
+        if ($start > (int)date('Y')) {
+            throw new \RuntimeException("Impossible d'ouvrir une année scolaire avec une date de début supérieure à " . (int)date('Y'));
         }
 
         $schoolYear = new SchoolYear();
