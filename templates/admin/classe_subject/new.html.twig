@@ -1,0 +1,20 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}New ClasseSubject{% endblock %}
+
+{% block body %}
+    {{ include('_partial/admin/headSection.html.twig', 
+        {
+            'title': 'Nouvelle assignation de Matière',
+            'prevPages': [
+                {'url': path('admin_home'), 'title': 'Tableaux'},
+                {'url': path('admin_classe_sub'), 'title': 'Matières Assignées'}
+            ],
+            'currentPage': 'Ajouter'
+        }
+    ) }}
+
+    <div class="container-lg mt-3">
+        {{ include('admin/classe_subject/_form.html.twig') }}
+    </div>
+{% endblock %}

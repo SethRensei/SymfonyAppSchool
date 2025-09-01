@@ -24,42 +24,41 @@
                     <span class="icon"><i class="fas fa-users"></i></span>
                     <span class="text">Elèves</span>
                 </a>
-                <ul id="ddmenu_2" class="collapse dropdown-nav">
+                <ul id="ddmenu_2" class="collapse dropdown-nav {{ app.current_route in ['admin_student_new', 'admin_students', 'admin_parents'] ? 'active' : '' }}">
                     <li>
-                        <a href="{{ path('admin_student_new') }}">Inscription</a>
+                        <a href="{{ path('admin_student_new') }}" class="{{ app.current_route == 'admin_student_new' ? 'active' : '' }}">Inscription</a>
                     </li>
                     <li>
-                        <a href="{{ path('admin_students') }}">Liste des élèves</a>
+                        <a href="{{ path('admin_students') }}" class="{{ app.current_route == 'admin_students' ? 'active' : '' }}">Liste des élèves</a>
                     </li>
                     <li>
                         <a href="#">Liste des démissions</a>
                     </li>
                     <li>
-                        <a href="{{ path('admin_parents') }}">Parents d'élèves</a>
+                        <a href="{{ path('admin_parents') }}" class="{{ app.current_route == 'admin_parents' ? 'active' : '' }}">Parents d'élèves</a>
                     </li>
                 </ul>
             </li>
-            <li class="nav-item nav-item-has-children">
+            <li class="nav-item nav-item-has-children {{ app.current_route in ['admin_staff_new', 'admin_staff', 'admin_staff_edit', 'admin_sections', 'admin_sections_new', 'admin_sections_edit', 'admin_staffr', 'admin_staffr_edit'] ? 'active' : '' }}">
                 <a href="#0" class="collapsed" data-bs-toggle="collapse" data-bs-target="#ddmenu_3" aria-controls="ddmenu_3" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="icon"><i class="fas fa-user-tie"></i></span>
                     <span class="text">Personnel</span>
                 </a>
                 <ul id="ddmenu_3" class="collapse dropdown-nav">
                     <li>
-                        <a href="{{ path('admin_staff_new') }}">Ajouter personnel</a>
+                        <a href="{{ path('admin_staff_new') }}" class="{{ app.current_route == 'admin_staff_new' ? 'active' : '' }}">Ajouter personnel</a>
                     </li>
                     <li>
-                        <a href="{{ path('admin_staff') }}">Liste du personnel</a>
+                        <a href="{{ path('admin_staff') }}" class="{{ app.current_route in ['admin_staff', 'admin_staff_edit'] ? 'active' : '' }}">Liste du personnel</a>
                     </li>
                     <li>
                         <a href="#">Démissions</a>
                     </li>
                     <li>
-                        <a href="{{ path('admin_sections') }}">Gestion Rubriques</a>
+                        <a href="{{ path('admin_sections') }}" class="{{ app.current_route in ['admin_sections', 'admin_sections_new', 'admin_sections_edit'] ? 'active' : '' }}">Gestion Rubriques</a>
                     </li>
                     <li>
-                        <a href="{{ path('admin_staffr') }}">Gestion Fonctions</a>
-                        </a>
+                        <a href="{{ path('admin_staffr') }}" class="{{ app.current_route in ['admin_staffr', 'admin_staffr_edit'] ? 'active' : '' }}">Gestion Fonctions</a>
                     </li>
                     <li>
                         <a href="#">Acomptes</a>
@@ -83,22 +82,19 @@
                     </li>
                 </ul>
             </li>
-            <li class="nav-item nav-item-has-children">
+            <li class="nav-item nav-item-has-children {{ app.current_route in ['admin_classe', 'admin_classe_edit', 'admin_subject', 'admin_subject_edit', 'admin_classe_sub', 'admin_classe_sub_new', 'admin_classe_sub_edit'] ? 'active' : '' }}">
                 <a href="#" class="collapsed" data-bs-toggle="collapse" data-bs-target="#ddmenu_5" aria-controls="ddmenu_5" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="icon"><i class="fas fa-school-circle-check"></i></span>
                     <span class="text">Classes</span>
                     <ul id="ddmenu_5" class="collapse dropdown-nav">
                         <li>
-                            <a href="#">Ajouter classe</a>
+                            <a href="{{ path('admin_classe') }}" class="{{ app.current_route in ['admin_classe', 'admin_classe_edit'] ? 'active' : '' }}">Classes</a>
                         </li>
                         <li>
-                            <a href="{{ path('admin_classe') }}">Classes</a>
+                            <a href="{{ path('admin_subject') }}" class="{{ app.current_route in ['admin_subject', 'admin_subject_edit'] ? 'active' : '' }}">Matières</a>
                         </li>
                         <li>
-                            <a href="{{ path('admin_subject') }}">Matières</a>
-                        </li>
-                        <li>
-                            <a href="#">Matières - Classes</a>
+                            <a href="{{ path('admin_classe_sub') }}" class="{{ app.current_route in ['admin_classe_sub', 'admin_classe_sub_new', 'admin_classe_sub_edit'] ? 'active' : '' }}">Matières - Classes</a>
                         </li>
                     </ul>
                 </a>

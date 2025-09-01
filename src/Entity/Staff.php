@@ -129,6 +129,12 @@ class Staff
     #[ORM\OneToMany(targetEntity: StaffAndRoles::class, mappedBy: 'staff', cascade: ['persist', 'remove'], orphanRemoval: true)]
     private Collection $staffAndRoles;
 
+    /**
+     * @var Collection<int, ClasseSubject>
+     */
+    #[ORM\OneToMany(targetEntity: ClasseSubject::class, mappedBy: 'staff')]
+    private Collection $classeSubjects;
+
 
     public function __construct()
     {
@@ -136,6 +142,7 @@ class Staff
         $this->updated_at = new \DateTimeImmutable();
         $this->staffSections = new ArrayCollection();
         $this->staffAndRoles = new ArrayCollection();
+        $this->classeSubjects = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -435,6 +442,36 @@ class Staff
             // set the owning side to null (unless already changed)
             if ($staffAndRole->getStaff() === $this) {
                 $staffAndRole->setStaff(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, ClasseSubject>
+     */
+    public function getClasseSubjects(): Collection
+    {
+        return $this->classeSubjects;
+    }
+
+    public function addClasseSubject(ClasseSubject $classeSubject): static
+    {
+        if (!$this->classeSubjects->contains($classeSubject)) {
+            $this->classeSubjects->add($classeSubject);
+            $classeSubject->setStaff($this);
+        }
+
+        return $this;
+    }
+
+    public function removeClasseSubject(ClasseSubject $classeSubject): static
+    {
+        if ($this->classeSubjects->removeElement($classeSubject)) {
+            // set the owning side to null (unless already changed)
+            if ($classeSubject->getStaff() === $this) {
+                $classeSubject->setStaff(null);
             }
         }
 

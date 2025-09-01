@@ -42,14 +42,6 @@ final class SectionsController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'admin_sections_show', methods: ['GET'])]
-    public function show(Sections $section): Response
-    {
-        return $this->render('admin/sections/show.html.twig', [
-            'section' => $section,
-        ]);
-    }
-
     #[Route('/{id}/edit', name: 'admin_sections_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Sections $section, EntityManagerInterface $entityManager): Response
     {

@@ -36,9 +36,16 @@ class Classe
     #[ORM\OneToMany(targetEntity: Enrollment::class, mappedBy: 'classe')]
     private Collection $enrollments;
 
+    /**
+     * @var Collection<int, ClasseSubject>
+     */
+    #[ORM\OneToMany(targetEntity: ClasseSubject::class, mappedBy: 'classe', orphanRemoval: true)]
+    private Collection $classeSubjects;
+
     public function __construct()
     {
         $this->enrollments = new ArrayCollection();
+        $this->classeSubjects = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -106,6 +113,36 @@ class Classe
             // set the owning side to null (unless already changed)
             if ($enrollment->getClasse() === $this) {
                 $enrollment->setClasse(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, ClasseSubject>
+     */
+    public function getClasseSubjects(): Collection
+    {
+        return $this->classeSubjects;
+    }
+
+    public function addClasseSubject(ClasseSubject $classeSubject): static
+    {
+        if (!$this->classeSubjects->contains($classeSubject)) {
+            $this->classeSubjects->add($classeSubject);
+            $classeSubject->setClasse($this);
+        }
+
+        return $this;
+    }
+
+    public function removeClasseSubject(ClasseSubject $classeSubject): static
+    {
+        if ($this->classeSubjects->removeElement($classeSubject)) {
+            // set the owning side to null (unless already changed)
+            if ($classeSubject->getClasse() === $this) {
+                $classeSubject->setClasse(null);
             }
         }
 

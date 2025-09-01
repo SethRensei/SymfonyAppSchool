@@ -42,14 +42,6 @@ final class StaffController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'admin_staff_show', methods: ['GET'])]
-    public function show(Staff $staff): Response
-    {
-        return $this->render('admin/staff/show.html.twig', [
-            'staff' => $staff,
-        ]);
-    }
-
     #[Route('/{id}/edit', name: 'admin_staff_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Staff $staff, EntityManagerInterface $entityManager): Response
     {

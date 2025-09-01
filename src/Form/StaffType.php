@@ -84,10 +84,10 @@ class StaffType extends AbstractType
             ->add('marital_status', ChoiceType::class, [
                 'label' => 'Statut matrimonial *',
                 'choices' => [
-                    'Célibataire' => 'single',
-                    'Marié(e)' => 'married',
-                    'Divorcé(e)' => 'divorced',
-                    'Veuf(ve)' => 'widowed',
+                    'Célibataire' => 'Célibataire',
+                    'Marié(e)' => 'Marié(e)',
+                    'Divorcé(e)' => 'Divorcé(e)',
+                    'Veuf(ve)' => 'Veuf(ve)',
                 ],
             ])
             ->add('emc_name', TextType::class, [

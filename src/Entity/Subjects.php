@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\SubjectsRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -24,9 +26,16 @@ class Subjects
     #[ORM\Column]
     private ?\DateTimeImmutable $created_at = null;
 
+    /**
+     * @var Collection<int, ClasseSubject>
+     */
+    #[ORM\OneToMany(targetEntity: ClasseSubject::class, mappedBy: 'subject', orphanRemoval: true)]
+    private Collection $classeSubjects;
+
     public function __construct()
     {
         $this->created_at = new \DateTimeImmutable();
+        $this->classeSubjects = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -54,6 +63,36 @@ class Subjects
     public function setCreatedAt(?\DateTimeImmutable $created_at): static
     {
         $this->created_at = $created_at;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, ClasseSubject>
+     */
+    public function getClasseSubjects(): Collection
+    {
+        return $this->classeSubjects;
+    }
+
+    public function addClasseSubject(ClasseSubject $classeSubject): static
+    {
+        if (!$this->classeSubjects->contains($classeSubject)) {
+            $this->classeSubjects->add($classeSubject);
+            $classeSubject->setSubject($this);
+        }
+
+        return $this;
+    }
+
+    public function removeClasseSubject(ClasseSubject $classeSubject): static
+    {
+        if ($this->classeSubjects->removeElement($classeSubject)) {
+            // set the owning side to null (unless already changed)
+            if ($classeSubject->getSubject() === $this) {
+                $classeSubject->setSubject(null);
+            }
+        }
 
         return $this;
     }

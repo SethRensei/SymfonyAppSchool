@@ -1,0 +1,17 @@
+{{ form_start(form, {'attr': {'class': 'row'}}) }}
+    <div class="col-6">
+        {{ form_row(form.classe) }}
+    </div>
+    <div class="col-6">
+        {{ form_row(form.subject) }}
+    </div>
+    <div class="col-6">
+        {{ form_row(form.staff) }}
+    </div>
+    <div class="col-6">
+        {{ form_row(form.coeff) }}
+    </div>
+    <div class="col-12">
+        <button class="btn btn-outline-success">{{ button_label|default('Valider') }}</button>
+    </div>
+{{ form_end(form) }}
