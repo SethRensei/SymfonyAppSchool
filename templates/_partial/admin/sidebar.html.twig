@@ -6,7 +6,7 @@
     </div>
     <nav class="sidebar-nav">
         <ul>
-            <li class="nav-item">
+            <li class="nav-item {{ app.current_route == 'admin_home' ? 'active' : '' }}">
                 <a href="{{ path('admin_home') }}">
                     <span class="icon"><i class="fas fa-table"></i></span>
                     <span class="text">Tableaux de bord</span>
@@ -19,12 +19,12 @@
                 </a>
             </li>
             <span class="divider"><hr/></span>
-            <li class="nav-item nav-item-has-children">
+            <li class="nav-item nav-item-has-children {{ app.current_route in ['admin_student_new', 'admin_students', 'admin_parents', 'admin_parent_edit', 'admin_parent_new'] ? 'active' : '' }}">
                 <a href="#0" class="collapsed" data-bs-toggle="collapse" data-bs-target="#ddmenu_2" aria-controls="ddmenu_2" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="icon"><i class="fas fa-users"></i></span>
                     <span class="text">Elèves</span>
                 </a>
-                <ul id="ddmenu_2" class="collapse dropdown-nav {{ app.current_route in ['admin_student_new', 'admin_students', 'admin_parents'] ? 'active' : '' }}">
+                <ul id="ddmenu_2" class="collapse dropdown-nav">
                     <li>
                         <a href="{{ path('admin_student_new') }}" class="{{ app.current_route == 'admin_student_new' ? 'active' : '' }}">Inscription</a>
                     </li>
@@ -35,7 +35,7 @@
                         <a href="#">Liste des démissions</a>
                     </li>
                     <li>
-                        <a href="{{ path('admin_parents') }}" class="{{ app.current_route == 'admin_parents' ? 'active' : '' }}">Parents d'élèves</a>
+                        <a href="{{ path('admin_parents') }}" class="{{ app.current_route in ['admin_parents', 'admin_parent_edit', 'admin_parent_new'] ? 'active' : '' }}">Parents d'élèves</a>
                     </li>
                 </ul>
             </li>

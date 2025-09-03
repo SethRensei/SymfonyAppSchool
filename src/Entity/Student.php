@@ -81,11 +81,9 @@ class Student
     #[ORM\Column]
     private ?\DateTimeImmutable $created_at = null;
 
-    /**
-     * @var Collection<int, Enrollment>
-     */
-    #[ORM\OneToMany(targetEntity: Enrollment::class, mappedBy: 'student', cascade: ['persist', 'remove'])]
-    private Collection $enrollments;
+    #[ORM\ManyToOne(inversedBy: 'students')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Classe $classe = null;
 
     public function __construct()
     {
@@ -264,32 +262,14 @@ class Student
         return $this;
     }
 
-    /**
-     * @return Collection<int, Enrollment>
-     */
-    public function getEnrollments(): Collection
+    public function getClasse(): ?Classe
     {
-        return $this->enrollments;
+        return $this->classe;
     }
 
-    public function addEnrollment(Enrollment $enrollment): static
+    public function setClasse(?Classe $classe): static
     {
-        if (!$this->enrollments->contains($enrollment)) {
-            $this->enrollments->add($enrollment);
-            $enrollment->setStudent($this);
-        }
-
-        return $this;
-    }
-
-    public function removeEnrollment(Enrollment $enrollment): static
-    {
-        if ($this->enrollments->removeElement($enrollment)) {
-            // set the owning side to null (unless already changed)
-            if ($enrollment->getStudent() === $this) {
-                $enrollment->setStudent(null);
-            }
-        }
+        $this->classe = $classe;
 
         return $this;
     }

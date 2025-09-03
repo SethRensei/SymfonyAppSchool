@@ -24,12 +24,6 @@ class SchoolYear
     #[ORM\Column]
     private ?\DateTimeImmutable $created_at = null;
 
-    /**
-     * @var Collection<int, Enrollment>
-     */
-    #[ORM\OneToMany(targetEntity: Enrollment::class, mappedBy: 'school_year')]
-    private Collection $enrollments;
-
 
     public function __construct()
     {
@@ -73,36 +67,6 @@ class SchoolYear
     public function setCreatedAt(\DateTimeImmutable $created_at): static
     {
         $this->created_at = $created_at;
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, Enrollment>
-     */
-    public function getEnrollments(): Collection
-    {
-        return $this->enrollments;
-    }
-
-    public function addEnrollment(Enrollment $enrollment): static
-    {
-        if (!$this->enrollments->contains($enrollment)) {
-            $this->enrollments->add($enrollment);
-            $enrollment->setSchoolYear($this);
-        }
-
-        return $this;
-    }
-
-    public function removeEnrollment(Enrollment $enrollment): static
-    {
-        if ($this->enrollments->removeElement($enrollment)) {
-            // set the owning side to null (unless already changed)
-            if ($enrollment->getSchoolYear() === $this) {
-                $enrollment->setSchoolYear(null);
-            }
-        }
-
         return $this;
     }
 

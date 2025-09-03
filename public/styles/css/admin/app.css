@@ -1,4 +1,6 @@
-*, ::before, ::after {
+*,
+::before,
+::after {
     margin: 0;
     padding: 0;
     outline: none;
@@ -16,7 +18,8 @@
     --color-yellow: #ffd25d;
 }
 
-html, body {
+html,
+body {
     scroll-behavior: smooth;
     overflow-x: hidden;
 }
@@ -29,7 +32,8 @@ body {
     user-select: none;
 }
 
-ul, ol {
+ul,
+ol {
     margin: 0px;
     padding: 0px;
     list-style: none;
@@ -82,11 +86,13 @@ img {
     }
 }
 
-.title-wrapper .breadcrumb-wrapper, .title-wrapper .title {
+.title-wrapper .breadcrumb-wrapper,
+.title-wrapper .title {
     margin-bottom: 30px;
 }
 @media (max-width: 767px) {
-    .title-wrapper .breadcrumb-wrapper, .title-wrapper .title {
+    .title-wrapper .breadcrumb-wrapper,
+    .title-wrapper .title {
         margin-bottom: 10px;
     }
 }
@@ -107,6 +113,10 @@ img {
     padding: 3px 8px;
     color: var(--txt-white);
 }
- .breadcrumb-wrapper .breadcrumb li.active {
+.breadcrumb-wrapper .breadcrumb li.active {
     color: #198754;
- }
+}
+
+.vich-image > a {
+    display: none;
+}

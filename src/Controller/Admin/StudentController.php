@@ -43,7 +43,7 @@ final class StudentController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'admin_student_show', methods: ['GET'])]
+    #[Route('/{id}-show', name: 'admin_student_show', methods: ['GET'])]
     public function show(Student $student): Response
     {
         return $this->render('admin/student/show.html.twig', [

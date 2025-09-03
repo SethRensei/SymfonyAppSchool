@@ -31,21 +31,22 @@ class Classe
     private ?Category $category = null;
 
     /**
-     * @var Collection<int, Enrollment>
-     */
-    #[ORM\OneToMany(targetEntity: Enrollment::class, mappedBy: 'classe')]
-    private Collection $enrollments;
-
-    /**
      * @var Collection<int, ClasseSubject>
      */
     #[ORM\OneToMany(targetEntity: ClasseSubject::class, mappedBy: 'classe', orphanRemoval: true)]
     private Collection $classeSubjects;
 
+    /**
+     * @var Collection<int, Student>
+     */
+    #[ORM\OneToMany(targetEntity: Student::class, mappedBy: 'classe')]
+    private Collection $students;
+
     public function __construct()
     {
         $this->enrollments = new ArrayCollection();
         $this->classeSubjects = new ArrayCollection();
+        $this->students = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -90,62 +91,33 @@ class Classe
     }
 
     /**
-     * @return Collection<int, Enrollment>
+     * @return Collection<int, Student>
      */
-    public function getEnrollments(): Collection
+    public function getStudents(): Collection
     {
-        return $this->enrollments;
+        return $this->students;
     }
 
-    public function addEnrollment(Enrollment $enrollment): static
+    public function addStudent(Student $student): static
     {
-        if (!$this->enrollments->contains($enrollment)) {
-            $this->enrollments->add($enrollment);
-            $enrollment->setClasse($this);
+        if (!$this->students->contains($student)) {
+            $this->students->add($student);
+            $student->setClasse($this);
         }
 
         return $this;
     }
 
-    public function removeEnrollment(Enrollment $enrollment): static
+    public function removeStudent(Student $student): static
     {
-        if ($this->enrollments->removeElement($enrollment)) {
+        if ($this->students->removeElement($student)) {
             // set the owning side to null (unless already changed)
-            if ($enrollment->getClasse() === $this) {
-                $enrollment->setClasse(null);
+            if ($student->getClasse() === $this) {
+                $student->setClasse(null);
             }
         }
 
         return $this;
     }
 
-    /**
-     * @return Collection<int, ClasseSubject>
-     */
-    public function getClasseSubjects(): Collection
-    {
-        return $this->classeSubjects;
-    }
-
-    public function addClasseSubject(ClasseSubject $classeSubject): static
-    {
-        if (!$this->classeSubjects->contains($classeSubject)) {
-            $this->classeSubjects->add($classeSubject);
-            $classeSubject->setClasse($this);
-        }
-
-        return $this;
-    }
-
-    public function removeClasseSubject(ClasseSubject $classeSubject): static
-    {
-        if ($this->classeSubjects->removeElement($classeSubject)) {
-            // set the owning side to null (unless already changed)
-            if ($classeSubject->getClasse() === $this) {
-                $classeSubject->setClasse(null);
-            }
-        }
-
-        return $this;
-    }
 }

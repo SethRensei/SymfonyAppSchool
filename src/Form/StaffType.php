@@ -29,6 +29,8 @@ class StaffType extends AbstractType
             ->add('imageFile', VichImageType::class, [
                 'label' => 'Photo',
                 'required' => false,
+                'allow_delete' => true,
+                'delete_label' => 'Supprimer la photo'
             ])
             ->add('staffAndRoles', CollectionType::class, [
                 'entry_type' => StaffAndRolesType::class,

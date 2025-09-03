@@ -3,10 +3,8 @@
 namespace App\Form;
 
 use App\Enum\Gender;
-use App\Entity\Student;
-use App\Entity\ParentStudent;
+use App\Entity\{Classe, ParentStudent, Student};
 use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -82,13 +80,10 @@ class StudentType extends AbstractType
                 'class' => ParentStudent::class,
                 'choice_label' => fn(ParentStudent $parent) => $parent->getLastname() . ' ' . $parent->getFirstname() . ' ' . $parent->getPhoneNumber(),
             ])
-            ->add('enrollments', CollectionType::class, [
-                'entry_type' => EnrollmentType::class,
-                'entry_options' => ['label' => false],
-                'label' => false,
-                'allow_add' => true,
-                'allow_delete' => true,
-                'by_reference' => false,
+            ->add('classe', EntityType::class, [
+                'class' => Classe::class,
+                'choice_label' => 'name',
+                'label' => 'Classe *',
             ])
         ;
     }
