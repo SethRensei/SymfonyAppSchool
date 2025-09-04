@@ -8,9 +8,122 @@
         </a>
     </div>
     {{ include('_partial/flash_messages.html.twig') }}
-    <div class="container-xl mt-5">
-        <h1>Welcome to the Administration Panel</h1>
-        <p>Manage your school efficiently with our admin tools.</p>
-        <!-- Additional admin content goes here -->
+    <div class="container-xl mt-2">
+        <div class="row text-center mb-4">
+            <div class="col-4">
+                <div class="card shadow-sm">
+                    <div class="row g-0">
+                        <div class="col-6">
+                            <div class="card-body">
+                                <h2 class="card-title">{{ nbStudents }}</h2>
+                                <p class="card-text">Élève(s)</p>
+                            </div>
+                        </div>
+                        <div class="col-5 align-self-center fs-1">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="card shadow-sm">
+                    <div class="row g-0">
+                        <div class="col-6">
+                            <div class="card-body">
+                                <h2 class="card-title">{{ nbClasses }}</h2>
+                                <p class="card-text">Classes</p>
+                            </div>
+                        </div>
+                        <div class="col-5 align-self-center fs-1">
+                            <i class="fas fa-school"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="card shadow-sm">
+                    <div class="row g-0">
+                        <div class="col-6">
+                            <div class="card-body">
+                                <h2 class="card-title">{{ nbStaffs }}</h2>
+                                <p class="card-text">Personnel</p>
+                            </div>
+                        </div>
+                        <div class="col-5 align-self-center fs-1">
+                            <i class="fas fa-user-secret"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h3>Statistiques</h3>
+        <div class="row mt-3">
+            <div class="col-6">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header">
+                        Répartition des élèves par classe
+                    </div>
+                    <div class="card-body">
+                        <canvas id="studentsByClassChart" style="height:250px"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header">
+                        Répartition des élèves par sexe
+                    </div>
+                    <div class="card-body">
+                        <canvas id="studentsByGenderChart" style="height:250px"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
+    <script src="{{ asset('styles/js/chart.js') }}"></script>
+    <script>
+        const ctxClasse = document.getElementById('studentsByClassChart');
+        const ctxGenre = document.getElementById('studentsByGenderChart');
+        new Chart(ctxClasse, {
+            type: 'bar',
+            data: {
+                labels: {{ studentsByClass|map(c => c.classe)|json_encode|raw }},
+                datasets: [{
+                    label: 'Total d\'élèves',
+                    data: {{ studentsByClass|map(c => c.total)|json_encode|raw }},
+                    backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        precision: 0,
+                        ticks: {
+                            stepSize: 30  // ✅ incréments de 30
+                        }
+                    }
+                }
+            }
+        });
+        new Chart(ctxGenre, {
+            type: 'pie',
+            data: {
+                labels: {{ studentsByGender|map(c => c.gender)|json_encode|raw }},
+                datasets: [{
+                    label: 'Répartition par genre',
+                    data: {{ studentsByGender|map(c => c.total)|json_encode|raw }}
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false // ✅ sinon le height n'est pas pris en compte
+            }
+        });
+    </script>
 {% endblock %}

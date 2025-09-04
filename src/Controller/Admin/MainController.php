@@ -2,6 +2,7 @@
 
 namespace App\Controller\Admin;
 
+use App\Repository\{ClasseRepository, StaffRepository, StudentRepository};
 use App\Service\SchoolYearManager;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -11,9 +12,19 @@ use Symfony\Component\Routing\Attribute\Route;
 final class MainController extends AbstractController
 {
     #[Route(name: 'admin_home')]
-    public function index():Response
+    public function index(
+        ClasseRepository $classeRepository,
+        StaffRepository $staffRepository,
+        StudentRepository $studentRepository
+    ):Response
     {
-        return $this->render('admin/index.html.twig');
+        return $this->render('admin/index.html.twig', [
+            'nbClasses' => $classeRepository->count([]),
+            'nbStaffs' => $staffRepository->count([]),
+            'nbStudents' => $studentRepository->count([]),
+            'studentsByGender' => $studentRepository->countByStudentsByGender(),
+            'studentsByClass' => $studentRepository->countByStudentsByClass(),
+        ]);
     }
 
     #[Route('/school-year/new', name: 'admin_schoolyear_new')]

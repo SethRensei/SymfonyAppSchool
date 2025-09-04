@@ -29,7 +29,6 @@ class SchoolYear
     {
         $this->ongoing = 2;
         $this->created_at = new \DateTimeImmutable();
-        $this->enrollments = new ArrayCollection();
     }
 
     public function getId(): ?int

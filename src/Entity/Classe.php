@@ -44,7 +44,6 @@ class Classe
 
     public function __construct()
     {
-        $this->enrollments = new ArrayCollection();
         $this->classeSubjects = new ArrayCollection();
         $this->students = new ArrayCollection();
     }
