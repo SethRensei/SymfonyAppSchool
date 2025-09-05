@@ -85,10 +85,17 @@ class Student
     #[ORM\JoinColumn(nullable: false)]
     private ?Classe $classe = null;
 
+    /**
+     * @var Collection<int, Payment>
+     */
+    #[ORM\OneToMany(targetEntity: Payment::class, mappedBy: 'student')]
+    private Collection $payments;
+
     public function __construct()
     {
         $this->is_orphan = false;
         $this->created_at = new \DateTimeImmutable();
+        $this->payments = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -269,6 +276,36 @@ class Student
     public function setClasse(?Classe $classe): static
     {
         $this->classe = $classe;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Payment>
+     */
+    public function getPayments(): Collection
+    {
+        return $this->payments;
+    }
+
+    public function addPayment(Payment $payment): static
+    {
+        if (!$this->payments->contains($payment)) {
+            $this->payments->add($payment);
+            $payment->setStudent($this);
+        }
+
+        return $this;
+    }
+
+    public function removePayment(Payment $payment): static
+    {
+        if ($this->payments->removeElement($payment)) {
+            // set the owning side to null (unless already changed)
+            if ($payment->getStudent() === $this) {
+                $payment->setStudent(null);
+            }
+        }
 
         return $this;
     }

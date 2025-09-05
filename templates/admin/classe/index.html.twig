@@ -3,14 +3,14 @@
 {% block title %}Classes Accueil | Sharon School - Admin{% endblock %}
 
 {% set category_colors = {
-    'Classe d\'examen': 'bg-secondary',
-    'Classe de passage': 'bg-success'
+    'EXAM': 'bg-secondary',
+    'PASS': 'bg-success'
 } %}
 {% set cycle_colors = {
-    'Maternelle': 'bg-primary',
-    'Collège': 'bg-secondary',
-    'Primaire': 'bg-warning',
-    'Lycée': 'bg-success'
+    'KINDERGARTEN': 'bg-primary',
+    'MIDDLE_SCHOOL': 'bg-secondary',
+    'ELEMENTARY_SCHOOL': 'bg-warning',
+    'HIGH_SCHOOL': 'bg-success'
 } %}
 
 {% block body %}
@@ -38,13 +38,13 @@
                     <td scope="row">#{{ classe.id }}</td>
                     <td>{{ classe.name }}</td>
                     <td>
-                        <span class="badge p-2 {{ cycle_colors[classe.cycle.value]|default('bg-primary') }}">
-                            {{ classe.cycle.value }}
+                        <span class="badge p-2 {{ cycle_colors[classe.cycle.name]|default('bg-primary') }}">
+                            {{ classe.cycle.label() }}
                         </span>
                     </td>
                     <td>
-                        <span class="badge p-2 {{ category_colors[classe.category.value]|default('bg-primary') }}">
-                            {{ classe.category.value }}
+                        <span class="badge p-2 {{ category_colors[classe.category.name]|default('bg-primary') }}">
+                            {{ classe.category.label() }}
                         </span>
                     </td>
                     <td>

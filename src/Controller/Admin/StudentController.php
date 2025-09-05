@@ -2,8 +2,8 @@
 
 namespace App\Controller\Admin;
 
-use App\Entity\Student;
-use App\Form\StudentType;
+use App\Entity\{Payment, Student};
+use App\Form\{PaymentType, StudentType};
 use App\Repository\StudentRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -43,11 +43,25 @@ final class StudentController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}-show', name: 'admin_student_show', methods: ['GET'])]
-    public function show(Student $student): Response
+    #[Route('/{id}-show', name: 'admin_student_show', methods: ['GET', 'POST'])]
+    public function show(Student $student, Request $request, EntityManagerInterface $em): Response
     {
+        $payment = new Payment();
+        $payment->setStudent($student);
+
+        $form = $this->createForm(PaymentType::class, $payment);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $em->persist($payment);
+            $em->flush();
+            $this->addFlash('success', 'Paiement ajouté avec succès.');
+            return $this->redirectToRoute('admin_student_show', ['id' => $student->getId()], Response::HTTP_SEE_OTHER);
+        }
+
         return $this->render('admin/student/show.html.twig', [
             'student' => $student,
+            'form' => $form,
         ]);
     }
 

@@ -4,13 +4,13 @@ namespace App\Enum;
 
 enum Periodicity : string
 {
-    case YEARLY = 'Annuel';
-    case MONTHLY = 'Mensuel';
-    case BI_MONTHLY = 'Bimensuel';
-    case WEEKLY = 'Hebdomadaire';
-    case DAILY = 'Journalier';
-    case HOURLY = 'Horaire';
-    case ONE_TIME = 'Ponctuel';
+    case YEARLY = 'YEARLY';
+    case MONTHLY = 'MONTHLY';
+    case BI_MONTHLY = 'BI MONTHLY';
+    case WEEKLY = 'WEEKLY';
+    case DAILY = 'DAILY';
+    case HOURLY = 'HOURLY';
+    case ONE_TIME = 'ONE TIME';
 
     public function label(): string
     {

@@ -2,7 +2,6 @@
 
 namespace App\Form;
 
-use App\Entity\Staff;
 use App\Entity\StaffAndRoles;
 use App\Entity\StaffRoles;
 use App\Enum\Periodicity;
@@ -12,7 +11,6 @@ use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\MoneyType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
-use Symfony\Component\Validator\Constraints\Choice;
 
 class StaffAndRolesType extends AbstractType
 {
@@ -28,8 +26,8 @@ class StaffAndRolesType extends AbstractType
             ->add('periodicity', ChoiceType::class, [
                 'label' => 'Périodicité',
                 'choices' => Periodicity::cases(),
-                'choice_label' => fn(Periodicity $periodicity) => $periodicity->value,
-                'choice_value' => fn(?Periodicity $periodicity) => $periodicity?->name,
+                'choice_label' => fn(Periodicity $periodicity) => $periodicity->label(),
+                'choice_value' => fn(?Periodicity $periodicity) => $periodicity?->value,
             ])
             ->add('roles', EntityType::class, [
                 'class' => StaffRoles::class,

@@ -82,19 +82,28 @@
         </div>
     </div>
     <script src="{{ asset('styles/js/chart.js') }}"></script>
+    <script src="{{ asset('styles/js/chartjs-plugin-datalabels.js') }}"></script>
     <script>
         const ctxClasse = document.getElementById('studentsByClassChart');
         const ctxGenre = document.getElementById('studentsByGenderChart');
+        
+        let dataClasse = {{ studentsByClass|json_encode|raw }}
+        dataClasse.sort((a, b) => a.total - b.total);
         new Chart(ctxClasse, {
             type: 'bar',
             data: {
-                labels: {{ studentsByClass|map(c => c.classe)|json_encode|raw }},
+                labels: dataClasse.map(c => c.classe),
                 datasets: [{
                     label: 'Total d\'élèves',
-                    data: {{ studentsByClass|map(c => c.total)|json_encode|raw }},
-                    backgroundColor: 'rgba(54, 162, 235, 0.2)',
-                    borderColor: 'rgba(54, 162, 235, 1)',
-                    borderWidth: 1
+                    data: dataClasse.map(c => c.total),
+                    backgroundColor: [
+                        '#36a2eb',
+                        '#dbb023',
+                        '#ca41e6',
+                        '#dfec23',
+                        '#30bab3',
+                        '#ffd25d',
+                    ],
                 }]
             },
             options: {
@@ -117,13 +126,33 @@
                 labels: {{ studentsByGender|map(c => c.gender)|json_encode|raw }},
                 datasets: [{
                     label: 'Répartition par genre',
-                    data: {{ studentsByGender|map(c => c.total)|json_encode|raw }}
+                    data: {{ studentsByGender|map(c => c.total)|json_encode|raw }},
+                    backgroundColor: [
+                        '#30BAB3',
+                        '#ffd25d',
+                    ],
                 }]
             },
             options: {
                 responsive: true,
-                maintainAspectRatio: false // ✅ sinon le height n'est pas pris en compte
-            }
-        });
+                maintainAspectRatio: false, // ✅ sinon le height n'est pas pris en compte
+                plugins: {
+                    datalabels: {
+                        formatter: (value, ctx) => {
+                            const dataArr = ctx.chart.data.datasets[0].data;
+                            let sum = dataArr.reduce((a, b) => a + b, 0);
+                            let percentage = (value * 100 / sum).toFixed(0) + "%";
+                            return percentage;
+                        },
+                        color: '#000',
+                        font: {
+                            weight: 'bold',
+                            size: 14
+                        }
+                    }
+                }
+            },
+        plugins: [ChartDataLabels]
+    });
     </script>
 {% endblock %}

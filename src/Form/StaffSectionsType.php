@@ -3,7 +3,6 @@
 namespace App\Form;
 
 use App\Entity\Sections;
-use App\Entity\Staff;
 use App\Entity\StaffSections;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;

@@ -24,11 +24,18 @@ class SchoolYear
     #[ORM\Column]
     private ?\DateTimeImmutable $created_at = null;
 
+    /**
+     * @var Collection<int, Payment>
+     */
+    #[ORM\OneToMany(targetEntity: Payment::class, mappedBy: 'school_year')]
+    private Collection $payments;
+
 
     public function __construct()
     {
         $this->ongoing = 2;
         $this->created_at = new \DateTimeImmutable();
+        $this->payments = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -66,6 +73,36 @@ class SchoolYear
     public function setCreatedAt(\DateTimeImmutable $created_at): static
     {
         $this->created_at = $created_at;
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Payment>
+     */
+    public function getPayments(): Collection
+    {
+        return $this->payments;
+    }
+
+    public function addPayment(Payment $payment): static
+    {
+        if (!$this->payments->contains($payment)) {
+            $this->payments->add($payment);
+            $payment->setSchoolYear($this);
+        }
+
+        return $this;
+    }
+
+    public function removePayment(Payment $payment): static
+    {
+        if ($this->payments->removeElement($payment)) {
+            // set the owning side to null (unless already changed)
+            if ($payment->getSchoolYear() === $this) {
+                $payment->setSchoolYear(null);
+            }
+        }
+
         return $this;
     }
 

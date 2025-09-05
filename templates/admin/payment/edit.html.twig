@@ -1,0 +1,25 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Modification du paiement d'élève | Sharon School - Admin{% endblock %}
+
+{% block body %}
+    {{ include('_partial/admin/headSection.html.twig', 
+        {
+            'title': 'Modification',
+            'prevPages': [
+                {'url': path('admin_home'), 'title': 'Tableaux'},
+                {'url': path('admin_students'), 'title': 'Liste d\'élèves'},
+                {'url': path('admin_student_show', {'id': payment.student.id}), 'title': 'Info élève'}
+            ],
+            'currentPage': 'Modification'
+        }
+    ) }}
+
+    {{ include('_partial/banner_info.html.twig', { 
+        label: 'info', 
+        message: 'Les champs avec le symbole * sont obligatoires.' 
+    }) }}
+
+    {{ include('admin/payment/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
+
+{% endblock %}

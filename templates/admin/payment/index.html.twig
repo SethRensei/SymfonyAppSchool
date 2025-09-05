@@ -1,0 +1,60 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Recherche Paiements Élève{% endblock %}
+
+{% block body %}
+    <div class="p-4">
+        <h2>Rechercher un élève par matricule</h2>
+        <form method="get" action="{{ path('admin_payment') }}" class="mb-4">
+            <div class="input-group">
+                <button class="btn btn-primary" type="submit"><i class="fas fa-search"></i></button>
+                <input type="text" name="matricule" class="form-control" placeholder="Matricule..." value="{{ matricule|default('') }}" required>
+            </div>
+        </form>
+    </div>
+
+    {% if student %}
+        <div class="row my-5">
+            <div class="col-3">
+                <strong>Matricule :</strong> {{ student.matricule }}
+            </div>
+            <div class="col-3">
+                <strong>Nom : </strong>{{ student.lastname }}
+            </div>
+            <div class="col-3">
+                <strong>Prénom :</strong> {{ student.firstname }}
+            </div>
+            <div class="col-3">
+                <strong>Classe :</strong> {{ student.classe.name }}
+            </div>
+        </div>
+        <table class="table">
+            <thead class="table-success">
+                <tr>
+                    <th>Type</th>
+                    <th>Montant</th>
+                    <th>Période</th>
+                    <th>Date</th>
+                    <th>Année scolaire</th>
+                </tr>
+            </thead>
+            <tbody class="table-group-divider align-middle">
+                {% for payment in payments|sort((a, b) => b.getCreatedAt() <=> a.getCreatedAt()) %}
+                    <tr>
+                        <td>{{ payment.type.label() }}</td>
+                        <td>{{ payment.amount|number_format(2, ',', ' ') }} FCFA</td>
+                        <td>{{ payment.period }}</td>
+                        <td>{{ payment.createdAt|date('d/m/Y H:i') }}</td>
+                        <td>{{ payment.getSchoolYear().label }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center">Aucun paiement trouvé</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% elseif matricule %}
+        <div class="alert alert-warning">Aucun élève trouvé avec ce matricule.</div>
+    {% endif %}
+{% endblock %}

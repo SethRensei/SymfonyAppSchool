@@ -1,0 +1,17 @@
+{{ form_start(form, {'attr': {'class': 'row'}}) }}
+    <div class="col-12 col-md-3">
+        {{ form_row(form.type) }}
+    </div>
+    <div class="col-12 col-md-3">
+        {{ form_row(form.amount) }}
+    </div>
+    <div class="col-12 col-md-3">
+        {{ form_row(form.period) }}
+    </div>
+    <div class="col-12 col-md-3">
+        {{ form_row(form.school_year) }}
+    </div>
+    <div class="col-12 text-end">
+        <button class="btn btn-outline-success">{{ button_label|default('Enregistrer') }}</button>
+    </div>
+{{ form_end(form) }}

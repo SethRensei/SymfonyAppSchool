@@ -20,13 +20,13 @@ class ClasseType extends AbstractType
             ])
             ->add('cycle', ChoiceType::class, [
                 'choices' => Cycle::cases(),
-                'choice_label' => fn(Cycle $cycle) => ucfirst($cycle->value),
-                'choice_value' => fn(?Cycle $cycle) => $cycle?->name
+                'choice_label' => fn(Cycle $cycle) => ucfirst($cycle->label()),
+                'choice_value' => fn(?Cycle $cycle) => $cycle?->value
             ])
             ->add('category', ChoiceType::class, [
                 'choices' => Category::cases(),
-                'choice_label' => fn(Category $category) => ucfirst($category->value),
-                'choice_value' => fn(?Category $category) => $category?->name
+                'choice_label' => fn(Category $category) => ucfirst($category->label()),
+                'choice_value' => fn(?Category $category) => $category?->value
             ])
         ;
     }

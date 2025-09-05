@@ -78,6 +78,19 @@
             margin-bottom: 10px;
         }
         
+        .profile-body {
+            position: relative;
+            max-height: 205px;
+            overflow: auto;
+            margin-top: 15px;
+        }
+
+        .profile-body .table-responsive thead th {
+            position: sticky;
+            top: 0;
+            z-index: 1; 
+        }
+
         .profile-stats {
             display: flex;
             gap: 15px;
@@ -136,6 +149,18 @@
         }
     </style>
 
+    {{ include('_partial/admin/headSection.html.twig', 
+        {
+            'title': 'Détail Elève',
+            'prevPages': [
+                {'url': path('admin_home'), 'title': 'Tableaux'},
+                {'url': path('admin_students'), 'title': 'Liste d\'élèves'},
+            ],
+            'currentPage': 'Information'
+        }
+    ) }}
+    {{ include('_partial/flash_messages.html.twig') }}
+    
     <div class="profile-card">
         <div class="pattern"></div>
         <div class="profile-badge">{{ student.gender.value }} / en {{ student.classe.name }}</div>
@@ -177,6 +202,40 @@
                     </table>
                 </div>
             </div>
+            <div class="profile-body mb-3">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-success">
+                            <tr>
+                                <th scope="col">Type</th>
+                                <th scope="col">Montant</th>
+                                <th scope="col">Période</th>
+                                <th scope="col">Date</th>
+                                <th scope="col">Année scolaire</th>
+                                <th scope="col">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="table-group-divider align-middle">
+                            {% for payment in student.getPayments()|sort((a, b) => b.getCreatedAt() <=> a.getCreatedAt()) %}
+                                <tr>
+                                    <td>{{ payment.type.label() }}</td>
+                                    <td>{{ payment.amount|number_format(2, ',', ' ') }} FCFA</td>
+                                    <td>{{ payment.period }}</td>
+                                    <td>{{ payment.getCreatedAt()|date('d/m/Y H:i:s') }}</td>
+                                    <td>{{ payment.getSchoolYear().label }}</td>
+                                    <td>
+                                        <a href="{{ path('admin_pay_edit', {'id': payment.id}) }}" class="btn btn-warning btn-sm"><i class="fas fa-edit"></i></a>
+                                    </td>
+                                </tr>
+                            {% else %}
+                                <tr>
+                                    <td colspan="6" class="text-center fs-4">Aucun Paiement trouvé</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
             <div class="profile-stats">
                 <div class="stat">
                     <span class="stat-number">
@@ -197,9 +256,14 @@
                     <span class="stat-label">Tel</span>
                 </div>
                 <div class="prof-end">
-                    <a href="{{ path('admin_student_edit', {'id': student.id}) }}"><i class="fas fa-edit"></i></a>
+                    <a href="{{ path('admin_student_edit', {'id': student.id}) }}"><i class="fas fa-edit fs-5 me-2"></i></a>
                 </div>
             </div>
         </div>
+    </div>
+
+    <div class="my-3">
+        <h3 class="mb-4">Ajouter un Paiement</h3>
+        {{ include('admin/payment/_form.html.twig') }}
     </div>
 {% endblock %}

@@ -123,7 +123,7 @@
         </div>
         <button type="button" id="add-roles" class="btn btn-outline-primary mb-5">Ajouter fonction</button>
         
-        <div class="mt-5" id="staff_sections"
+        <div id="staff_sections"
             data-prototype="
             <div class='staff-section-item row'>
                 <div class='col-6'>
@@ -138,13 +138,13 @@
             </div>
             ">
             <h5 class="mb-3 btn btn-warning">RUBRIQUE (Primes, Retenues,...)</h5>
-            {% for staffRoleForm in form.staffSections %}
+            {% for staffSectForm in form.staffSections %}
                 <div class="staff-section-item row">
                     <div class="col-6">
-                        {{ form_row(staffRoleForm.section) }}
+                        {{ form_row(staffSectForm.section) }}
                     </div>
                     <div class="col-6">
-                        {{ form_row(staffRoleForm.amount) }}
+                        {{ form_row(staffSectForm.amount) }}
                     </div>
                     <div class='col-12 mt-2 d-flex justify-content-end'>
                         <button type='button' class='btn btn-outline-danger remove-item'>Supprimer</button>
@@ -162,37 +162,37 @@
 
 <script>
 
-function addCollectionItem(listId) {
-  const list = document.getElementById(listId);
-  const prototype = list.dataset.prototype;
-  const index = list.querySelectorAll('.staff-role-item').length;
-  const newItemHtml = prototype.replace(/__name__/g, index);
-  const wrapper = document.createElement('div');
-  wrapper.innerHTML = newItemHtml;
-  const newItem = wrapper.firstElementChild;
-  
-  // ajouter l’event "remove"
-  newItem.querySelector('.remove-item').addEventListener('click', () => {
-    newItem.remove();
-  });
+    function addCollectionItem(listId) {
+    const list = document.getElementById(listId);
+    const prototype = list.dataset.prototype;
 
-  list.appendChild(newItem);
-}
+    // Déterminer le bon sélecteur en fonction de la collection
+    const itemClass = listId === 'staff_roles' ? '.staff-role-item' : '.staff-section-item';
+    
+    const index = list.querySelectorAll(itemClass).length;
+    const newItemHtml = prototype.replace(/__name__/g, index);
 
-// bouton ajout
-document.getElementById('add-roles').addEventListener('click', () => addCollectionItem('staff_roles'));
-document.getElementById('add-sections').addEventListener('click', () => addCollectionItem('staff_sections'));
+    const wrapper = document.createElement('div');
+    wrapper.innerHTML = newItemHtml;
+    const newItem = wrapper.firstElementChild;
 
-// bouton suppression déjà existants (ceux générés côté serveur)
-document.querySelectorAll('#staff_roles .remove-item').forEach(btn => {
-  btn.addEventListener('click', (e) => {
-    e.target.closest('.staff-role-item').remove();
-  });
-});
-document.querySelectorAll('#staff_sections .remove-item').forEach(btn => {
-  btn.addEventListener('click', (e) => {
-    e.target.closest('.staff-section-item').remove();
-  });
-});
+    // ajouter l’event "remove"
+    newItem.querySelector('.remove-item').addEventListener('click', () => {
+        newItem.remove();
+    });
+
+    list.appendChild(newItem);
+    }
+
+    // bouton ajout
+    document.getElementById('add-roles').addEventListener('click', () => addCollectionItem('staff_roles'));
+    document.getElementById('add-sections').addEventListener('click', () => addCollectionItem('staff_sections'));
+
+    // bouton suppression déjà existants
+    document.querySelectorAll('#staff_roles .remove-item, #staff_sections .remove-item').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        e.target.closest('.staff-role-item, .staff-section-item').remove();
+    });
+    });
 
 </script>
