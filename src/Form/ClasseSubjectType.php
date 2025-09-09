@@ -21,8 +21,6 @@ class ClasseSubjectType extends AbstractType
             'label' => 'Classe *', 
             'class' => Classe::class,
             'choice_label' => 'name',
-            'query_builder' => fn(\Doctrine\ORM\EntityRepository $er) => $er->createQueryBuilder('c')
-                ->orderBy('c.name', 'ASC')
         ])
         ->add('subject', EntityType::class, [
             'label' => 'Matière *',

@@ -1,0 +1,17 @@
+<p class="mb-2">
+Bonjour,<br>
+Je viens par ce courrier vous adresser une demande d'inscription dans votre établissement. <br>
+Veuillez trouver les informations demandées ci-dessous !
+</p>
+
+<li><strong>Nom :</strong> {{ data.lastname }}</li>
+<li><strong>Prénom :</strong> {{ data.firstname }}</li>
+<li><strong>Date de naissance :</strong> {{ data.birthDate|date('d/m/Y') }}</li>
+<li><strong>Sexe :</strong> {{ data.gender.label() }}</li>
+<li><strong>Classe :</strong> {{ data.classe }}</li>
+<li><strong>Localisation :</strong> {{ data.location.name }}</li>
+<li><strong>Nom du parent :</strong> {{ data.p_lastname }}</li>
+<li><strong>Prénom du parent :</strong> {{ data.p_firstname }}</li>
+<li><strong>Téléphone du parent :</strong> {{ data.phone_number }}</li>
+<li><strong>Email du parent :</strong> {{ data.email }}</li>
+<li><strong>Profession du parent :</strong> {{ data.profession }}</li>

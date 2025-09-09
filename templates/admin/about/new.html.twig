@@ -1,0 +1,18 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Créer - A propos | Sharon School - Admin{% endblock %}
+
+{% block body %}
+    {{ include('_partial/admin/headSection.html.twig', 
+        {
+            'title': 'Création A propos',
+            'prevPages': [
+                {'url': path('admin_home'), 'title': 'Tableaux'},
+            ],
+            'currentPage': 'Nouveau'
+        }
+    ) }}
+
+    {{ include('admin/about/_form.html.twig') }}
+
+{% endblock %}

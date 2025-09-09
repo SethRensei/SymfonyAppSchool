@@ -168,7 +168,9 @@
             <div class="row">
                 <div class="col-5">
                     <h2 class="profile-name">{{ student.firstname }} {{ student.lastname }}</h2>
-                    <p class="profile-title">Mat : {{ student.matricule }}</p>
+                    <p class="profile-title">Mat : {{ student.matricule }}
+                    <br>Site : {{ student.location.name }}
+                    </p>
                     <p>Addr : {{ student.address }}</p>
                     <p>Email : {{ student.email ?? '-' }}</p>
                     <p>L Naiss : {{ student.birthplace ?? '-' }}</p>

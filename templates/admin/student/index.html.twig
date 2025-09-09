@@ -30,7 +30,7 @@
                     <td>{{ student.matricule }}</td>
                     <td>{{ student.lastname }} {{ student.firstname }}</td>
                     <td>{{ student.birthday ? student.birthday|date('d/m/Y') : '' }}</td>
-                    <td>{{ student.gender.value }}</td>
+                    <td>{{ student.gender.label() }}</td>
                     <td>{{ student.nationality }}</td>
                     <td>{{ student.address }}</td>
                     <td>

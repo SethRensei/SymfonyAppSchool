@@ -2,8 +2,14 @@
 
 namespace App\Controller;
 
+use App\DTO\{ContactDTO, EnrollmentDTO};
+use App\Form\{ContactType, EnrollmentType};
+use App\Repository\AboutRepository;
+use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class MainController extends AbstractController
@@ -15,8 +21,76 @@ final class MainController extends AbstractController
     }
 
     #[Route('/about', 'app_about')]
-    public function about(): Response
+    public function about(AboutRepository $repository): Response
     {
-        return $this->render("main/about.html.twig");
+        $about = $repository->find(1);
+        return $this->render("main/about.html.twig", [
+            'about' => $about,
+        ]);
     }
+
+    #[Route('/registration-student', 'app_enrollment', methods: ['GET', 'POST'])]
+    public function enrollment(Request $request, MailerInterface $mailer): Response
+    {
+        $data = new EnrollmentDTO();
+        $form = $this->createForm(EnrollmentType::class, $data);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $mail = (new TemplatedEmail())
+                ->to($_ENV['MY_MAIL'])
+                ->from($data->email)
+                ->subject('Demande d\'inscription')
+                ->context(['data' => $data])
+                ->htmlTemplate('emails/enrollment.html.twig');
+            
+            try {
+                $mailer->send($mail);
+                $this->addFlash('success', 'Demande d\'inscription envoyée avec succès');
+                return $this->redirectToRoute('app_enrollment');
+            } catch (\Throwable $th) {
+                $this->addFlash('danger', 'Demande non envoyée');
+            }
+        }
+
+        return $this->render('main/enrollment.html.twig', [
+            'form' => $form->createView(),
+        ]);
+    }
+
+    #[Route('/contact', 'app_contact')]
+    public function contact(Request $request, MailerInterface $mailer): Response
+    {
+        $data = new ContactDTO();
+
+        $form = $this->createForm(ContactType::class, $data);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $mail = (new TemplatedEmail())
+                ->to($_ENV['MY_MAIL'])
+                ->from($data->email)
+                ->subject($data->subject)
+                ->htmlTemplate('emails/contact.html.twig')
+                ->context(['data' => $data]);
+            try {
+                $mailer->send($mail);
+                $this->addFlash('success', 'Votre mail a bien été envoyé');
+                return $this->redirectToRoute('app_contact');
+            } catch (\Exception $e) {
+                $this->addFlash('danger', 'Impossible d\'envoyer le mail');
+            }
+
+        }
+        return $this->render('main/contact.html.twig', [
+            'form' => $form->createView(),
+        ]);
+    }
+
+    #[Route('/exams', 'app_exams')]
+    public function exams(): Response
+    {
+        return $this->render('main/exams.html.twig');
+    }
+
 }

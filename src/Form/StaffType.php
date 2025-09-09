@@ -60,8 +60,8 @@ class StaffType extends AbstractType
             ->add('gender', ChoiceType::class, [
                 'label' => 'Sexe *',
                 'choices' => Gender::cases(),
-                'choice_label' => fn(Gender $gender) => $gender->value,
-                'choice_value' => fn(?Gender $gender) => $gender?->name,
+                'choice_label' => fn(Gender $gender) => $gender->label(),
+                'choice_value' => fn(?Gender $gender) => $gender?->value,
             ])
             ->add('nationality', TextType::class, [
                 'label' => 'Nationalité',

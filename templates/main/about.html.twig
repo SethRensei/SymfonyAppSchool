@@ -10,10 +10,10 @@
     <div class="container-xl mt-5">
         <div class="row row-cols-auto">
             <div class="col-12 col-md-6 col-lg-6 mb-2">
-                <img src="images/sharon_entrance-2.jpg" class="sh-img">
+                <img src="{{ vich_uploader_asset(about) ?? asset('images/sharon_entrance-2.jpg') }}" class="sh-img">
             </div>
             <div class="col-12 col-md-6 col-lg-6 mb-2">
-                <p class="txt-color">Sharon School a été fondée en .... à ...., République du Congo. Notre mission est de fournir une éducation de qualité, adaptée aux besoins de chaque élève, pour les préparer à un avenir brillant.</p>
+                <p class="txt-color">{{ about.content }}</p>
                 <div class="mt-5 p-2">
                     <div class="stats-grid">
                         <div class="stat-card">

@@ -18,7 +18,7 @@ final class StudentController extends AbstractController
     public function index(StudentRepository $studentRepository): Response
     {
         return $this->render('admin/student/index.html.twig', [
-            'students' => $studentRepository->findBy([], ['id' => 'DESC']),
+            'students' => $studentRepository->findBy([], ['matricule' => 'DESC']),
         ]);
     }
 
@@ -74,7 +74,7 @@ final class StudentController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
 
-            return $this->redirectToRoute('admin_students', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('admin_student_show', ['id' => $student->getId()], Response::HTTP_SEE_OTHER);
         }
 
         return $this->render('admin/student/edit.html.twig', [

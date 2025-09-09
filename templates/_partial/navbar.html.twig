@@ -9,9 +9,9 @@
         <ul class="nav-bar">
             <li class="{{ app.current_route == 'app_home' ? 'active' : '' }}"><a href="{{ path('app_home') }}">Accueil</a></li>
             <li class="{{ app.current_route == 'app_about' ? 'active' : '' }}"><a href="{{ path('app_about') }}">À propos</a></li>
-            <li><a href="">Inscription</a></li>
-            <li><a href="">Contact</a></li>
-            <li><a href="">Examens</a></li>
+            <li class="{{ app.current_route == 'app_enrollment' ? 'active' : '' }}"><a href="{{ path('app_enrollment') }}">Inscription</a></li>
+            <li class="{{ app.current_route == 'app_contact' ? 'active' : '' }}"><a href="{{ path('app_contact') }}">Contact</a></li>
+            <li class="{{ app.current_route == 'app_exams' ? 'active' : '' }}"><a href="{{ path('app_exams') }}">Examens</a></li>
         </ul>
         <button id="menu" class="bg-transparent btn-toggle-menu p-3">
             <i class="fas fa-bars fa-2x"></i>

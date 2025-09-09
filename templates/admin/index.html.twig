@@ -3,6 +3,9 @@
 
 {% block body %}
     <div class="d-flex justify-content-end my-4">
+        <a href="{{ path('admin_about_edit', {'id': 1}) }}" class="btn btn-outline-primary me-2">
+            Modifier A  propos <i class="fas fa-gear"></i>
+        </a>
         <a href="{{ path('admin_schoolyear_new') }}" class="btn btn-outline-primary">
             Nouvelle Année
         </a>

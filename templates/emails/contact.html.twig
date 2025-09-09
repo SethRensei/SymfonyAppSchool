@@ -1,0 +1,50 @@
+<style>
+    .contact-mail-container {
+        background: #f9f9f9;
+        border-radius: 10px;
+        padding: 24px;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #333;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+        max-width: 500px;
+        margin: 0 auto;
+        height: 450px;
+    }
+    .contact-mail-header {
+        font-size: 1.3em;
+        font-weight: bold;
+        color: #4a6fa5;
+        margin-bottom: 18px;
+        text-align: center;
+    }
+    .contact-mail-list {
+        list-style: none;
+        padding: 0;
+        margin-bottom: 20px;
+    }
+    .contact-mail-list li {
+        padding: 8px 0;
+        border-bottom: 1px solid #eaeaea;
+        font-size: 1em;
+    }
+    .contact-mail-message {
+        background: #fff;
+        border-radius: 8px;
+        padding: 16px;
+        border: 1px solid #eaeaea;
+        font-size: 1.05em;
+        margin-top: 10px;
+    }
+</style>
+
+<div class="contact-mail-container">
+    <div class="contact-mail-header">Nouveau message de contact</div>
+    <ul class="contact-mail-list">
+        <li><strong>Nom :</strong> {{ data.name }}</li>
+        <li><strong>N° téléphone :</strong> {{ data.phone }}</li>
+    </ul>
+    <div class="contact-mail-message">
+        <strong>Message :</strong><br>
+        {{ data.message }}
+    </div>
+</div>

@@ -172,7 +172,7 @@
                 <tr>
                     <td>{{ staff.id }}</td>
                     <td>{{ staff.lastname }} {{ staff.firstname }}</td>
-                    <td>{{ staff.gender.value }}</td>
+                    <td>{{ staff.gender.label() }}</td>
                     <td>{{ staff.nationality }}</td>
                     <td>{{ staff.phoneNumber1 }} <br> {{ staff.phoneNumber2 }}</td>
                     <td>{{ staff.address }}</td>
@@ -201,7 +201,7 @@
             {% set modalBody %}
                 <div class="profile-card">
                     <div class="pattern"></div>
-                    <div class="profile-badge">{{ item.gender.value }} & {{ item.maritalStatus }}</div>
+                    <div class="profile-badge">{{ item.gender.label() }} & {{ item.maritalStatus }}</div>
                     <div class="profile-content">
                         <img src="{{ vich_uploader_asset(item) ?? asset('images/default-profile.png') }}" alt="{{ item.lastname }}" class="profile-image">
                         <div class="row">

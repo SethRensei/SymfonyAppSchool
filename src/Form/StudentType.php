@@ -3,7 +3,7 @@
 namespace App\Form;
 
 use App\Enum\Gender;
-use App\Entity\{Classe, ParentStudent, Student};
+use App\Entity\{Classe, Location, ParentStudent, Student};
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
@@ -38,8 +38,8 @@ class StudentType extends AbstractType
             ->add('gender', ChoiceType::class, [
                 'label' => 'Sexe *',
                 'choices' => Gender::cases(),
-                'choice_label' => fn(Gender $gender) => $gender->value,
-                'choice_value' => fn(?Gender $gender) => $gender?->name,
+                'choice_label' => fn(Gender $gender) => $gender->label(),
+                'choice_value' => fn(?Gender $gender) => $gender?->value,
             ])
             ->add('nationality', TextType::class, [
                 'label' => 'Nationalité',
@@ -84,6 +84,15 @@ class StudentType extends AbstractType
                 'class' => Classe::class,
                 'choice_label' => 'name',
                 'label' => 'Classe *',
+                'required' => false,
+                'placeholder' => 'Sélectionnez une classe',
+            ])
+            ->add('location', EntityType::class, [
+                'label' => 'Site *',
+                'class' => Location::class,
+                'required' => false,
+                'choice_label' => fn(Location $location) => $location->getName() . ' - ' . $location->getAddress(),
+                'placeholder' => 'Sélectionnez un site',
             ])
         ;
     }

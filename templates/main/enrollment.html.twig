@@ -1,0 +1,60 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription Élève - Sharon School{% endblock %}
+
+{% block body %}
+    <div class="page-title" style="background-image: url(images/sharon_building-1.jpg)">
+        <div class="container position-relative">
+            <h1>Inscrire son enfant</h1>
+        </div>
+    </div>
+
+    <div class="p-4">
+        <div class="container p-5 rounded-3 shadow" style="background-color: #e6f0ff;">
+            {{ form_start(form, { 'attr': { 'class': 'row text-dark' } }) }}
+            <div class="col-6 row g-3">
+                <h2 class="h4">Informations de l'élève</h2>
+                <div class="col-12">
+                    {{ form_row(form.lastname) }}
+                </div>
+                <div class="col-12">
+                    {{ form_row(form.firstname) }}
+                </div>
+                <div class="col-12">
+                    {{ form_row(form.gender) }}
+                </div>
+                <div class="col-12">
+                    {{ form_row(form.birthDate) }}
+                </div>
+                <div class="col-6">
+                    {{ form_row(form.classe) }}
+                </div>
+                <div class="col-6">
+                    {{ form_row(form.location) }}
+                </div>
+            </div>
+            <div class="col-6 row g-3">
+                <h2 class="h4">Informations du parent/tuteur</h2>
+                <div class="col-12">
+                    {{ form_row(form.p_lastname) }}
+                </div>
+                <div class="col-12">
+                    {{ form_row(form.p_firstname) }}
+                </div>
+                <div class="col-12">
+                    {{ form_row(form.email) }}
+                </div>
+                <div class="col-12">
+                    {{ form_row(form.phone_number) }}
+                </div>
+                <div class="col-12">
+                    {{ form_row(form.profession) }}
+                </div>
+            </div>
+            <div class="col-12 mt-4 text-center">
+                <button type="submit" class="btn btn-outline-primary rounded-pill"><i class="fas fa-envelope me-2"></i>Envoyer l'inscription</button>
+            </div>
+            {{ form_end(form) }}
+        </div>
+    </div>
+{% endblock %}

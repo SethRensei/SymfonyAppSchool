@@ -83,6 +83,7 @@ class Student
 
     #[ORM\ManyToOne(inversedBy: 'students')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Assert\NotBlank(message: 'Ce champ ne doit pas être vide.')]
     private ?Classe $classe = null;
 
     /**
@@ -90,6 +91,11 @@ class Student
      */
     #[ORM\OneToMany(targetEntity: Payment::class, mappedBy: 'student')]
     private Collection $payments;
+
+    #[ORM\ManyToOne(inversedBy: 'students')]
+    #[ORM\JoinColumn(nullable: false)]
+    #[Assert\NotBlank(message: 'Ce champ ne doit pas être vide.')]
+    private ?Location $location = null;
 
     public function __construct()
     {
@@ -306,6 +312,18 @@ class Student
                 $payment->setStudent(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getLocation(): ?Location
+    {
+        return $this->location;
+    }
+
+    public function setLocation(?Location $location): static
+    {
+        $this->location = $location;
 
         return $this;
     }

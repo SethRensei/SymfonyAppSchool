@@ -22,7 +22,7 @@ class StudentListener
 
         $em = $args->getObjectManager();
         $id = $entity->getId();
-        $matricule = sprintf('CSSSA%05d', $id);
+        $matricule = sprintf('CSSSA%04d', $id);
 
         // récupération du nom réel de la table (au cas où)
         $meta = $em->getClassMetadata(get_class($entity));
