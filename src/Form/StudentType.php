@@ -3,7 +3,7 @@
 namespace App\Form;
 
 use App\Enum\Gender;
-use App\Entity\{Classe, Location, ParentStudent, Student};
+use App\Entity\{Classe, Location, ParentStudent, SchoolYear, Student};
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
@@ -93,6 +93,16 @@ class StudentType extends AbstractType
                 'required' => false,
                 'choice_label' => fn(Location $location) => $location->getName() . ' - ' . $location->getAddress(),
                 'placeholder' => 'Sélectionnez un site',
+            ])
+            ->add('school_year', EntityType::class, [
+                'class' => SchoolYear::class,
+                'choice_label' => 'label',
+                'placeholder' => 'Choissez l\'année scolaire',
+                'label' => 'Année scolaire *',
+                'query_builder' => function (\Doctrine\ORM\EntityRepository $er) {
+                    return $er->createQueryBuilder('sy')
+                        ->orderBy('sy.label', 'DESC');
+                },
             ])
         ;
     }

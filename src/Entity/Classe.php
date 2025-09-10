@@ -119,4 +119,9 @@ class Classe
         return $this;
     }
 
+    public function getClasseSubjects(): Collection
+    {
+        return $this->classeSubjects;
+    }
+
 }

@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexoin ! - Sharon School{% endblock %}
+
+{% block body %}
+<div class="form-login text-color">
+    <div class="wrapper">
+        <form method="post" class="d-flex justify-content-center flex-column">
+            {% if error %}
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    {{ error.messageKey|trans(error.messageData, 'security') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+                </div>
+            {% endif %}
+
+            {% if app.user %}
+                <div class="mb-3">
+                    Déjà connecté {{ app.user.userIdentifier }}, <a href="{{ path('app_logout') }}">Déconnecter</a>
+                </div>
+            {% endif %}
+
+            <h2 class="font-weight-normal">Connexoin</h2>
+            <div class="input-field">
+                <input type="email" value="{{ last_username }}" name="email" id="inputEmail" autocomplete="email" required autofocus>
+                <label for="inputEmail">Votre e-mail</label>
+            </div>
+            <div class="input-field">
+                <input type="password" name="password" id="inputPassword" autocomplete="current-password" required>
+                <label for="inputPassword">Votre mot de passe</label>
+            </div>
+            <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+
+            <div class="forget">
+                <label for="remember">
+                    <input type="checkbox" name="_remember_me" id="remember"> Se souvenir de moi
+                </label>
+            </div>
+
+            <button type="submit" class="btn-login">Se connecter</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

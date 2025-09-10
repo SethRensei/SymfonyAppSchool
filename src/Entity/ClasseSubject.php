@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\ClasseSubjectRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -18,12 +20,12 @@ class ClasseSubject
 
     #[ORM\ManyToOne(inversedBy: 'classeSubjects')]
     #[ORM\JoinColumn(nullable: false)]
-    #[Assert\NotBlank(message: 'Ce champ ne doit pas être vide.')]
+    #[Assert\NotBlank(message: 'Un choix est obligatoire.')]
     private ?Classe $classe = null;
 
     #[ORM\ManyToOne(inversedBy: 'classeSubjects')]
     #[ORM\JoinColumn(nullable: false)]
-    #[Assert\NotBlank(message: 'Ce champ ne doit pas être vide.')]
+    #[Assert\NotBlank(message: 'Un choix est obligatoire.')]
     private ?Subjects $subject = null;
 
     #[ORM\ManyToOne(inversedBy: 'classeSubjects')]
@@ -39,8 +41,15 @@ class ClasseSubject
     #[ORM\Column]
     private ?\DateTimeImmutable $created_at = null;
 
+    /**
+     * @var Collection<int, Note>
+     */
+    #[ORM\OneToMany(targetEntity: Note::class, mappedBy: 'classe_subject')]
+    private Collection $notes;
+
     public function __construct() {
         $this->created_at = new \DateTimeImmutable();
+        $this->notes = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -100,6 +109,36 @@ class ClasseSubject
     public function setCreatedAt(?\DateTimeImmutable $created_at): static
     {
         $this->created_at = $created_at;
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Note>
+     */
+    public function getNotes(): Collection
+    {
+        return $this->notes;
+    }
+
+    public function addNote(Note $note): static
+    {
+        if (!$this->notes->contains($note)) {
+            $this->notes->add($note);
+            $note->setClasseSubject($this);
+        }
+
+        return $this;
+    }
+
+    public function removeNote(Note $note): static
+    {
+        if ($this->notes->removeElement($note)) {
+            // set the owning side to null (unless already changed)
+            if ($note->getClasseSubject() === $this) {
+                $note->setClasseSubject(null);
+            }
+        }
+
         return $this;
     }
 }

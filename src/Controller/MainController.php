@@ -3,13 +3,16 @@
 namespace App\Controller;
 
 use App\DTO\{ContactDTO, EnrollmentDTO};
+use App\Entity\User;
 use App\Form\{ContactType, EnrollmentType};
 use App\Repository\AboutRepository;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Mailer\MailerInterface;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class MainController extends AbstractController
@@ -17,6 +20,13 @@ final class MainController extends AbstractController
     #[Route('/', name: 'app_home')]
     public function index(): Response
     {
+        // $user = new User();
+        // $user->setEmail('promo@dev.fr')
+        //     ->setFullname('Seth SITA')
+        //     ->setRoles(['ROLE_ADVISOR', 'ROLE_DIRECTOR', 'ROLE_MANAGER', 'ROLE_RECEPTIONIST'])
+        //     ->setPassword($hasher->hashPassword($user, 'askip@123'));
+        // $em->persist($user);
+        // $em->flush();
         return $this->render('main/index.html.twig');
     }
 

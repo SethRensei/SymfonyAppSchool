@@ -1,0 +1,25 @@
+{{ form_start(form) }}
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead class="table-success">
+                <tr>
+                    <th>Matière</th>
+                    <th>Devoir</th>
+                    <th>Devoir dép</th>
+                    <th>Composition</th>
+                </tr>
+            </thead>
+            <tbody class="table-group-divider align-middle">
+                {% for noteForm in form.notes %}
+                    <tr>
+                        <td>{{ noteForm.vars.data.getClasseSubject().subject.name }}</td>
+                        <td>{{ form_widget(noteForm.homework) }}</td>
+                        <td>{{ form_widget(noteForm.departmental_duty) }}</td>
+                        <td>{{ form_widget(noteForm.composition) }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <button class="btn btn-outline-success">{{ button_label|default('Enregistrer') }}</button>
+{{ form_end(form) }}

@@ -44,6 +44,7 @@ class Student
     private ?string $birthplace = null;
 
     #[ORM\Column(enumType: Gender::class)]
+    #[Assert\NotBlank(message: 'Un choix est obligatoire.')]
     private ?Gender $gender = null;
 
     #[ORM\Column(length: 255, nullable: true)]
@@ -83,7 +84,7 @@ class Student
 
     #[ORM\ManyToOne(inversedBy: 'students')]
     #[ORM\JoinColumn(nullable: false)]
-    #[Assert\NotBlank(message: 'Ce champ ne doit pas être vide.')]
+    #[Assert\NotBlank(message: 'Un choix est obligatoire.')]
     private ?Classe $classe = null;
 
     /**
@@ -94,14 +95,33 @@ class Student
 
     #[ORM\ManyToOne(inversedBy: 'students')]
     #[ORM\JoinColumn(nullable: false)]
-    #[Assert\NotBlank(message: 'Ce champ ne doit pas être vide.')]
+    #[Assert\NotBlank(message: 'Un choix est obligatoire.')]
     private ?Location $location = null;
+
+    #[ORM\ManyToOne(inversedBy: 'students')]
+    #[ORM\JoinColumn(nullable: false)]
+    #[Assert\NotBlank(message: 'Un choix est obligatoire.')]
+    private ?SchoolYear $school_year = null;
+
+    /**
+     * @var Collection<int, Note>
+     */
+    #[ORM\OneToMany(targetEntity: Note::class, mappedBy: 'student')]
+    private Collection $notes;
+
+    /**
+     * @var Collection<int, ReportCard>
+     */
+    #[ORM\OneToMany(targetEntity: ReportCard::class, mappedBy: 'student')]
+    private Collection $reportCards;
 
     public function __construct()
     {
         $this->is_orphan = false;
         $this->created_at = new \DateTimeImmutable();
         $this->payments = new ArrayCollection();
+        $this->notes = new ArrayCollection();
+        $this->reportCards = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -282,7 +302,6 @@ class Student
     public function setClasse(?Classe $classe): static
     {
         $this->classe = $classe;
-
         return $this;
     }
 
@@ -324,6 +343,76 @@ class Student
     public function setLocation(?Location $location): static
     {
         $this->location = $location;
+        return $this;
+    }
+
+    public function getSchoolYear(): ?SchoolYear
+    {
+        return $this->school_year;
+    }
+
+    public function setSchoolYear(?SchoolYear $school_year): static
+    {
+        $this->school_year = $school_year;
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Note>
+     */
+    public function getNotes(): Collection
+    {
+        return $this->notes;
+    }
+
+    public function addNote(Note $note): static
+    {
+        if (!$this->notes->contains($note)) {
+            $this->notes->add($note);
+            $note->setStudent($this);
+        }
+
+        return $this;
+    }
+
+    public function removeNote(Note $note): static
+    {
+        if ($this->notes->removeElement($note)) {
+            // set the owning side to null (unless already changed)
+            if ($note->getStudent() === $this) {
+                $note->setStudent(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, ReportCard>
+     */
+    public function getReportCards(): Collection
+    {
+        return $this->reportCards;
+    }
+
+    public function addReportCard(ReportCard $reportCard): static
+    {
+        if (!$this->reportCards->contains($reportCard)) {
+            $this->reportCards->add($reportCard);
+            $reportCard->setStudent($this);
+        }
+
+        return $this;
+    }
+
+    public function removeReportCard(ReportCard $reportCard): static
+    {
+        if ($this->reportCards->removeElement($reportCard)) {
+            // set the owning side to null (unless already changed)
+            if ($reportCard->getStudent() === $this) {
+                $reportCard->setStudent(null);
+            }
+        }
 
         return $this;
     }

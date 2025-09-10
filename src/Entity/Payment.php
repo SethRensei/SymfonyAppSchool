@@ -24,9 +24,11 @@ class Payment
 
     #[ORM\ManyToOne(inversedBy: 'payments')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Assert\NotBlank(message: 'Un choix est obligatoire.')]
     private ?SchoolYear $school_year = null;
 
     #[ORM\Column(enumType: STransaction::class)]
+    #[Assert\NotBlank(message: 'Un choix est obligatoire.')]
     private ?STransaction $type = null;
 
     #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2)]

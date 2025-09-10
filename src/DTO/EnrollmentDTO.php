@@ -19,13 +19,13 @@ class EnrollmentDTO
 
     public ?DateTime $birthDate = null;
 
-    #[Assert\NotBlank(message: 'Ce champ ne doit pas être vide.')]
+    #[Assert\NotBlank(message: 'Un choix est obligatoire.')]
     public ?Gender $gender = null;
 
-    #[Assert\NotBlank(message: 'Ce champ ne doit pas être vide.')]
+    #[Assert\NotBlank(message: 'Un choix est obligatoire.')]
     public string $classe = '';
 
-    #[Assert\NotBlank(message: 'Ce champ ne doit pas être vide.')]
+    #[Assert\NotBlank(message: 'Un choix est obligatoire.')]
     public ?Location $location = null;
 
     #[Assert\NotBlank(message: 'Ce champ ne doit pas être vide.')]

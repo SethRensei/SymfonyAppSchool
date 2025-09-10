@@ -100,8 +100,8 @@
                 </a>
             </li>
             <span class="divider"><hr/></span>
-            <li class="nav-item">
-                <a href="#">
+            <li class="nav-item {{ app.current_route == 'admin_report' ? 'active' : '' }}">
+                <a href="{{ path('admin_report') }}">
                     <span class="icon"><i class="fas fa-file"></i></span>
                     <span class="text">Bulletins</span>
                 </a>

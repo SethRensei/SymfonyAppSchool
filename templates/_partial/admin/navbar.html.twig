@@ -18,9 +18,6 @@
             </div>
             <div class="col-4 align-self-center">
                 <div class="header-right pe-3">
-                    <div class="link">
-                        <a href="{{ path('admin_payment') }}">Transaction</a>
-                    </div>
                     <div class="profile-box">
                         <button class="dropdown-toggle bg-transparent border-0" type="button" id="profile" data-bs-toggle="dropdown" aria-expanded="false">
                             <div class="profile-info">
@@ -30,11 +27,8 @@
                                     </div>
                                     <div>
                                         <h6 class="fw-500">
-                                            Adam Joe
+                                            {{ app.user.fullname }}
                                         </h6>
-                                        <p>
-                                            Admin
-                                        </p>
                                     </div>
                                 </div>
                             </div>
@@ -47,19 +41,19 @@
                                     </div>
                                     <div class="content">
                                         <h4 class="text-sm">
-                                            Adam Joe
+                                            {{ app.user.fullname }}
                                         </h4>
                                         <a class="text-black/40 dark:text-white/40 hover:text-black dark:hover:text-white text-xs" href="#">
-                                            Email@gmail.com
+                                            {{ app.user.email }}
                                         </a>
                                     </div>
                                 </div>
                             </li>
                             <li class="divider"></li>
                             <li>
-                                <a href="#0">
+                                <a href="{{ path('admin_payment') }}">
                                     <i class="fas fa-user"></i>
-                                    View Profile
+                                    Transaction
                                 </a>
                             </li>
                             <li>
@@ -75,16 +69,16 @@
                                 </a>
                             </li>
                             <li>
-                                <a href="#0">
+                                <a href="{{ path('admin_about_new') }}">
                                     <i class="fas fa-cog"></i>
-                                    Settings
+                                    A propos
                                 </a>
                             </li>
                             <li class="divider"></li>
                             <li>
-                                <a href="#0">
+                                <a href="{{ path('app_logout') }}">
                                     <i class="fas fa-sign-out-alt"></i>
-                                    Sign Out
+                                    Déconnecter
                                 </a>
                             </li>
                         </ul>
