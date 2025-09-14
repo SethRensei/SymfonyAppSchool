@@ -2,20 +2,145 @@
 
 namespace App\Controller\Admin;
 
-use App\Entity\{Classe, ReportCard,SchoolYear, Student};
+use App\Enum\ExamEnum;
 use App\Form\ReportCardType;
 use App\Service\ReportCardService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use App\Entity\{Classe, ReportCard,SchoolYear, Student};
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 
 #[Route('/admin/report-card')]
 class ReportCardController extends AbstractController
 {
-    #[Route(path: '/add-note', name: 'admin_report', methods: ['GET'])]
+
+    #[Route(path: '/show-exam', name: 'admin_report', methods: ['GET'])]
     public function index(Request $request, EntityManagerInterface $em): Response
+    {
+        $classes = $em->getRepository(Classe::class)->findAll();
+
+        // liste pour le select (comme avant)
+        $reportsSelect = $em->getRepository(ReportCard::class)
+            ->createQueryBuilder('rs')
+            ->join('rs.school_year', 'sy')
+            ->select('DISTINCT rs.exam_type, sy.id AS school_year_id, sy.label AS label')
+            ->orderBy('rs.exam_type', 'DESC')
+            ->addOrderBy('sy.label', 'DESC')
+            ->getQuery()
+            ->getScalarResult();
+
+        // construction des options (comme déjà fait)
+        $reportOptions = [];
+        $reports = [];
+        $selectedClasse = null;
+        $selectedExamDisplay = null;
+
+        foreach ($reportsSelect as $r) {
+            $examValue = $r['exam_type'];
+            $examEnum = ExamEnum::tryFrom($examValue);
+            $value = $examValue . '|' . $r['school_year_id'];
+            $reportOptions[] = [
+                'value' => $value,
+                'label' => ($examEnum ? $examEnum->label() : $examValue) . ' (' . $r['label'] . ')',
+                'raw' => $r,
+            ];
+        }
+
+        // lecture des paramètres GET
+        $reportParam = $request->query->get('report_card'); // ex: "THIRD_QUATER|3"
+        $classeId = $request->query->get('classe');
+
+        if ($reportParam && $classeId) {
+            // parse safely
+            $parts = explode('|', $reportParam);
+            if (count($parts) === 2) {
+                [$examValue, $schoolYearId] = $parts;
+                $examEnum = ExamEnum::tryFrom($examValue);
+
+                // si l'enum n'existe pas, on ignore la requête (ou on pourrait lever une erreur)
+                if ($examEnum) {
+                    // requête : chercher les reportCards dont
+                    // - le student appartient à la classe sélectionnée
+                    // - rc.exam_type = examValue
+                    // - rc.school_year.id = schoolYearId
+                    // on joint notes pour hydrater et éviter N+1
+                    $qb = $em->getRepository(ReportCard::class)->createQueryBuilder('rc')
+                        ->join('rc.student', 's')
+                        ->join('s.classe', 'c')
+                        ->join('rc.school_year', 'sy')
+                        ->leftJoin('rc.notes', 'n')
+                        ->addSelect('s', 'sy', 'n')
+                        ->where('c.id = :classeId')
+                        ->andWhere('sy.id = :syId')
+                        ->andWhere('rc.exam_type = :examType')
+                        ->setParameter('classeId', (int) $classeId)
+                        ->setParameter('syId', (int) $schoolYearId)
+                        ->setParameter('examType', $examEnum->value)
+                        ->orderBy('s.lastname', 'ASC')
+                        ->addOrderBy('s.firstname', 'ASC');
+
+                    $reports = $qb->getQuery()->getResult(); // hydrate des entités ReportCard
+                }
+            }
+        }
+
+        if ($classeId)
+            $selectedClasse = $em->getRepository(Classe::class)->find($classeId);
+
+        if ($reportParam) {
+            $parts = explode('|', $reportParam);
+            if (count($parts) === 2) {
+                [$examValue, $schoolYearId] = $parts;
+                $examEnum = ExamEnum::tryFrom($examValue);
+                $schoolYear = $em->getRepository(SchoolYear::class)->find($schoolYearId);
+
+                if ($examEnum && $schoolYear)
+                    $selectedExamDisplay = $examEnum->label() . ' (' . $schoolYear->getLabel() . ')';
+            }
+        }
+
+        usort($reports, function($a, $b) {
+            return $b->calculateGeneralAverage() <=> $a->calculateGeneralAverage();
+        });
+
+        $rankedReports = [];
+        $currentRank = 0;
+        $lastAverage = null;
+        $position = 0; // position brute dans le tableau trié
+
+        foreach ($reports as $report) {
+            $position++;
+            $average = $report->calculateGeneralAverage();
+
+            if ($lastAverage === null || $average < $lastAverage)
+                // nouvelle moyenne plus basse → rang = position courante
+                $currentRank = $position;
+            // sinon même moyenne → on garde le même rang
+
+            $rankedReports[] = [
+                'report' => $report,
+                'average' => $average,
+                'rank' => $currentRank,
+                'appreciation' => $this->getAppreciation($average),
+            ];
+
+            $lastAverage = $average;
+        }
+
+
+        return $this->render('admin/report-card/index.html.twig', [
+            'classes' => $classes,
+            'reportOptions' => $reportOptions,
+            'rankedReports' => $rankedReports,
+            'selectedClasse' => $selectedClasse,
+            'selectedExamDisplay' => $selectedExamDisplay,
+        ]);
+    }
+
+    #[Route(path: '/add-note', name: 'admin_report_add', methods: ['GET'])]
+    public function addNote(Request $request, EntityManagerInterface $em): Response
     {
         $school_years = $em->getRepository(SchoolYear::class)
             ->findBy([], ['label' => 'DESC']);
@@ -32,7 +157,7 @@ class ReportCardController extends AbstractController
                 );
         }
 
-        return $this->render('admin/report-card/index.html.twig', [
+        return $this->render('admin/report-card/add-note.html.twig', [
             'classes' => $classes,
             'schoolYears' => $school_years,
             'students' => $students
@@ -51,7 +176,7 @@ class ReportCardController extends AbstractController
         $em->flush();
 
         $this->addFlash('success', 'Bulletin enregistré !');
-        // return $this->redirectToRoute('eleve_bulletin', ['id' => $eleve->getId()]);
+        return $this->redirectToRoute('admin_report', [], Response::HTTP_SEE_OTHER);
     }
 
         return $this->render('admin/report-card/new.html.twig', [
@@ -70,10 +195,7 @@ class ReportCardController extends AbstractController
 
             $this->addFlash('success', 'Bulletin mis à jour avec succès !');
 
-            return $this->redirectToRoute('admin_report', [
-                'school_year' => $reportCard->getStudent()->getSchoolYear()->getId(),
-                'classe' => $reportCard->getStudent()->getClasse()->getId(),
-            ]);
+            return $this->redirectToRoute('admin_report', [], Response::HTTP_SEE_OTHER);
         }
 
         return $this->render('admin/report-card/edit.html.twig', [
@@ -81,5 +203,30 @@ class ReportCardController extends AbstractController
             'form' => $form->createView(),
         ]);
     }
+
+    #[Route('/{id}', name: 'admin_report_delete', methods: ['POST'])]
+    public function delete(Request $request, ReportCard $reportCard, EntityManagerInterface $em): Response
+    {
+        if ($this->isCsrfTokenValid('delete'.$reportCard->getId(), $request->getPayload()->getString('_token'))) {
+            $em->remove($reportCard);
+            $em->flush();
+        }
+
+        return $this->redirectToRoute('admin_report', [], Response::HTTP_SEE_OTHER);
+    }
+
+    private function getAppreciation(float $average): string
+    {
+        return match (true) {
+            $average < 10 => 'Insuffisant',
+            $average == 10 => 'Passable',
+            $average >= 11 && $average <= 12 => 'Assez Bien',
+            $average > 12 && $average <= 14 => 'Bien',
+            $average > 14 && $average <= 16 => 'Très Bien',
+            $average > 16 => 'Excellent',
+            default => '',
+        };
+    }
+
 
 }

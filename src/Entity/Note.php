@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use App\Repository\NoteRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: NoteRepository::class)]
 class Note
@@ -123,4 +124,33 @@ class Note
         $this->reportCard = $reportCard;
         return $this;
     }
+
+    public function calculateAverage(): float
+    {
+        $sum = 0;
+        $count = 0;
+
+        if ($this->homework !== null) {
+            $sum += $this->homework;
+            $count++;
+        }
+        if ($this->departmental_duty !== null) {
+            $sum += $this->departmental_duty;
+            $count++;
+        }
+        if ($this->composition !== null) {
+            $sum += $this->composition;
+            $count++;
+        }
+
+        if ($count === 0) {
+            return 0.0; // éviter division par zéro
+        }
+
+        // ⚠️ Si tu veux appliquer le coefficient de la matière :
+        $coeff = $this->classeSubjects?->getCoeff() ?? 1;
+
+        return round(($sum / $count) * $coeff, 2);
+    }
+
 }

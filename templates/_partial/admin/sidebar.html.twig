@@ -83,7 +83,7 @@
                 </ul>
             </li>
             <li class="nav-item nav-item-has-children {{ app.current_route in ['admin_classe', 'admin_classe_edit', 'admin_subject', 'admin_subject_edit', 'admin_classe_sub', 'admin_classe_sub_new', 'admin_classe_sub_edit'] ? 'active' : '' }}">
-                <a href="#" class="collapsed" data-bs-toggle="collapse" data-bs-target="#ddmenu_5" aria-controls="ddmenu_5" aria-expanded="false" aria-label="Toggle navigation">
+                <a class="collapsed" data-bs-toggle="collapse" data-bs-target="#ddmenu_5" aria-controls="ddmenu_5" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="icon"><i class="fas fa-school-circle-check"></i></span>
                     <span class="text">Classes</span>
                     <ul id="ddmenu_5" class="collapse dropdown-nav">
@@ -100,11 +100,19 @@
                 </a>
             </li>
             <span class="divider"><hr/></span>
-            <li class="nav-item {{ app.current_route == 'admin_report' ? 'active' : '' }}">
-                <a href="{{ path('admin_report') }}">
-                    <span class="icon"><i class="fas fa-file"></i></span>
+            <li class="nav-item nav-item-has-children {{ app.current_route in ['admin_report', 'admin_report_add', 'admin_report_new', 'admin_report_edit'] ? 'active' : '' }}">
+                <a href="#0" class="collapsed" data-bs-toggle="collapse" data-bs-target="#ddmenu_6" aria-controls="ddmenu_6" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="icon"><i class="fas fa-user-tie"></i></span>
                     <span class="text">Bulletins</span>
                 </a>
+                <ul id="ddmenu_6" class="collapse dropdown-nav">
+                    <li>
+                        <a href="{{ path('admin_report') }}" class="{{ app.current_route in ['admin_report', 'admin_report_edit'] ? 'active' : '' }}">Bulletins Notes</a>
+                    </li>
+                    <li>
+                        <a href="{{ path('admin_report_add') }}" class="{{ app.current_route == 'admin_report_add' ? 'active' : '' }}">Ajouter Note</a>
+                    </li>
+                </ul>
             </li>
             <li class="nav-item">
                 <a href="#">

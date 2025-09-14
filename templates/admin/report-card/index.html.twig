@@ -1,17 +1,17 @@
 {% extends "admin/base.html.twig" %}
 
-{% block title %}Bulletin de notes | Sharon School - Admin{% endblock %}
+{% block title %}Affichage de notes d'examen | Sharon School - Admin{% endblock %}
 
 {% block body %}
     <div class="container-lg mt-2">
         <div class="px-3 py-2">
             <form method="get" class="row">
                 <div class="col-lg-4">
-                    <label for="sch" class='form-label'>Année Scolaire</label>
-                    <select name="school_year" id="sch" class="form-select">
-                    {% for school in schoolYears %}
-                        <option value="{{ school.id }}">{{ school.label }}</option>
-                    {% endfor %}
+                    <label for="sch" class='form-label'>Examen *</label>
+                    <select name="report_card" id="sch" class="form-select">
+                        {% for opt in reportOptions %}
+                            <option value="{{ opt.value }}">{{ opt.label }}</option>
+                        {% endfor %}
                     </select>
                 </div>
                 <div class="col-lg-4">
@@ -26,36 +26,55 @@
                     <button class="btn btn-primary" type="submit"><i class="fas fa-eye"></i> Afficher</button>
                 </div>
             </form>
+            <div class="mt-1">
+                {% if selectedClasse and selectedExamDisplay %}                
+                    <p class="py-3 text-center h3">
+                        Classe : <strong><i>{{ selectedClasse.name }}</i></strong> | 
+                        Examen : <strong><i>{{ selectedExamDisplay }}</i></strong> 
+                    </p>
+                {% endif %}
+                {{ include('_partial/flash_messages.html.twig') }}
+            </div>
         </div>
 
-        {% if students %}
+        {% if rankedReports is not empty %}
             <div class="table-responsive mt-4">
                 <table class="table table-striped">
                     <thead class="table-success">
                         <tr>
+                            <th>Date</th>
+                            <th>Examen</th>
                             <th>Matricule</th>
                             <th>Nom & Prénom</th>
-                            <th>Genre</th>
                             <th>Classe</th>
-                            <th>Adresse</th>
+                            <th>Moyenne</th>
+                            <th>Apprréciation</th>
+                            <th>Rang</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody class="table-group-divider align-middle">
-                    {% for student in students %}
+                    {% for item in rankedReports %}
                         <tr>
-                            <td>{{ student.matricule }}</td>
-                            <td>{{ student.lastname }} {{ student.firstname }}</td>
-                            <td>{{ student.gender.label() }}</td>
-                            <td>{{ student.classe.name }}</td>
-                            <td>{{ student.address }}</td>
+                            <td>{{ item.report.createdAt ? item.report.createdAt|date('d/m/Y') : '' }}</td>
+                            <td>{{ item.report.examType.label() }}</td>
+                            <td>{{ item.report.student.matricule }}</td>
+                            <td>{{ item.report.student.lastname }} {{ item.report.student.firstname }}</td>
+                            <td>{{ item.report.student.classe.name }}</td>
+                            <td>{{ item.report.calculateGeneralAverage() }}</td>
+                            <td>{{ item.rank }}{{ item.rank == 1 ? 'er' : 'ème' }}</td>
+                            <td>{{ item.appreciation }}</td>
                             <td>
-                                <a href="{{ path('admin_report_new', {'id': student.id}) }}" class="btn btn-primary"><i class="fas fa-edit me-1"></i> Inserer</a>
+                                <a href="{{ path('admin_report_edit', {'id': item.report.id}) }}"><i class="fas fa-edit"></i></a>
+                                <form class="d-inline" method="post" action="{{ path('admin_report_delete', {'id': item.report.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet élément ?');">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ item.report.id) }}">
+                                    <button class="btn d-inline"><i class="fas fa-trash text-danger"></i></button>
+                                </form>
                             </td>
                         </tr>
                     {% else %}
                         <tr>
-                            <td colspan="6" class="text-center fs-4">Aucun enregistrement trouvé</td>
+                            <td colspan="9" class="text-center fs-4">Aucun enregistrement trouvé</td>
                         </tr>
                     {% endfor %}
                     </tbody>

@@ -2,14 +2,12 @@
 
 namespace App\Form;
 
-use App\Entity\ClasseSubject;
 use App\Entity\Note;
-use App\Entity\Student;
-use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints as Assert;
 
 class NoteType extends AbstractType
 {
@@ -18,15 +16,36 @@ class NoteType extends AbstractType
         $builder
             ->add('homework', NumberType::class, [
                 'required' => false,
-                'label' => 'Devoir'
+                'label' => false,
+                'constraints' => [
+                    new Assert\Positive(message: 'Ceci doit être un nombre positif.'),
+                    new Assert\LessThanOrEqual(
+                        value: 20,
+                        message: 'La valeur ne doit pas dépasser 20.'
+                    ),
+                ]
             ])
             ->add('departmental_duty', NumberType::class, [
                 'required' => false,
-                'label' => 'Devoir Dep'
+                'label' => false,
+                'constraints' => [
+                    new Assert\Positive(message: 'Ceci doit être un nombre positif.'),
+                    new Assert\LessThanOrEqual(
+                        value: 20,
+                        message: 'La valeur ne doit pas dépasser 20.'
+                    ),
+                ]
             ])
             ->add('composition', NumberType::class, [
                 'required' => false,
-                'label' => 'Composition'
+                'label' => false,
+                'constraints' => [
+                    new Assert\Positive(message: 'Ceci doit être un nombre positif.'),
+                    new Assert\LessThanOrEqual(
+                        value: 20,
+                        message: 'La valeur ne doit pas dépasser 20.'
+                    ),
+                ]
             ])
         ;
     }

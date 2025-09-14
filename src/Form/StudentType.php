@@ -79,6 +79,9 @@ class StudentType extends AbstractType
                 'required' => false,
                 'class' => ParentStudent::class,
                 'choice_label' => fn(ParentStudent $parent) => $parent->getLastname() . ' ' . $parent->getFirstname() . ' ' . $parent->getPhoneNumber(),
+                'query_builder' => fn(\Doctrine\ORM\EntityRepository $er) => $er->createQueryBuilder('ps')
+                ->orderBy('ps.lastname', 'ASC')
+                ->addOrderBy('ps.firstname', 'ASC'),
             ])
             ->add('classe', EntityType::class, [
                 'class' => Classe::class,
@@ -96,13 +99,12 @@ class StudentType extends AbstractType
             ])
             ->add('school_year', EntityType::class, [
                 'class' => SchoolYear::class,
+                'required' => false,
                 'choice_label' => 'label',
                 'placeholder' => 'Choissez l\'année scolaire',
                 'label' => 'Année scolaire *',
-                'query_builder' => function (\Doctrine\ORM\EntityRepository $er) {
-                    return $er->createQueryBuilder('sy')
-                        ->orderBy('sy.label', 'DESC');
-                },
+                'query_builder' => fn (\Doctrine\ORM\EntityRepository $er) => $er->createQueryBuilder('sy')
+                        ->orderBy('sy.label', 'DESC'),
             ])
         ;
     }

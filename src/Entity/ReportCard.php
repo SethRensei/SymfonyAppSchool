@@ -6,8 +6,12 @@ use App\Repository\ReportCardRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use \App\Enum\ExamEnum;
+use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 #[ORM\Entity(repositoryClass: ReportCardRepository::class)]
+#[UniqueEntity(fields: ['student', 'school_year', 'exam_type'], message: "Ce bulletin de note a déjà été enregistré.")]
 class ReportCard
 {
     #[ORM\Id]
@@ -31,6 +35,10 @@ class ReportCard
 
     #[ORM\Column]
     private ?\DateTimeImmutable $created_at = null;
+
+    #[ORM\Column(enumType: ExamEnum::class)]
+    #[Assert\NotBlank(message: 'Un choix est obligatoire.')]
+    private ?ExamEnum $exam_type = null;
     
     public function __construct()
     {
@@ -105,4 +113,30 @@ class ReportCard
         $this->created_at = $created_at;
         return $this;
     }
+
+    public function getExamType(): ?ExamEnum
+    {
+        return $this->exam_type;
+    }
+
+    public function setExamType(?ExamEnum $exam_type): static
+    {
+        $this->exam_type = $exam_type;
+        return $this;
+    }
+
+    public function calculateGeneralAverage(): float
+{
+    $sum = 0;
+    $coeffSum = 0;
+
+    foreach ($this->getNotes() as $note) {
+        $coeff = $note->getClasseSubject()?->getCoeff() ?? 1;
+        $sum += $note->calculateAverage(); // déjà pondéré par coeff
+        $coeffSum += $coeff;
+    }
+
+    return $coeffSum > 0 ? round($sum / $coeffSum, 2) : 0.0;
+}
+
 }

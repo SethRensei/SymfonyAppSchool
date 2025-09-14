@@ -6,6 +6,6 @@
     <div class="container-lg mt-2">
         <h2 class="mb-3 h5">Relevlé de {{ reportCard.student.lastname }} {{ reportCard.student.firstname }}</h2>
         <p class="mb-4">Classe : {{ reportCard.student.classe.name }}</p>
-        {% include "admin/report-card/_form.html.twig" %}
+        {{ include ("admin/report-card/_form.html.twig", {'button_label': 'Mettre à jour'}) }}
     </div>
 {% endblock %}

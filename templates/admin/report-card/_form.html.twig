@@ -1,4 +1,14 @@
 {{ form_start(form) }}
+    <div class="d-flex justify-content-end mb-2">
+        <div class="col-5">
+            {{ form_row(form.exam_type) }}
+        </div>
+    </div>
+    {% if form_errors(form) %}    
+        <div class="col-12">
+            {{ form_errors(form) }}
+        </div>
+    {% endif %}
     <div class="table-responsive">
         <table class="table table-striped">
             <thead class="table-success">

@@ -19,7 +19,7 @@
                         <div class="col-6">
                             <div class="card-body">
                                 <h2 class="card-title">{{ nbStudents }}</h2>
-                                <p class="card-text">Élève(s)</p>
+                                <p class="card-text">Élève{{ pluralize(nbStudents) }}</p>
                             </div>
                         </div>
                         <div class="col-5 align-self-center fs-1">
@@ -34,7 +34,7 @@
                         <div class="col-6">
                             <div class="card-body">
                                 <h2 class="card-title">{{ nbClasses }}</h2>
-                                <p class="card-text">Classes</p>
+                                <p class="card-text">Classe{{ pluralize(nbClasses)}}</p>
                             </div>
                         </div>
                         <div class="col-5 align-self-center fs-1">
@@ -49,7 +49,7 @@
                         <div class="col-6">
                             <div class="card-body">
                                 <h2 class="card-title">{{ nbStaffs }}</h2>
-                                <p class="card-text">Personnel</p>
+                                <p class="card-text">Personnel{{ pluralize(nbStaffs) }}</p>
                             </div>
                         </div>
                         <div class="col-5 align-self-center fs-1">

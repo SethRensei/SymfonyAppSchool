@@ -2,8 +2,8 @@
 
 namespace App\Controller\Admin;
 
-use App\Entity\ParentStudent;
-use App\Form\ParentStudentType;
+use App\Entity\{ParentStudent, Student};
+use App\Form\{ParentAddStudentType, ParentStudentType};
 use App\Repository\ParentStudentRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -11,7 +11,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route('/admin/parent/student')]
+#[Route('/admin/parents-students')]
 final class ParentStudentController extends AbstractController
 {
     #[Route(name: 'admin_parents', methods: ['GET'])]
@@ -72,5 +72,29 @@ final class ParentStudentController extends AbstractController
         }
 
         return $this->redirectToRoute('admin_parents', [], Response::HTTP_SEE_OTHER);
+    }
+
+    #[Route(path: '/{id}/parend-add-student', name: 'admin_parend_add_student', methods: ['GET', 'POST'])]
+    public function addStudent(Request $request, ParentStudent $parentStudent, EntityManagerInterface $em): Response
+    {
+        $student = new Student();
+        $student->setHisParent($parentStudent)
+            ->setIsOrphan(false);        
+        $form = $this->createForm(ParentAddStudentType::class, $student);
+        $form->handleRequest($request);
+        
+        if ($form->isSubmitted() && $form->isValid()) {
+            $em->persist($student);
+            $em->flush();
+
+            $this->addFlash('success', "Ajout d'élève réussi pour ce parent<br>
+                id : {$parentStudent->getId()} -> {$parentStudent->getLastname()} {$parentStudent->getFirstname()}");
+            return $this->redirectToRoute('admin_parents', [], Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->render('admin/parent_student/add-student.html.twig', [
+            'form' => $form->createView(),
+            'parentStudent' => $parentStudent
+        ]);
     }
 }

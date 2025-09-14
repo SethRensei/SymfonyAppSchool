@@ -19,6 +19,7 @@
                     <th scope="col">Téléphone</th>
                     <th scope="col">Email</th>
                     <th scope="col">Profession</th>
+                    <th scope="col">N° Elèves</th>
                     <th scope="col">Contact d'urgence</th>
                     <th scope="col">Actions</th>
                 </tr>
@@ -31,9 +32,11 @@
                     <td>{{ parent_student.phoneNumber }}</td>
                     <td>{{ parent_student.email }}</td>
                     <td>{{ parent_student.profession }}</td>
+                    <td>{{ parent_student.students|length }} élève{{ pluralize(parent_student.students|length) }}</td>
                     <td>{{ parent_student.emergencyContact }}</td>
                     <td>
                         <a href="{{ path('admin_parent_edit', {'id': parent_student.id}) }}" class="btn btn-sm btn-outline-primary">edit</a>
+                        <a class="btn btn-sm btn-outline-warning" href="{{ path('admin_parend_add_student', {'id': parent_student.id}) }}"><i class="fas fa-plus"></i></a>
                         <form class="d-inline" method="post" action="{{ path('admin_parent_delete', {'id': parent_student.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet élément ?');">
                             <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ parent_student.id) }}">
                             <button class="btn d-inline"><i class="fas fa-trash text-danger"></i></button>
