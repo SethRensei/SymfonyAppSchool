@@ -15,8 +15,8 @@
     </div>
     <h3 class="mb-4">Nos rubriques</h3>
     <div class="table-responsive">
-        <table class="table table-striped">
-            <thead>
+        <table class="table table-striped" {{ sections ? 'id="my_table"' : '' }}>
+            <thead class="table-warning">
                 <tr>
                     <th scope="col">#Ordre</th>
                     <th scope="col">Rubrique</th>

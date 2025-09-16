@@ -71,4 +71,23 @@ $(document).ready(() => {
         $overlay.removeClass("active");
         $mainWrapper.removeClass("active");
     });
+
+    $('#my_table').DataTable({
+        responsive: true,
+        select: true,
+        scrollY: 450,
+        pageLength: 10,
+        lengthMenu: [5, 10, 15, 25, 50, 75, 100, {label: 'All', value: -1}],
+        layout: {
+            topStart: {
+                search: {
+                    placeholder: 'Recherchez ici',
+                    label: 'Re'
+                }
+            },
+            topEnd: "pageLength",
+            bottomEnd: { buttons: ["excel", "pdf", "print"] },
+            bottomStart: "paging",
+        },
+    });
 });

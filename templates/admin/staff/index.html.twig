@@ -150,13 +150,13 @@
     {{ include('_partial/flash_messages.html.twig') }}
     <div class="mt-5 mb-4 fs-5 d-flex justify-content-between align-items-center">
         <a href="{{ path('admin_staff_new') }}" class="p-2 bg-primary text-white rounded-3"><i class="fas fa-plus"></i> Personnel</a>
-        <p class="mb-0 me-3">Total: {{ staff|length }}</p>
+        <p class="mb-0 me-3">Total: {{ staffs|length }}</p>
     </div>
     <h3 class="mb-4">Notre personnel</h3>
 
     <div class="table-responsive">
-        <table class="table table-striped">
-            <thead>
+        <table class="table table-striped" {{ staffs ? 'id="my_table"' : '' }}>
+            <thead class="table-warning">
                 <tr>
                     <th>Id</th>
                     <th>Nom & Prénom</th>
@@ -168,7 +168,7 @@
                 </tr>
             </thead>
             <tbody>
-            {% for staff in staff %}
+            {% for staff in staffs %}
                 <tr>
                     <td>{{ staff.id }}</td>
                     <td>{{ staff.lastname }} {{ staff.firstname }}</td>

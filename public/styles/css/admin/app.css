@@ -120,3 +120,11 @@ img {
 .vich-image > a {
     display: none;
 }
+
+.dt-length label {
+    display: none;
+}
+
+.table>:not(:first-child) {
+    border-top: none;
+}

@@ -1,6 +1,6 @@
 {% extends 'admin/base.html.twig' %}
 
-{% block title %}Student index{% endblock %}
+{% block title %}Liste d'élèves | Sharon School - Admin{% endblock %}
 
 {% block body %}
     {{ include('_partial/flash_messages.html.twig') }}
@@ -11,8 +11,8 @@
     <h3 class="mb-4">Liste d'élèves</h3>
 
     <div class="table-responsive">
-        <table class="table">
-            <thead>
+        <table class="table table-striped" {{ students ? 'id="my_table"' : '' }}>
+            <thead class="table-warning">
                 <tr>
                     <th>Matricule</th>
                     <th>Nom & Prénom</th>

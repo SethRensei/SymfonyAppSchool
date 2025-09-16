@@ -22,8 +22,8 @@
     <h3 class="mb-4">Liste des classes</h3>
 
     <div class="table-responsive">
-        <table class="table table-striped">
-            <thead>
+        <table class="table table-striped" {{ classes ? 'id="my_table"' : '' }}>
+            <thead class="table-warning">
                 <tr>
                     <th scope="col">#Id</th>
                     <th scope="col">Nom</th>
