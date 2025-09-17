@@ -5,15 +5,15 @@
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name='robots' content='max-image-preview:large' />
         <title>{% block title %}Administration | Sharon School{% endblock %}</title>
-        {# <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous"> #}
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
         {% block stylesheets %}
-        <link rel="stylesheet" href="{{ asset('styles/bootstrap/css/bootstrap.min.css') }}">
+        {# <link rel="stylesheet" href="{{ asset('styles/bootstrap/css/bootstrap.min.css') }}"> #}
         <link rel="stylesheet" href="{{ asset('styles/css/admin/app.css') }}">
         <link rel="stylesheet" href="{{ asset('styles/css/admin/navbar.css') }}">
-        <link rel="stylesheet" href="{{ asset('styles/fontawesome/css/all.min.css') }}">
+        {# <link rel="stylesheet" href="{{ asset('styles/fontawesome/css/all.min.css') }}"> #}
         <link rel="stylesheet" href="{{ asset('styles/DataTables/datatables.min.css') }}">
         {% endblock %}
-        {# <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" /> #}
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
         {% block javascripts %}
             <script src="{{ asset('styles/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
@@ -27,7 +27,7 @@
             {% block body %}{% endblock %}
             </div>
         </main>
-        {# // <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script> #}
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
         <script src="{{ asset('styles/js/jquery.js') }}"></script>
         <script src="{{ asset('styles/DataTables/datatables.min.js') }}"></script>
         <script src="{{ asset('styles/js/app.js') }}"></script>

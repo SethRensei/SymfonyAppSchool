@@ -23,7 +23,7 @@
                     <th scope="col">Description</th>
                     <th scope="col">Type</th>
                     <th scope="col">Date</th>
-                    <th scope="col">Actions</th>
+                    <th scope="col" class="no-export">Actions</th>
                 </tr>
             </thead>
             <tbody class="align-middle">
@@ -36,7 +36,7 @@
                         <span class="p-2 badge {{ type_colors[section.type.name] }}">{{ section.type.value }}</span>
                     </td>
                     <td>{{ section.createdAt ? section.createdAt|date('d/m/Y H:i:s') : '' }}</td>
-                    <td>
+                    <td class="no-export">
                         <button type="button" class="btn btn-link" data-bs-toggle="modal" data-bs-target="#mod-{{ section.id }}">
                             <i class="fas fa-eye"></i>
                         </button>                            

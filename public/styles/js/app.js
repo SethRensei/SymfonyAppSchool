@@ -75,18 +75,46 @@ $(document).ready(() => {
     $('#my_table').DataTable({
         responsive: true,
         select: true,
-        scrollY: 450,
-        pageLength: 10,
-        lengthMenu: [5, 10, 15, 25, 50, 75, 100, {label: 'All', value: -1}],
+        language: {
+            url: '/assets/datatables/fr.json'
+        },
+        // scrollY: 450,
+        pageLength: 5,
+        lengthMenu: [5, 10, 15, 25, 50, 75, 100, {label: 'Toutes les lignes', value: -1}],
         layout: {
             topStart: {
                 search: {
                     placeholder: 'Recherchez ici',
-                    label: 'Re'
                 }
             },
-            topEnd: "pageLength",
-            bottomEnd: { buttons: ["excel", "pdf", "print"] },
+            topEnd: {
+                buttons: ['pageLength']
+            },
+            bottomEnd: {
+                buttons: [
+                    {
+                        extend: "excel",
+                        title: '',
+                        exportOptions: {
+                            columns: ':not(.no-export)'
+                        }
+                    },
+                    {
+                        extend: "pdf",
+                        title: '',
+                        exportOptions: {
+                            columns: ':not(.no-export)'
+                        }
+                    },
+                    {
+                        extend: "print",
+                        title: '',
+                        exportOptions: {
+                            columns: ':not(.no-export)'
+                        }
+                    }
+                ]
+            },
             bottomStart: "paging",
         },
     });

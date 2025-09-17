@@ -17,7 +17,7 @@
                     <th scope="col">#Id</th>
                     <th scope="col">Nom</th>
                     <th scope="col">Créé le</th>
-                    <th scope="col">Actions</th>
+                    <th scope="col" class="no-export">Actions</th>
                 </tr>
             </thead>
             <tbody class="align-middle">
@@ -26,7 +26,7 @@
                     <td scope="row">#{{ subject.id }}</td>
                     <td>{{ subject.name }}</td>
                     <td>{{ subject.createdAt ? subject.createdAt|date('Y-m-d') : '' }}</td>
-                    <td>
+                    <td class="no-export">
                         <a href="{{ path('admin_subject_edit', {'id': subject.id}) }}" class="btn btn-sm btn-outline-primary">edit</a>
                         <form class="d-inline" method="post" action="{{ path('admin_subject_delete', {'id': subject.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet élément ?');">
                             <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ subject.id) }}">

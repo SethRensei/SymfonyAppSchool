@@ -38,7 +38,7 @@
                             <th>Genre</th>
                             <th>Classe</th>
                             <th>Adresse</th>
-                            <th>Actions</th>
+                            <th class="no-export">Actions</th>
                         </tr>
                     </thead>
                     <tbody class="table-group-divider align-middle">
@@ -49,7 +49,7 @@
                             <td>{{ student.gender.label() }}</td>
                             <td>{{ student.classe.name }}</td>
                             <td>{{ student.address }}</td>
-                            <td>
+                            <td class="no-export">
                                 <a href="{{ path('admin_report_new', {'id': student.id}) }}" class="btn btn-primary"><i class="fas fa-edit me-1"></i> Inserer</a>
                             </td>
                         </tr>

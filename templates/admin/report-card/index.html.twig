@@ -50,7 +50,7 @@
                             <th>Moyenne</th>
                             <th>Apprréciation</th>
                             <th>Rang</th>
-                            <th>Actions</th>
+                            <th class="no-export">Actions</th>
                         </tr>
                     </thead>
                     <tbody class="table-group-divider align-middle">
@@ -64,7 +64,7 @@
                             <td>{{ item.report.calculateGeneralAverage() }}</td>
                             <td>{{ item.rank }}{{ item.rank == 1 ? 'er' : 'ème' }}</td>
                             <td>{{ item.appreciation }}</td>
-                            <td>
+                            <td class="no-export">
                                 <a href="{{ path('admin_report_edit', {'id': item.report.id}) }}"><i class="fas fa-edit"></i></a>
                                 <form class="d-inline" method="post" action="{{ path('admin_report_delete', {'id': item.report.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet élément ?');">
                                     <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ item.report.id) }}">

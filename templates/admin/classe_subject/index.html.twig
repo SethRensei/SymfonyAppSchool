@@ -18,7 +18,7 @@
                     <th>Professeur</th>
                     <th>Coeff</th>
                     <th>Date</th>
-                    <th>actions</th>
+                    <th class="no-export">Actions</th>
                 </tr>
             </thead>
             <tbody class="align-middle">
@@ -29,7 +29,7 @@
                     <td>{{ classe_subject.staff.lastname ?? '-' }} {{ classe_subject.staff.firstname ?? '' }}</td>
                     <td>{{ classe_subject.coeff }}</td>
                     <td>{{ classe_subject.createdAt ? classe_subject.createdAt|date('d/m/Y H:i:s') : '' }}</td>
-                    <td>
+                    <td class="no-export">
                         <a href="{{ path('admin_classe_sub_edit', {'id': classe_subject.id}) }}"><i class="fas fa-edit"></i></a>
                         <form class="d-inline" method="post" action="{{ path('admin_classe_sub_delete', {'id': classe_subject.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet élément ?');">
                             <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ classe_subject.id) }}">

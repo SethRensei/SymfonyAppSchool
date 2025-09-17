@@ -21,7 +21,7 @@
                     <th>Nationalité</th>
                     <th>Adresse</th>
                     <th>Parent</th>
-                    <th>Actions</th>
+                    <th class="no-export">Actions</th>
                 </tr>
             </thead>
             <tbody class="table-group-divider align-middle">
@@ -39,7 +39,7 @@
                             <br>{{ student.getHisParent().getPhoneNumber() }}
                         {% endif %}
                     </td>
-                    <td>
+                    <td class="no-export">
                         <a href="{{ path('admin_student_show', {'id': student.id}) }}" class="btn btn-link"><i class="fas fa-eye"></i></a>
                         <form class="d-inline" method="post" action="{{ path('admin_student_delete', {'id': student.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet élément ?');">
                             <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ student.id) }}">
