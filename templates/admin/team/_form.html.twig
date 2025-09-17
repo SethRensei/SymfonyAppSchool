@@ -1,0 +1,19 @@
+{{ form_start(form, {
+    attr: { 'class': 'row' }
+}) }}
+    <div class="col-3">
+        {{ form_row(form.fullname) }}
+    </div>
+    <div class="col-3">
+        {{ form_row(form.s_role) }}
+    </div>
+    <div class="col-3">
+        {{ form_row(form.position) }}
+    </div>
+    <div class="col-3">
+        {{ form_row(form.imageFile) }}
+    </div>
+    <div class="col-3 align-self-end">
+        <button type="submit" class="btn btn-outline-success">{{ button_label|default('Enregistrer') }}</button>
+    </div>
+{{ form_end(form) }}

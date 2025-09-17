@@ -128,3 +128,25 @@ img {
 .table>:not(:first-child) {
     border-top: none;
 }
+
+/* TEAM INDEX PAGE */
+.team {
+    display: flex;
+    align-items: center;
+    min-width: 120px;
+}
+.team .image {
+    border-radius: 4px;
+    overflow: hidden;
+    margin-right: 10px;
+    max-width: 50px;
+    width: 100%;
+    height: 50px;
+}
+.team .image img {
+    width: 100%;
+    object-fit: cover;
+}
+.team p {
+    width: 100%;
+}

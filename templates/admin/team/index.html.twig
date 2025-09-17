@@ -1,0 +1,50 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Organisation Administrative | Sharon School - Admin{% endblock %}
+
+{% block body %}
+    <div class="mb-5">
+        <h4 class="mb-3">Nouvel membre</h4>
+        {{ include("admin/team/_form.html.twig") }}
+    </div>
+    {{ include('_partial/flash_messages.html.twig') }}
+    <table class="table table-striped">
+        <thead class="table-warning">
+            <tr>
+                <th>Membre</th>
+                <th>Fonction</th>
+                <th>Position</th>
+                <th>Ajouté le</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for team in teams %}
+            <tr>
+                <td>
+                    <div class="team">
+                        <div class="image">
+                            <img src="{{ vich_uploader_asset(team) }}" alt="{{ team.fullname }}">
+                        </div>
+                        <p class="text-sm">{{ team.fullname }}</p>
+                    </div>
+                </td>
+                <td>{{ team.sRole }}</td>
+                <td>{{ team.position }}</td>
+                <td>{{ team.createdAt ? team.createdAt|date('d/m/Y') : '' }}</td>
+                <td>
+                    <a href="{{ path('admin_team_edit', {'id': team.id}) }}"><i class="fas fa-edit"></i></a>
+                    <form class="d-inline" method="post" action="{{ path('admin_team_delete', {'id': team.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet élément ?');">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ team.id) }}">
+                        <button class="btn d-inline"><i class="fas fa-trash text-danger"></i></button>
+                    </form>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5" class="text-center fs-4">Aucun enregistrement trouvé</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

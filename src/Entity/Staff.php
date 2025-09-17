@@ -39,7 +39,7 @@ class Staff
     #[Vich\UploadableField(mapping: 'staff_images', fileNameProperty: 'photo')]
     #[Assert\File(
         maxSize: '3M',
-        maxSizeMessage: 'L\'image ne doit pas dépasser {{ limit }}.',
+        maxSizeMessage: 'L\'image ne doit pas dépasser {{ limit }}Mo.',
         mimeTypes: ['image/jpeg', 'image/png', 'image/gif'],
         mimeTypesMessage: 'Veuillez télécharger une image valide {{ types }}.'
     )]

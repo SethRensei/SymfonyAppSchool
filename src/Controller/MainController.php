@@ -5,7 +5,7 @@ namespace App\Controller;
 use App\DTO\{ContactDTO, EnrollmentDTO};
 use App\Entity\User;
 use App\Form\{ContactType, EnrollmentType};
-use App\Repository\AboutRepository;
+use App\Repository\{AboutRepository, TeamRepository};
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -31,11 +31,13 @@ final class MainController extends AbstractController
     }
 
     #[Route('/about', 'app_about')]
-    public function about(AboutRepository $repository): Response
+    public function about(AboutRepository $repository, TeamRepository $t_rep): Response
     {
         $about = $repository->find(1);
+        $teams = $t_rep->findBy([], ['position' => 'ASC']);
         return $this->render("main/about.html.twig", [
             'about' => $about,
+            'teams' => $teams,
         ]);
     }
 
