@@ -1,0 +1,293 @@
+{# templates/admin/report-card/report-pdf.html.twig #}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Bulletin - {{ reportCard.student.lastname }} {{ reportCard.student.firstname }} | Sharon School - Admin</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    /* Page: portrait A4 */
+    @page { size: A4 portrait; margin: 10mm; }
+    html, body { margin: 0; padding: 0; font-family: "DejaVu Sans", Arial, sans-serif; color: #111; font-size: 10px; }
+
+    .page { width: 190mm; height: 277mm; padding: 8mm; box-sizing: border-box; }
+
+    /* Header avec table */
+    .header-table { width:100%; border-collapse:collapse; margin-bottom:12px; }
+    .header-table td { vertical-align:middle; }
+    .logo { width:110px; height:110px; object-fit:contain; }
+    .school-name { font-weight:700; font-size:13px; text-transform:uppercase; line-height:1.1; }
+    .school-meta { font-size:9px; color:#333; }
+
+    .title { text-align:center; font-weight:700; font-size:15px; margin:6px 0 8px; letter-spacing:1px; }
+
+    /* Table info élève */
+    .info-table { width:100%; border-collapse:collapse; margin-bottom:6px; margin-top: 15px; font-size:10px; }
+    .info-table td { border:1px solid #222; padding:4px 6px; vertical-align:middle; }
+    .label-cell { background:#f3f3f3; width:23%; font-weight:600; }
+
+    /* Tableau matières */
+    .subjects { width:100%; border-collapse:collapse; margin-bottom:6px; font-size:9.5px; }
+    .subjects th, .subjects td { border:1px solid #222; padding:4px; vertical-align:middle; }
+    .subjects th { background:#efe6c8; font-weight:700; font-size:9.8px; }
+    .subjects td.subject { text-align:left; padding-left:6px; }
+    .subjects td.prof { text-align:left; padding-left:6px; }
+
+    /* Largeurs colonnes */
+    .subjects th:nth-child(1) { width:20%; }
+    .subjects th:nth-child(2),
+    .subjects th:nth-child(3),
+    .subjects th:nth-child(4),
+    .subjects th:nth-child(5),
+    .subjects th:nth-child(6) { width:7%; }
+    .subjects th:nth-child(7) { width:5%; }
+    .subjects th:nth-child(8) { width:7%; }
+    .subjects th:nth-child(9) { width:20%; }
+    .subjects th:nth-child(10){ width:10%; }
+
+    /* Récapitulatif */
+    .summary { width:100%; border-collapse:collapse; margin-top:5px; font-size:10px; }
+    .summary td { border:1px solid #222; padding:4px 6px; vertical-align:middle; }
+    .summary .label { background:#f3f3f3; font-weight:600; width:26%; }
+
+    /* Helpers */
+    .right { text-align:right; }
+    .center { text-align:center; }
+    .bold { font-weight:700; }
+    .small { font-size:9px; color:#333; }
+
+    /* Pas de split ligne tableau */
+    tr { page-break-inside: avoid; }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  {# ========= En-tête ========= #}
+  <table class="header-table">
+    <tr>
+      <td style="width:70%; text-align:left;">
+        <table>
+            <tr>
+                <td>
+                    {% if absolute_base is defined %}
+                    <img class="logo" src="{{ absolute_base ~ asset('images/logo.png') }}" alt="logo">
+                    {% else %}
+                    <img class="logo" src="{{ asset('images/logo.png') }}" alt="logo">
+                    {% endif %}
+                </td>
+                <td>
+                    <div class="school-name">COMPLEX SCOLAIRE<br>SHARON SCHOOL</div>
+                    <div class="school-meta">Discipline * Rigueur * Réussite</div>
+                    <div class="school-meta">En face de la préfecture Dolisie</div>
+                    <div class="school-meta">+242 05 763 4485 ❖ +242 06 686 9753</div>
+                </td>
+            </tr>
+        </table>
+      </td>
+      <td style="width:30%; text-align:right;">
+        <div class="school-name" style="font-size:13px;">RÉPUBLIQUE DU CONGO</div>
+        <div style="font-size:10px;">Unité * Travail * Progrès</div>
+      </td>
+    </tr>
+  </table>
+
+  <div class="title">BULLETIN DE NOTES</div>
+
+  {# ========= Infos élève ========= #}
+  <table class="info-table">
+    <tr>
+      <td class="label-cell">Nom & Prénoms :</td>
+      <td><strong>{{ reportCard.student.lastname }} {{ reportCard.student.firstname }}</strong></td>
+      <td class="label-cell">Classe :</td>
+      <td><strong>{{ reportCard.student.classe.name }}</strong></td>
+    </tr>
+    <tr>
+      <td class="label-cell">Matricule :</td>
+      <td>{{ reportCard.student.matricule }}</td>
+      <td class="label-cell">Composition :</td>
+      <td>{{ reportCard.examType is defined ? reportCard.examType.label() : (reportCard.examType ?: '') }}</td>
+    </tr>
+    <tr>
+      <td class="label-cell">Date et lieu de naissance :</td>
+      <td>
+        {% if reportCard.student.birthday %}{{ reportCard.student.birthday|date('d/m/Y') }}{% endif %}
+        {% if reportCard.student.birthplace %} à {{ reportCard.student.birthplace }}{% endif %}
+      </td>
+      <td class="label-cell">Année :</td>
+      <td>{{ reportCard.schoolYear.label }}</td>
+    </tr>
+    <tr>
+      <td class="label-cell">Genre :</td>
+      <td>{{ reportCard.student.gender is defined ? reportCard.student.gender.label() : (reportCard.student.gender ?: '') }}</td>
+      <td class="label-cell">Cycle :</td>
+      <td>{{ reportCard.student.classe.cycle is defined ? reportCard.student.classe.cycle.label() : (reportCard.student.classe.cycle ?: '') }}</td>
+    </tr>
+  </table>
+
+  {# ========= Notes matières ========= #}
+  <table class="subjects">
+    <thead>
+      <tr>
+        <th>MATIÈRES</th>
+        <th>DEVOIR</th>
+        <th>DEVOIR DEP</th>
+        <th>MOY CLASSE</th>
+        <th>NOTE COMPO</th>
+        <th>MOY GEN</th>
+        <th>COEF</th>
+        <th>TOTAL</th>
+        <th>PROFESSEURS</th>
+        <th>MENTION</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for note in reportCard.notes %}
+        {% set cs = note.getClasseSubject() %}
+        {% set hw = note.homework is not null ? note.homework : 0 %}
+        {% set dd = note.departmentalDuty is not null ? note.departmentalDuty : 0 %}
+        {% set divCount = (note.homework is not null ? 1 : 0) + (note.departmentalDuty is not null ? 1 : 0) %}
+        {% set moy_classe = divCount > 0 ? ((hw + dd) / divCount) : 0 %}
+        {% set compo = note.composition is not null ? note.composition : 0 %}
+        {% set moy_gen = ((moy_classe + compo) / 2) %}
+        {% set coeff = cs is not null and cs.coeff is defined ? cs.coeff : 1 %}
+        {% set total = (moy_gen * coeff) %}
+        <tr>
+          <td class="subject">{{ cs.subject.name }}</td>
+          <td class="center">{{ hw|number_format(2, '.', '') }}</td>
+          <td class="center">{{ dd|number_format(2, '.', '') }}</td>
+          <td class="center">{{ moy_classe|number_format(2, '.', '') }}</td>
+          <td class="center">{{ compo|number_format(2, '.', '') }}</td>
+          <td class="center">{{ moy_gen|number_format(2, '.', '') }}</td>
+          <td class="center">{{ coeff }}</td>
+          <td class="right">{{ total|number_format(2, '.', '') }}</td>
+          <td class="prof">{{ cs.staff ? (cs.staff.lastname ~ ' ' ~ cs.staff.firstname) : '' }}</td>
+          <td class="center">{{ appreciation(moy_gen) }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="10" class="center small">Aucune note disponible.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {# ========= Résumé ========= #}
+  <table class="summary">
+    <tbody>
+      <tr>
+        <td class="label">Total :</td>
+        <td class="center bold">
+          {% set total_sum = 0 %}
+          {% for note in reportCard.notes %}
+            {% set cs = note.getClasseSubject() %}
+            {% set hw = note.homework is not null ? note.homework : 0 %}
+            {% set dd = note.departmentalDuty is not null ? note.departmentalDuty : 0 %}
+            {% set divCount = (note.homework is not null ? 1 : 0) + (note.departmentalDuty is not null ? 1 : 0) %}
+            {% set moy_classe = divCount > 0 ? ((hw + dd) / divCount) : 0 %}
+            {% set compo = note.composition is not null ? note.composition : 0 %}
+            {% set moy_gen = ((moy_classe + compo) / 2) %}
+            {% set coeff = cs is not null and cs.coeff is defined ? cs.coeff : 1 %}
+            {% set total_sum = (total_sum + (moy_gen * coeff)) %}
+          {% endfor %}
+          {{ total_sum|number_format(2, '.', '') }}
+        </td>
+        <td class="label">1er Trimestre :</td>
+        <td class="center bold">
+          {% if firstTrimester is not empty %}
+            {{ firstTrimester.calculateGeneralAverage()|number_format(2, '.', '') }}
+          {% else %}N/A{% endif %}
+        </td>
+      </tr>
+      <tr>
+        <td class="label">Moyenne :</td>
+        <td class="center bold">{{ reportCard.calculateGeneralAverage()|number_format(2, '.', '') }}</td>
+        <td class="label">2e Trimestre :</td>
+        <td class="center bold">
+          {% if secondTrimester is not empty %}
+            {{ secondTrimester.calculateGeneralAverage()|number_format(2, '.', '') }}
+          {% else %}N/A{% endif %}
+        </td>
+      </tr>
+      <tr>
+        <td class="label">Rang :</td>
+        <td class="center bold">{{ report_card_rank }}{{ report_card_rank == 1 ? 'er' : 'ème' }}</td>
+        <td class="label">3e Trimestre :</td>
+        <td class="center bold">
+          {% if thirdTrimester is not empty %}
+            {{ thirdTrimester.calculateGeneralAverage()|number_format(2, '.', '') }}
+          {% else %}N/A{% endif %}
+        </td>
+      </tr>
+      <tr>
+        <td class="label">Appréciation :</td>
+        <td class="center bold">{{ appreciation(reportCard.calculateGeneralAverage()) }}</td>
+        <td class="label">Moyenne Générale :</td>
+        <td class="center bold">
+          {% if firstTrimester and secondTrimester and thirdTrimester %}
+            {% set annualAverage = (firstTrimester.calculateGeneralAverage() + secondTrimester.calculateGeneralAverage() + thirdTrimester.calculateGeneralAverage()) / 3 %}
+            {{ annualAverage|number_format(2, '.', '') }}
+          {% else %}N/A{% endif %}
+        </td>
+      </tr>
+      <tr>
+        <td class="label">Effectif de classe :</td>
+        <td class="center bold">{% if classSize is defined %}{{ classSize }}{% endif %}</td>
+        <td colspan="2"></td>
+      </tr>
+      <tr>
+        <td class="label">Moyenne du 1er :</td>
+        <td class="center bold">{% if topAverage is defined %}{{ topAverage|number_format(2, '.', '') }}{% endif %}</td>
+        <td class="label">Moyenne du dernier :</td>
+        <td class="center bold">{% if bottomAverage is defined %}{{ bottomAverage|number_format(2, '.', '') }}{% endif %}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  {# ========= Décision ========= #}
+  <table class="summary" style="margin-top:5px;">
+    <tbody>
+      <tr>
+        {% if annualAverage is defined %}
+          <td class="center bold" style="width:40%;">
+            {% if annualAverage >= 10 %}
+              ADMIS{{ reportCard.student.gender.value == 'FEMALE' ? 'E' : '' }}
+            {% else %}
+              ECHOUÉ{{ reportCard.student.gender.value == 'FEMALE' ? 'E' : '' }}
+            {% endif %}
+          </td>
+          <td class="center bold" style="width:60%;">
+            {% if annualAverage >= 10 %}
+              PASSE EN CLASSE SUPÉRIEURE
+            {% else %}
+              REDOUBLE LA CLASSE
+            {% endif %}
+          </td>
+        {% else %}
+          <td class="center bold" style="width:100%;">
+            {% if reportCard.calculateGeneralAverage() >= 10 %}
+              ADMIS{{ reportCard.student.gender.value == 'FEMALE' ? 'E' : '' }}
+            {% else %}
+              ECHOUÉ{{ reportCard.student.gender.value == 'FEMALE' ? 'E' : '' }}
+            {% endif %}
+          </td>
+        {% endif %}
+      </tr>
+    </tbody>
+  </table>
+
+  {# Footer #}
+  <table style="width:100%; margin-top:10px; font-size:9px; color:#333;">
+    <tr>
+        <td style="width: 45%; text-align:left;">&copy; {{ "now"|date("Y") }} - Sharon School</td>
+        <td style="width: 55%; text-align:right;">Fait à Dolisie, le {{ "now"|date("d/m/Y") }}</td>
+    </tr>
+  </table>
+
+    <table style="margin-top:25px; width:100%; font-size:10px;">
+        <tr>
+            <td style="width: 50%; text-align:left; padding-left:30px;"><strong>Visa du Parent</strong></td>
+            <td style="width: 50%; text-align:right; padding-right: 30px;"><strong>Le Directeur Général</strong></td>
+        </tr>
+    </table>
+</div>
+</body>
+</html>

@@ -138,19 +138,21 @@ class Note
             $sum += $this->departmental_duty;
             $count++;
         }
-        if ($this->composition !== null) {
-            $sum += $this->composition;
-            $count++;
-        }
 
         if ($count === 0) {
             return 0.0; // éviter division par zéro
         }
 
+        $c_moy = ($sum / $count);
+
+        if ($this->composition !== null) {
+            $g_moy = $c_moy + $this->composition;
+        }
+
         // ⚠️ Si tu veux appliquer le coefficient de la matière :
         $coeff = $this->classeSubjects?->getCoeff() ?? 1;
 
-        return round(($sum / $count) * $coeff, 2);
+        return round(($g_moy / 2) * $coeff, 2);
     }
 
 }

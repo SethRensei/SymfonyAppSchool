@@ -126,17 +126,17 @@ class ReportCard
     }
 
     public function calculateGeneralAverage(): float
-{
-    $sum = 0;
-    $coeffSum = 0;
+    {
+        $sum = 0;
+        $coeffSum = 0;
 
-    foreach ($this->getNotes() as $note) {
-        $coeff = $note->getClasseSubject()?->getCoeff() ?? 1;
-        $sum += $note->calculateAverage(); // déjà pondéré par coeff
-        $coeffSum += $coeff;
+        foreach ($this->getNotes() as $note) {
+            $coeff = $note->getClasseSubject()?->getCoeff() ?? 1;
+            $sum += $note->calculateAverage(); // déjà pondéré par coeff
+            $coeffSum += $coeff;
+        }
+
+        return $coeffSum > 0 ? round($sum / $coeffSum, 2) : 0.0;
     }
-
-    return $coeffSum > 0 ? round($sum / $coeffSum, 2) : 0.0;
-}
 
 }

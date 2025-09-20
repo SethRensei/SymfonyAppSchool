@@ -31,7 +31,7 @@ final class AboutController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $em->persist($about);
             $em->flush();
-            $this->addFlash('success', "Contenu d'< à propos > ajouté avec succès");
+            $this->addFlash('success', "Contenu < À propos > ajouté avec succès");
             return $this->redirectToRoute('admin_home', [], Response::HTTP_PERMANENTLY_REDIRECT);
         }
 
@@ -49,7 +49,7 @@ final class AboutController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
-            $this->addFlash('success', "Contenu d'< à propos > a bien été modifié");
+            $this->addFlash('success', "Contenu < À propos > a bien été modifié");
             return $this->redirectToRoute('admin_home', [], Response::HTTP_PERMANENTLY_REDIRECT);
         }
 

@@ -26,7 +26,7 @@
                     <button class="btn btn-primary" type="submit"><i class="fas fa-eye"></i> Afficher</button>
                 </div>
             </form>
-            <div class="mt-1">
+            <div class="mt-2">
                 {% if selectedClasse and selectedExamDisplay %}                
                     <p class="py-3 text-center h3">
                         Classe : <strong><i>{{ selectedClasse.name }}</i></strong> | 
@@ -38,7 +38,7 @@
         </div>
 
         {% if rankedReports is not empty %}
-            <div class="table-responsive mt-4">
+            <div class="table-responsive mt-2">
                 <table class="table table-striped" id="my_table">
                     <thead class="table-success">
                         <tr>
@@ -48,8 +48,8 @@
                             <th>Nom & Prénom</th>
                             <th>Classe</th>
                             <th>Moyenne</th>
-                            <th>Apprréciation</th>
                             <th>Rang</th>
+                            <th>Apprréciation</th>
                             <th class="no-export">Actions</th>
                         </tr>
                     </thead>
@@ -63,9 +63,16 @@
                             <td>{{ item.report.student.classe.name }}</td>
                             <td>{{ item.report.calculateGeneralAverage() }}</td>
                             <td>{{ item.rank }}{{ item.rank == 1 ? 'er' : 'ème' }}</td>
-                            <td>{{ item.appreciation }}</td>
+                            <td>{{ appreciation(item.report.calculateGeneralAverage()) }}</td>
                             <td class="no-export">
                                 <a href="{{ path('admin_report_edit', {'id': item.report.id}) }}"><i class="fas fa-edit"></i></a>
+                                <a href="{{ path('admin_report_pdf', {
+                                    'id': item.report.id,
+                                    'rank': item.rank,
+                                    'classSize': classSize,
+                                    'topAverage': topAverage,
+                                    'bottomAverage': bottomAverage
+                                }) }}" class="text-warning ms-2"><i class="fas fa-file"></i></a>                                
                                 <form class="d-inline" method="post" action="{{ path('admin_report_delete', {'id': item.report.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet élément ?');">
                                     <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ item.report.id) }}">
                                     <button class="btn d-inline"><i class="fas fa-trash text-danger"></i></button>

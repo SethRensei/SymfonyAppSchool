@@ -51,7 +51,6 @@ class Subjects
     public function setName(?string $name): static
     {
         $this->name = $name;
-
         return $this;
     }
 
@@ -63,7 +62,6 @@ class Subjects
     public function setCreatedAt(?\DateTimeImmutable $created_at): static
     {
         $this->created_at = $created_at;
-
         return $this;
     }
 

@@ -6,10 +6,11 @@ use App\Enum\ExamEnum;
 use App\Form\ReportCardType;
 use App\Service\ReportCardService;
 use Doctrine\ORM\EntityManagerInterface;
+use Dompdf\{Dompdf, Options};
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use App\Entity\{Classe, ReportCard,SchoolYear, Student};
+use App\Entity\{Classe, Note, ReportCard, SchoolYear, Student};
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 
 #[Route('/admin/report-card')]
@@ -123,11 +124,15 @@ class ReportCardController extends AbstractController
                 'report' => $report,
                 'average' => $average,
                 'rank' => $currentRank,
-                'appreciation' => $this->getAppreciation($average),
+                'position'=> $position,
             ];
 
             $lastAverage = $average;
         }
+
+        $classSize   = count($rankedReports);
+        $topAverage  = $classSize > 0 ? $rankedReports[0]['average'] : null;
+        $bottomAverage = $classSize > 0 ? $rankedReports[$classSize - 1]['average'] : null;
 
 
         return $this->render('admin/report-card/index.html.twig', [
@@ -136,6 +141,9 @@ class ReportCardController extends AbstractController
             'rankedReports' => $rankedReports,
             'selectedClasse' => $selectedClasse,
             'selectedExamDisplay' => $selectedExamDisplay,
+            'classSize' => $classSize,
+            'topAverage' => $topAverage,
+            'bottomAverage' => $bottomAverage,
         ]);
     }
 
@@ -185,6 +193,77 @@ class ReportCardController extends AbstractController
         ]);
     }
 
+    #[Route('/report-card/student/{id}', name: 'admin_report_pdf', methods: ['GET'])]
+    public function reportPDF(Request $request, ReportCard $reportCard, EntityManagerInterface $em): Response
+    {
+        $notes = $em->getRepository(Note::class)
+            ->findBy(
+                ['reportCard' => $reportCard],
+                ['id' => 'ASC']
+        );
+        $student = $reportCard->getStudent();
+        $schoolYear = $reportCard->getSchoolYear();
+
+        $repo = $em->getRepository(ReportCard::class);
+        $first = $repo->findOneBy([
+            'student' => $student,
+            'school_year' => $schoolYear,
+            'exam_type' => ExamEnum::FIRST_QUATER, // adapte la constante à ton enum
+        ]);
+
+        $second = $repo->findOneBy([
+            'student' => $student,
+            'school_year' => $schoolYear,
+            'exam_type' => ExamEnum::SECOND_QUATER,
+        ]);
+
+        $third = $repo->findOneBy([
+            'student' => $student,
+            'school_year' => $schoolYear,
+            'exam_type' => ExamEnum::THIRD_QUATER,
+        ]);
+        
+        $rank = $request->query->get('rank'); // string|null
+        $classSize = $request->query->get('classSize');
+        $topAverage = $request->query->get('topAverage');
+        $bottomAverage = $request->query->get('bottomAverage');
+
+        // casts simples (optionnel)
+        $rank = $rank !== null ? (int)$rank : null;
+        $classSize = $classSize !== null ? (int)$classSize : null;
+        $topAverage = $topAverage !== null ? (float)$topAverage : null;
+        $bottomAverage = $bottomAverage !== null ? (float)$bottomAverage : null;
+
+        $html = $this->render('admin/report-card/report-pdf.html.twig', [
+            'reportCard' => $reportCard,
+            'notes' => $notes,
+            'firstTrimester' => $first,
+            'secondTrimester' => $second,
+            'thirdTrimester' => $third,
+            'report_card_rank' => $rank,
+            'classSize' => $classSize,
+            'topAverage' => $topAverage,
+            'bottomAverage' => $bottomAverage,
+            'absolute_base' => $request->getSchemeAndHttpHost(),
+        ]);
+
+        $options = new Options();
+        $options->set('isRemoteEnabled', true); // permet charger images/fonts via URL absolue
+        $dompdf = new Dompdf($options);
+        $dompdf->loadHtml($html);
+        $dompdf->setPaper('A4', 'portrait');
+        $dompdf->render();
+
+        $pdfOutput = $dompdf->output();
+
+        return new Response($pdfOutput, 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="bulletin_' . $student->getMatricule()
+            . '-' . $student->getSchoolYear()->getLabel() . '.pdf"',
+            'Content-Length' => strlen($pdfOutput),
+        ]);
+    }
+
     #[Route(path: '/{id}/edit', name: 'admin_report_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, ReportCard $reportCard, EntityManagerInterface $em): Response {
         $form = $this->createForm(ReportCardType::class, $reportCard);
@@ -214,19 +293,5 @@ class ReportCardController extends AbstractController
 
         return $this->redirectToRoute('admin_report', [], Response::HTTP_SEE_OTHER);
     }
-
-    private function getAppreciation(float $average): string
-    {
-        return match (true) {
-            $average < 10 => 'Insuffisant',
-            $average == 10 => 'Passable',
-            $average >= 11 && $average <= 12 => 'Assez Bien',
-            $average > 12 && $average <= 14 => 'Bien',
-            $average > 14 && $average <= 16 => 'Très Bien',
-            $average > 16 => 'Excellent',
-            default => '',
-        };
-    }
-
 
 }
