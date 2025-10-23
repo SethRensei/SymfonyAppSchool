@@ -4,12 +4,14 @@ namespace App\Entity;
 
 use App\Repository\UserRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', fields: ['email'])]
+#[UniqueEntity(fields: ['email'], message: 'There is already an account with this email')]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
@@ -23,7 +25,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $email = null;
 
     #[ORM\Column(length:200)]
-    #[Assert\NotBlank(message: 'Ce champ ne doit pas être vide.')]
+    #[Assert\NotBlank(message: 'Veuillez entrer le nom complet.')]
     #[Assert\Length(max: 150, maxMessage: 'Maximum de caractères {{ limit }}.')]
     private ?string $fullname = null;
 
@@ -37,7 +39,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      * @var string The hashed password
      */
     #[ORM\Column]
-    #[Assert\NotBlank(message: 'Ce champ ne doit pas être vide.')]
     #[Assert\Length(
         min: 6, max: 30,
         minMessage: 'Le mot de passe doit contenir au moins {{ limit }} caractères.',
@@ -48,6 +49,15 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         message: 'Le mot de passe doit contenir au moins une lettre, un chiffre et un caractère spécial (@$!%*#?&).'
     )]
     private ?string $password = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $position = null;
+
+    #[ORM\Column]
+    private bool $isVerified = false;
+
+    #[ORM\Column]
+    private ?bool $is_password_default = null;
 
     public function getId(): ?int
     {
@@ -86,14 +96,30 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
+    public function getPosition(): ?string
+    {
+        return $this->position;
+    }
+
+    public function setPosition(?string $position): static
+    {
+        $this->position = ucfirst($position);
+
+        return $this;
+    }
+
     /**
      * @see UserInterface
      */
     public function getRoles(): array
     {
         $roles = $this->roles;
-        // guarantee every user at least has ROLE_USER
-        $roles[] = 'RECEPTIONIST';
+        // guarantee every user at least has ROLE_RECEPTIONIST
+        $roles[] = 'ROLE_RECEPTIONIST';
+
+        if ($this->isVerified) 
+            $roles[] = 'ROLE_VERIFIED';
+
         return array_unique($roles);
     }
 
@@ -117,6 +143,30 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setPassword(string $password): static
     {
         $this->password = $password;
+        return $this;
+    }
+
+    public function isVerified(): bool
+    {
+        return $this->isVerified;
+    }
+
+    public function setIsVerified(bool $isVerified): static
+    {
+        $this->isVerified = $isVerified;
+
+        return $this;
+    }
+
+    public function isPasswordDefault(): ?bool
+    {
+        return $this->is_password_default;
+    }
+
+    public function setIsPasswordDefault(bool $is_password_default): static
+    {
+        $this->is_password_default = $is_password_default;
+
         return $this;
     }
 

@@ -1,6 +1,6 @@
 {% extends 'admin/base.html.twig' %}
 
-{% block title %}Classes Accueil | Sharon School - Admin{% endblock %}
+{% block title %}Classes Accueil | {{ app_site_name }} - Admin{% endblock %}
 
 {% set category_colors = {
     'EXAM': 'bg-secondary',
@@ -48,7 +48,7 @@
                         </span>
                     </td>
                     <td class="no-export">
-                        <a href="{{ path('admin_classe_edit', {'id': classe.id}) }}" class="btn btn-sm btn-outline-primary">edit</a>
+                        <a href="{{ path('admin_classe_edit', {'id': classe.id}) }}"><i class="fas fa-edit"></i></a>
                         <form class="d-inline" method="post" action="{{ path('admin_classe_delete', {'id': classe.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet élément ?');">
                             <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ classe.id) }}">
                             <button class="btn d-inline"><i class="fas fa-trash text-danger"></i></button>

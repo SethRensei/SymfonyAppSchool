@@ -20,13 +20,15 @@ final class MainController extends AbstractController
     #[Route('/', name: 'app_home')]
     public function index(): Response
     {
-        // $user = new User();
-        // $user->setEmail('promo@dev.fr')
-        //     ->setFullname('Seth SITA')
-        //     ->setRoles(['ROLE_ADVISOR', 'ROLE_DIRECTOR', 'ROLE_MANAGER', 'ROLE_RECEPTIONIST'])
-        //     ->setPassword($hasher->hashPassword($user, 'askip@123'));
-        // $em->persist($user);
-        // $em->flush();
+        /* $user = new User();
+        $user->setEmail('promo@dev.fr')
+            ->setFullname('Seth SITA')
+            ->setIsVerified(true)
+            ->setPosition('Admin')
+            ->setRoles(['ROLE_ADMIN', 'ROLE_ADVISOR', 'ROLE_DIRECTOR', 'ROLE_MANAGER', 'ROLE_RECEPTIONIST', 'ROLE_VERIFIED'])
+            ->setPassword($hasher->hashPassword($user, 'askip@123'));
+        $em->persist($user);
+        $em->flush(); */
         return $this->render('main/index.html.twig');
     }
 

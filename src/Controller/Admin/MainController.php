@@ -7,8 +7,10 @@ use App\Service\SchoolYearManager;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/admin')]
+#[IsGranted('ROLE_RECEPTIONIST')]
 final class MainController extends AbstractController
 {
     #[Route(name: 'admin_home')]
@@ -28,6 +30,7 @@ final class MainController extends AbstractController
     }
 
     #[Route('/school-year/new', name: 'admin_schoolyear_new')]
+    #[IsGranted(new Expression("is_granted('ROLE_ADMIN') or is_granted('ROLE_ADVISOR') or is_granted('ROLE_DIRECTOR') or is_granted('ROLE_MANAGER')"))]
     public function new(SchoolYearManager $manager): Response
     {
         try {

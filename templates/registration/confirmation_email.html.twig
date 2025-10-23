@@ -1,0 +1,15 @@
+<h1>Salut ! Veuillez confirmer votre e-mail!</h1>
+
+<p>
+    Bienvenu à la Gestion de {{ app_site_name }},: <br>
+    Si vous aviez reçu cet e-mail, votre compte utilisateur de la plateforme a été créé.
+    <br>
+    Veuillez cliquer sur le lien ci-dessous pour la confirmation :
+    <br>
+    <a href="{{ signedUrl|raw }}">Confirmez mon Email</a>.
+    Ce lien expire dans {{ expiresAtMessageKey|trans(expiresAtMessageData, 'VerifyEmailBundle', 'fr') }}.
+</p>
+
+<p>
+    Cordialement !
+</p>

@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8" />
-  <title>Bulletin - {{ reportCard.student.lastname }} {{ reportCard.student.firstname }} | Sharon School - Admin</title>
+  <title>Bulletin - {{ reportCard.student.lastname }} {{ reportCard.student.firstname }} | {{ app_site_name }} - Admin</title>
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <style>
     /* Page: portrait A4 */
@@ -77,7 +77,7 @@
                     {% endif %}
                 </td>
                 <td>
-                    <div class="school-name">COMPLEX SCOLAIRE<br>SHARON SCHOOL</div>
+                    <div class="school-name">COMPLEX SCOLAIRE<br>{{ app_site_name }}</div>
                     <div class="school-meta">Discipline * Rigueur * Réussite</div>
                     <div class="school-meta">En face de la préfecture Dolisie</div>
                     <div class="school-meta">+242 05 763 4485 ❖ +242 06 686 9753</div>
@@ -277,7 +277,7 @@
   {# Footer #}
   <table style="width:100%; margin-top:10px; font-size:9px; color:#333;">
     <tr>
-        <td style="width: 45%; text-align:left;">&copy; {{ "now"|date("Y") }} - Sharon School</td>
+        <td style="width: 45%; text-align:left;">&copy; {{ "now"|date("Y") }} - {{ app_site_name }}</td>
         <td style="width: 55%; text-align:right;">Fait à Dolisie, le {{ "now"|date("d/m/Y") }}</td>
     </tr>
   </table>

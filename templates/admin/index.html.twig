@@ -1,7 +1,8 @@
 {% extends "admin/base.html.twig" %}
-{% block title %}Administration | Sharon School{% endblock %}
+{% block title %}Administration | {{ app_site_name }}{% endblock %}
 
 {% block body %}
+    {% if is_granted('ROLE_MANAGER') or is_granted('ROLE_DIRECTOR') or is_granted('ROLE_ADMIN') or is_granted('ROLE_ADVISOR') %}
     <div class="d-flex justify-content-end my-4">
         <a href="{{ path('admin_about_edit', {'id': 1}) }}" class="btn btn-outline-primary me-2">
             Modifier A  propos <i class="fas fa-gear"></i>
@@ -10,6 +11,8 @@
             Nouvelle Année
         </a>
     </div>
+    {% endif %}
+    
     {{ include('_partial/flash_messages.html.twig') }}
     <div class="container-xl mt-2">
         <div class="row text-center mb-4">

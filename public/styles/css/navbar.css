@@ -16,11 +16,10 @@ header.header-sticky {
     box-shadow: 0px 5px 15px rgba(255, 255, 255, 0.8);
 }
 
-.header-area .site-title {
-    font-size: 16px;
+.header-area .site-title a {
+    font-size: 20px;
     line-height: 18px;
     font-weight: 500;
-    width: 150px;
     color: var(--color-yellow);
 }
 
@@ -115,4 +114,23 @@ header.header-sticky {
 .back-to-top:hover{
     color: var(--txt-white);
     background-color: var(--bg-blue);
+}
+
+/* VIEW PASSWORD (TOGGLE) */
+
+.view {
+    display: flex;
+    color: white;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: all 0.2s;
+    right: 5px;
+    z-index: 10;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.view .fa-eye {
+    display: none;
 }

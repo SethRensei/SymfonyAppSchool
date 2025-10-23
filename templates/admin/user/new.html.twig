@@ -1,0 +1,18 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Nouvel Utilisateur | {{ app_site_name }} - Admin{% endblock %}
+
+{% block body %}
+    {{ include('_partial/admin/headSection.html.twig', 
+        {
+            'title': 'Ajouter un utilisateur',
+            'prevPages': [
+                {'url': path('admin_home'), 'title': 'Tableaux'},
+                {'url': path('admin_users'), 'title': 'Liste d\'utilisateurs'}
+            ],
+            'currentPage': 'Ajout d\'un utilisateur'
+        }
+    ) }}
+
+    {{ include('admin/user/_form.html.twig') }}
+{% endblock %}

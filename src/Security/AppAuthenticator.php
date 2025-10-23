@@ -44,11 +44,21 @@ class AppAuthenticator extends AbstractLoginFormAuthenticator
 
     public function onAuthenticationSuccess(Request $request, TokenInterface $token, string $firewallName): ?Response
     {
-        if ($targetPath = $this->getTargetPath($request->getSession(), $firewallName)) {
-            return new RedirectResponse($targetPath);
-        }
+        $user = $token->getUser();
+        
+        // s'assurer que $user est bien votre entité User
+        if (!is_object($user))
+            return new RedirectResponse($this->urlGenerator->generate('app_login'));
 
-        // For example:
+        if (method_exists($user, 'isVerified') && !$user->isVerified())
+            return new RedirectResponse($this->urlGenerator->generate('app_home', ['verify' => 'false']));
+
+        if ($targetPath = $this->getTargetPath($request->getSession(), $firewallName))
+            return new RedirectResponse($targetPath);
+
+        if (method_exists($user, 'isPasswordDefault') && $user->isPasswordDefault())
+            return new RedirectResponse($this->urlGenerator->generate('admin_user_change_pass', ['id' => $user->getId()]));
+
         return new RedirectResponse($this->urlGenerator->generate('admin_home'));
     }
 

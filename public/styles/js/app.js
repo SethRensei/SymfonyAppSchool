@@ -72,6 +72,23 @@ $(document).ready(() => {
         $mainWrapper.removeClass("active");
     });
 
+    // PROCESSING ON PASSWORD DISPLAY
+    const eye_open = $(".view .fa-eye"),
+        eye_slash = $(".view .fa-eye-slash"),
+        mdp = $("#inputPassword");
+    eye_slash.click(function () {
+        eye_open.show();
+        eye_slash.hide();
+        mdp.attr("type", "text");
+        $("#newPassword").attr("type", "text");
+    });
+    eye_open.click(function () {
+        eye_slash.show();
+        eye_open.hide();
+        mdp.attr("type", "password");
+        $("#newPassword").attr("type", "password");
+    });
+
     $('#my_table').DataTable({
         responsive: true,
         select: true,

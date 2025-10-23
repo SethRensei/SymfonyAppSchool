@@ -1,15 +1,22 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Sharon School{% endblock %}
+{% block title %}{{ app_site_name }}{% endblock %}
 
 {% block body %}
 <section id="hero" class="d-flex flex-column justify-content-center align-items-center px-4">
     <div class="text-center">
-        <h2>BIENVENU À SHARON SCHOOL</h2>
+        <h2>BIENVENU À {{ app_site_name|upper }}</h2>
         <p>FORMER DES ESPRITS BRILLANTS POUR UN AVENIR MEILLEUR</p>
     </div>
+    {{ include('_partial/flash_messages.html.twig') }}
+    {% if app.request.query.get('verify') == 'false' %}
+        {{ include('_partial/banner_info.html.twig', { 
+            label: 'danger', 
+            message: "Votre adresse e-mail n\'a pas encore été vérifiée <br>Veuillez vérifier votre boîte de réception et cliquer sur le lien de confirmation." 
+        }) }}
+    {% endif %}
     <div class="quotes">            
-        <blockquote>“À SHARON SCHOOL, nous croyons que tout rêve commence par une éducation solide.”</blockquote>
+        <blockquote>“À {{ app_site_name|upper }}, nous croyons que tout rêve commence par une éducation solide.”</blockquote>
     </div>
 </section>
 {% endblock %}

@@ -21,7 +21,6 @@
 html,
 body {
     scroll-behavior: smooth;
-    overflow-x: hidden;
 }
 
 body {
@@ -149,4 +148,21 @@ img {
 }
 .team p {
     width: 100%;
+}
+
+/* VIEW PASSWORD (TOGGLE) */
+
+.view {
+    display: flex;
+    position: absolute;
+    top: 60%;
+    transition: all 0.2s;
+    right: 20px;
+    z-index: 10;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.view .fa-eye {
+    display: none;
 }

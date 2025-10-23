@@ -1,6 +1,6 @@
 {% extends 'admin/base.html.twig' %}
 
-{% block title %}Matières Accueil | Sharon School - Admin{% endblock %}
+{% block title %}Matières Accueil | {{ app_site_name }} - Admin{% endblock %}
 
 {% block body %}
     <div class="mb-5">
@@ -27,7 +27,7 @@
                     <td>{{ subject.name }}</td>
                     <td>{{ subject.createdAt ? subject.createdAt|date('Y-m-d') : '' }}</td>
                     <td class="no-export">
-                        <a href="{{ path('admin_subject_edit', {'id': subject.id}) }}" class="btn btn-sm btn-outline-primary">edit</a>
+                        <a href="{{ path('admin_subject_edit', {'id': subject.id}) }}"><i class="fas fa-edit"></i></a>
                         <form class="d-inline" method="post" action="{{ path('admin_subject_delete', {'id': subject.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet élément ?');">
                             <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ subject.id) }}">
                             <button class="btn d-inline"><i class="fas fa-trash text-danger"></i></button>

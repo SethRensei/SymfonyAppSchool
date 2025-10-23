@@ -4,10 +4,10 @@ namespace App\Enum;
 
 enum Cycle : string
 {
-    case KINDERGARTEN = 'KINDERGARTEN';
-    case ELEMENTARY_SCHOOL = 'ELEMENTARY SCHOOL';
-    case MIDDLE_SCHOOL = 'MIDDLE SCHOOL';
-    case HIGH_SCHOOL = 'HIGH SCHOOL';
+    case KINDERGARTEN = 'Kindergarten';
+    case ELEMENTARY_SCHOOL = 'ElementarySchool';
+    case MIDDLE_SCHOOL = 'MiddleSchool';
+    case HIGH_SCHOOL = 'HighSchool';
 
     public function label(): string
     {
