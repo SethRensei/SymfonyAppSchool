@@ -94,28 +94,36 @@
                 <h3 class="mb-4">Envoyez-nous un message</h3>
                 
                 {{ form_start(form, {'attr': {'class': 'form-modern'}}) }}
-                    <div class="form-row mb-3">
-                        <div class="form-group">
-                            {{ form_label(form.fullname, 'Nom complet', {'label_attr': {'class': 'form-label'}}) }}
-                            {{ form_widget(form.fullname, {'attr': {'class': 'form-control', 'placeholder': 'Votre nom complet'}}) }}
-                            {{ form_errors(form.fullname) }}
+                    <div class="row mb-3">
+                        <div class="col-md-6 mb-3 mb-md-0">
+                            {{ form_label(form.name, null, {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.name, {'attr': {'class': 'form-control', 'placeholder': 'Votre nom complet'}}) }}
+                            {{ form_errors(form.name) }}
                         </div>
                         
-                        <div class="form-group">
-                            {{ form_label(form.email, 'Email', {'label_attr': {'class': 'form-label'}}) }}
+                        <div class="col-md-6">
+                            {{ form_label(form.email, null, {'label_attr': {'class': 'form-label'}}) }}
                             {{ form_widget(form.email, {'attr': {'class': 'form-control', 'placeholder': 'votre@email.com'}}) }}
                             {{ form_errors(form.email) }}
                         </div>
                     </div>
                     
-                    <div class="form-group mb-3">
-                        {{ form_label(form.subject, 'Sujet', {'label_attr': {'class': 'form-label'}}) }}
-                        {{ form_widget(form.subject, {'attr': {'class': 'form-control', 'placeholder': 'Objet de votre message'}}) }}
-                        {{ form_errors(form.subject) }}
+                    <div class="row mb-3">
+                        <div class="col-md-6 mb-3 mb-md-0">
+                            {{ form_label(form.phone, null, {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.phone, {'attr': {'class': 'form-control', 'placeholder': '+237 6XX XXX XXX'}}) }}
+                            {{ form_errors(form.phone) }}
+                        </div>
+                        
+                        <div class="col-md-6">
+                            {{ form_label(form.subject, null, {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.subject, {'attr': {'class': 'form-control', 'placeholder': 'Objet de votre message'}}) }}
+                            {{ form_errors(form.subject) }}
+                        </div>
                     </div>
                     
-                    <div class="form-group mb-4">
-                        {{ form_label(form.message, 'Message', {'label_attr': {'class': 'form-label'}}) }}
+                    <div class="mb-4">
+                        {{ form_label(form.message, null, {'label_attr': {'class': 'form-label'}}) }}
                         {{ form_widget(form.message, {'attr': {'class': 'form-control', 'rows': 5, 'placeholder': 'Votre message...'}}) }}
                         {{ form_errors(form.message) }}
                     </div>

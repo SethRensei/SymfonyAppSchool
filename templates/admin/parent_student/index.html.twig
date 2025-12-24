@@ -36,7 +36,6 @@
                     <td>{{ parent_student.emergencyContact }}</td>
                     <td class="no-export">
                         <a href="{{ path('admin_parent_edit', {'id': parent_student.id}) }}"><i class="fas fa-edit"></i></a>
-                        <a class="btn btn-sm btn-outline-warning" href="{{ path('admin_parent_add_student', {'id': parent_student.id}) }}"><i class="fas fa-plus"></i></a>
                         <form class="d-inline" method="post" action="{{ path('admin_parent_delete', {'id': parent_student.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet élément ?');">
                             <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ parent_student.id) }}">
                             <button class="btn d-inline"><i class="fas fa-trash text-danger"></i></button>

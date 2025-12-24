@@ -190,7 +190,7 @@
                 {% endif %}
                 
                 <div class="nav-item">
-                    <a href="{{ path('admin_team') }}" class="nav-link {{ app.current_route in ['admin_team', 'admin_team_edit'] ? 'active' : '' }}">
+                    <a href="{{ path('admin_teams') }}" class="nav-link {{ app.current_route in ['admin_teams', 'admin_team_edit'] ? 'active' : '' }}">
                         <span class="nav-icon"><i class="fas fa-user-tie"></i></span>
                         Équipe (À propos)
                     </a>
@@ -246,7 +246,7 @@
                         <a href="#">
                             <i class="fas fa-user"></i> Mon profil
                         </a>
-                        <a href="{{ path('admin_user_password', {'id': app.user.id}) }}">
+                        <a href="{{ path('admin_user_change_pass', {'id': app.user.id}) }}">
                             <i class="fas fa-key"></i> Changer mot de passe
                         </a>
                         <div class="divider"></div>
