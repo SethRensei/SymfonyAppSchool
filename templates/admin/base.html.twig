@@ -1,35 +1,331 @@
 <!DOCTYPE html>
 <html lang="fr">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name='robots' content='max-image-preview:large' />
-        <title>{% block title %}Administration | {{ app_site_name }}{% endblock %}</title>
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
-        {% block stylesheets %}
-        {# <link rel="stylesheet" href="{{ asset('styles/bootstrap/css/bootstrap.min.css') }}"> #}
-        <link rel="stylesheet" href="{{ asset('styles/css/admin/app.css') }}">
-        <link rel="stylesheet" href="{{ asset('styles/css/admin/navbar.css') }}">
-        {# <link rel="stylesheet" href="{{ asset('styles/fontawesome/css/all.min.css') }}"> #}
-        <link rel="stylesheet" href="{{ asset('styles/DataTables/datatables.min.css') }}">
-        {% endblock %}
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-        {% block javascripts %}
-            {# // <script src="{{ asset('styles/bootstrap/js/bootstrap.bundle.min.js') }}"></script> #}
-        {% endblock %}
-    </head>
-    <body>
-        {% include "_partial/admin/sidebar.html.twig" %}
-        <main class="main-wrapper">
-            {% include "_partial/admin/navbar.html.twig" %}
-            <div class="container-fluid txt-color mt-3">
-            {% block body %}{% endblock %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Administration | {{ app_site_name }}{% endblock %}</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- DataTables -->
+    <link rel="stylesheet" href="{{ asset('styles/DataTables/datatables.min.css') }}">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="{{ asset('styles/css/theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('styles/css/admin-modern.css') }}">
+    
+    {% block stylesheets %}{% endblock %}
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{{ asset('assets/images/logo.png') }}">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="{{ path('app_home') }}">
+                <img src="{{ asset('assets/images/logo.png') }}" alt="{{ app_site_name }}">
+            </a>
+            <div class="brand-text">
+                {{ app_site_name }}
+                <span>Administration</span>
             </div>
-        </main>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
-        <script src="{{ asset('styles/js/jquery.js') }}"></script>
-        <script src="{{ asset('styles/DataTables/datatables.min.js') }}"></script>
-        <script src="{{ asset('styles/js/app.js') }}"></script>
-    </body>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">Menu Principal</div>
+                
+                <div class="nav-item">
+                    <a href="{{ path('admin_home') }}" class="nav-link {{ app.current_route == 'admin_home' ? 'active' : '' }}">
+                        <span class="nav-icon"><i class="fas fa-th-large"></i></span>
+                        Tableau de bord
+                    </a>
+                </div>
+            </div>
+            
+            <div class="nav-divider"></div>
+            
+            <div class="nav-section">
+                <div class="nav-section-title">Gestion Scolaire</div>
+                
+                <!-- Élèves -->
+                <div class="nav-item {{ app.current_route in ['admin_students', 'admin_student_new', 'admin_student_edit', 'admin_student_show', 'admin_parents', 'admin_parent_new', 'admin_parent_edit'] ? 'open' : '' }}">
+                    <a href="#" class="nav-link">
+                        <span class="nav-icon"><i class="fas fa-user-graduate"></i></span>
+                        Élèves
+                        <i class="fas fa-chevron-right nav-arrow"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li>
+                            <a href="{{ path('admin_student_new') }}" class="nav-link {{ app.current_route == 'admin_student_new' ? 'active' : '' }}">
+                                <i class="fas fa-plus-circle"></i> Nouvelle inscription
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ path('admin_students') }}" class="nav-link {{ app.current_route in ['admin_students', 'admin_student_edit', 'admin_student_show'] ? 'active' : '' }}">
+                                <i class="fas fa-list"></i> Liste des élèves
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ path('admin_parents') }}" class="nav-link {{ app.current_route in ['admin_parents', 'admin_parent_new', 'admin_parent_edit'] ? 'active' : '' }}">
+                                <i class="fas fa-users"></i> Parents d'élèves
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Personnel -->
+                <div class="nav-item {{ app.current_route in ['admin_staff', 'admin_staff_new', 'admin_staff_edit', 'admin_sections', 'admin_sections_new', 'admin_sections_edit', 'admin_staffr', 'admin_staffr_edit'] ? 'open' : '' }}">
+                    <a href="#" class="nav-link">
+                        <span class="nav-icon"><i class="fas fa-chalkboard-teacher"></i></span>
+                        Personnel
+                        <i class="fas fa-chevron-right nav-arrow"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li>
+                            <a href="{{ path('admin_staff_new') }}" class="nav-link {{ app.current_route == 'admin_staff_new' ? 'active' : '' }}">
+                                <i class="fas fa-plus-circle"></i> Ajouter personnel
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ path('admin_staff') }}" class="nav-link {{ app.current_route in ['admin_staff', 'admin_staff_edit'] ? 'active' : '' }}">
+                                <i class="fas fa-list"></i> Liste du personnel
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ path('admin_sections') }}" class="nav-link {{ app.current_route in ['admin_sections', 'admin_sections_new', 'admin_sections_edit'] ? 'active' : '' }}">
+                                <i class="fas fa-sitemap"></i> Rubriques
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ path('admin_staffr') }}" class="nav-link {{ app.current_route in ['admin_staffr', 'admin_staffr_edit'] ? 'active' : '' }}">
+                                <i class="fas fa-id-badge"></i> Fonctions
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Classes -->
+                <div class="nav-item {{ app.current_route in ['admin_classe', 'admin_classe_edit', 'admin_subject', 'admin_subject_edit', 'admin_classe_sub', 'admin_classe_sub_new', 'admin_classe_sub_edit'] ? 'open' : '' }}">
+                    <a href="#" class="nav-link">
+                        <span class="nav-icon"><i class="fas fa-school"></i></span>
+                        Classes
+                        <i class="fas fa-chevron-right nav-arrow"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li>
+                            <a href="{{ path('admin_classe') }}" class="nav-link {{ app.current_route in ['admin_classe', 'admin_classe_edit'] ? 'active' : '' }}">
+                                <i class="fas fa-door-open"></i> Gestion classes
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ path('admin_subject') }}" class="nav-link {{ app.current_route in ['admin_subject', 'admin_subject_edit'] ? 'active' : '' }}">
+                                <i class="fas fa-book"></i> Matières
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ path('admin_classe_sub') }}" class="nav-link {{ app.current_route in ['admin_classe_sub', 'admin_classe_sub_new', 'admin_classe_sub_edit'] ? 'active' : '' }}">
+                                <i class="fas fa-link"></i> Matières-Classes
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="nav-divider"></div>
+            
+            <div class="nav-section">
+                <div class="nav-section-title">Notes & Bulletins</div>
+                
+                <div class="nav-item {{ app.current_route in ['admin_report', 'admin_report_add', 'admin_report_new', 'admin_report_edit'] ? 'open' : '' }}">
+                    <a href="#" class="nav-link">
+                        <span class="nav-icon"><i class="fas fa-file-alt"></i></span>
+                        Bulletins
+                        <i class="fas fa-chevron-right nav-arrow"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li>
+                            <a href="{{ path('admin_report') }}" class="nav-link {{ app.current_route in ['admin_report', 'admin_report_edit'] ? 'active' : '' }}">
+                                <i class="fas fa-clipboard-list"></i> Voir bulletins
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ path('admin_report_add') }}" class="nav-link {{ app.current_route in ['admin_report_add', 'admin_report_new'] ? 'active' : '' }}">
+                                <i class="fas fa-plus-circle"></i> Ajouter notes
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-item">
+                    <a href="#" class="nav-link">
+                        <span class="nav-icon"><i class="fas fa-money-bill-wave"></i></span>
+                        Paiements
+                    </a>
+                </div>
+            </div>
+            
+            <div class="nav-divider"></div>
+            
+            <div class="nav-section">
+                <div class="nav-section-title">Administration</div>
+                
+                {% if is_granted('ROLE_ADMIN') %}
+                <div class="nav-item {{ app.current_route in ['admin_users', 'admin_user_new', 'admin_user_edit'] ? 'open' : '' }}">
+                    <a href="{{ path('admin_users') }}" class="nav-link {{ app.current_route in ['admin_users', 'admin_user_new', 'admin_user_edit'] ? 'active' : '' }}">
+                        <span class="nav-icon"><i class="fas fa-users-cog"></i></span>
+                        Utilisateurs
+                    </a>
+                </div>
+                {% endif %}
+                
+                <div class="nav-item">
+                    <a href="{{ path('admin_team') }}" class="nav-link {{ app.current_route in ['admin_team', 'admin_team_edit'] ? 'active' : '' }}">
+                        <span class="nav-icon"><i class="fas fa-user-tie"></i></span>
+                        Équipe (À propos)
+                    </a>
+                </div>
+                
+                <div class="nav-item">
+                    <a href="{{ path('admin_about_edit', {'id': 1}) }}" class="nav-link {{ app.current_route == 'admin_about_edit' ? 'active' : '' }}">
+                        <span class="nav-icon"><i class="fas fa-cog"></i></span>
+                        Paramètres
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </aside>
+    
+    <!-- Overlay mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    
+    <!-- Main Content -->
+    <main class="admin-main">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title">{% block page_title %}Tableau de bord{% endblock %}</h1>
+            </div>
+            
+            <div class="header-right">
+                <button class="header-btn" title="Notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge-dot"></span>
+                </button>
+                
+                <a href="{{ path('app_home') }}" class="header-btn" title="Voir le site">
+                    <i class="fas fa-external-link-alt"></i>
+                </a>
+                
+                <div class="profile-dropdown">
+                    <button class="profile-btn">
+                        <div class="avatar">
+                            {{ app.user.fullname|slice(0, 2)|upper }}
+                        </div>
+                        <div class="profile-info d-none d-md-block">
+                            <span class="name">{{ app.user.fullname }}</span>
+                            <span class="role">{{ app.user.position ?? 'Utilisateur' }}</span>
+                        </div>
+                        <i class="fas fa-chevron-down ms-2 d-none d-md-block" style="font-size: 0.75rem; color: var(--gray-400);"></i>
+                    </button>
+                    
+                    <div class="profile-menu">
+                        <a href="#">
+                            <i class="fas fa-user"></i> Mon profil
+                        </a>
+                        <a href="{{ path('admin_user_password', {'id': app.user.id}) }}">
+                            <i class="fas fa-key"></i> Changer mot de passe
+                        </a>
+                        <div class="divider"></div>
+                        <a href="{{ path('app_logout') }}" class="danger">
+                            <i class="fas fa-sign-out-alt"></i> Déconnexion
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Content -->
+        <div class="admin-content">
+            <!-- Flash Messages -->
+            {% for label, messages in app.flashes %}
+                {% for message in messages %}
+                    <div class="alert-modern alert-{{ label }} mb-3">
+                        <i class="fas fa-{{ label == 'success' ? 'check-circle' : (label == 'danger' ? 'exclamation-circle' : 'info-circle') }}"></i>
+                        <span>{{ message|raw }}</span>
+                    </div>
+                {% endfor %}
+            {% endfor %}
+            
+            {% block body %}{% endblock %}
+        </div>
+    </main>
+    
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ asset('styles/js/jquery.js') }}"></script>
+    <script src="{{ asset('styles/DataTables/datatables.min.js') }}"></script>
+    
+    <script>
+        // Sidebar toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            sidebarOverlay.classList.toggle('active');
+        });
+        
+        sidebarOverlay.addEventListener('click', () => {
+            sidebar.classList.remove('active');
+            sidebarOverlay.classList.remove('active');
+        });
+        
+        // Submenu toggle
+        document.querySelectorAll('.nav-item > .nav-link').forEach(link => {
+            if (link.querySelector('.nav-arrow')) {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    link.parentElement.classList.toggle('open');
+                });
+            }
+        });
+        
+        // DataTables default config
+        if (typeof $.fn.DataTable !== 'undefined') {
+            $.extend(true, $.fn.dataTable.defaults, {
+                language: {
+                    url: '{{ asset("assets/datatables/fr.json") }}'
+                },
+                pageLength: 10,
+                responsive: true
+            });
+        }
+        
+        // Auto-hide flash messages
+        setTimeout(() => {
+            document.querySelectorAll('.alert-modern').forEach(alert => {
+                alert.style.transition = 'opacity 0.3s';
+                alert.style.opacity = '0';
+                setTimeout(() => alert.remove(), 300);
+            });
+        }, 5000);
+    </script>
+    
+    {% block javascripts %}{% endblock %}
+</body>
 </html>

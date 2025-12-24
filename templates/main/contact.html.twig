@@ -1,86 +1,218 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Contactez-nous - {{ app_site_name }}{% endblock %}
+{% block title %}Contact | {{ app_site_name }}{% endblock %}
 
 {% block body %}
-    <div class="page-title" style="background-image: url(images/sharon_office.jpg)">
-        <div class="container position-relative">
-            <h1>Contactez-nous</h1>
+<!-- Page Header -->
+<div class="page-header">
+    <div class="container">
+        <h1>Contactez-nous</h1>
+        <div class="breadcrumb-modern">
+            <a href="{{ path('app_home') }}">Accueil</a>
+            <span class="separator">/</span>
+            <span class="current">Contact</span>
         </div>
     </div>
-    <section class="map mt-3 mb-4">
-        <div class="px-4">
-            {{ include('_partial/flash_messages.html.twig') }}
-        </div>
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-                    <div id="map">
-                        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d7951.8159637452745!2d11.886313299999992!3d-4.785817999999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sfr!2scg!4v1757381344910!5m2!1sfr!2scg" width="100%" height="450" style="border:0; border-radius: 5px; position: relative; z-index: 2;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+
+<!-- Contact Section -->
+<section class="section-modern contact-section">
+    <div class="container">
+        <div class="contact-grid">
+            <!-- Contact Info -->
+            <div class="contact-info">
+                <div class="mb-4">
+                    <span class="section-badge mb-3">
+                        <i class="fas fa-headset"></i> Besoin d'aide ?
+                    </span>
+                    <h2>Nous sommes là pour vous</h2>
+                    <p class="text-muted">N'hésitez pas à nous contacter pour toute question concernant les inscriptions, les programmes ou nos services.</p>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h5>Adresse</h5>
+                        <p>Douala, Cameroun<br>Quartier XYZ, Rue ABC</p>
                     </div>
                 </div>
-                <div class="col-lg-10 offset-lg-1">
-                    <div class="row">
-                        <div class="col-lg-4">
-                            <div class="info-item">
-                                <i class="fas fa-envelope"></i>
-                                <h4>Email Address</h4>
-                                <a href="mailto:">info@company.com</a>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h5>Téléphone</h5>
+                        <p>+237 6XX XXX XXX<br>+237 6XX XXX XXX</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h5>Email</h5>
+                        <p>contact@ecole.cm<br>info@ecole.cm</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h5>Horaires</h5>
+                        <p>Lundi - Vendredi: 7h00 - 17h00<br>Samedi: 8h00 - 12h00</p>
+                    </div>
+                </div>
+                
+                <!-- Social Links -->
+                <div class="mt-4 pt-4 border-top">
+                    <h6 class="mb-3">Suivez-nous</h6>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="btn-modern btn-icon btn-outline">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="btn-modern btn-icon btn-outline">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="btn-modern btn-icon btn-outline">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="btn-modern btn-icon btn-outline">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Form -->
+            <div class="contact-form-card">
+                <h3 class="mb-4">Envoyez-nous un message</h3>
+                
+                {{ form_start(form, {'attr': {'class': 'form-modern'}}) }}
+                    <div class="form-row mb-3">
+                        <div class="form-group">
+                            {{ form_label(form.fullname, 'Nom complet', {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.fullname, {'attr': {'class': 'form-control', 'placeholder': 'Votre nom complet'}}) }}
+                            {{ form_errors(form.fullname) }}
+                        </div>
+                        
+                        <div class="form-group">
+                            {{ form_label(form.email, 'Email', {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.email, {'attr': {'class': 'form-control', 'placeholder': 'votre@email.com'}}) }}
+                            {{ form_errors(form.email) }}
+                        </div>
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        {{ form_label(form.subject, 'Sujet', {'label_attr': {'class': 'form-label'}}) }}
+                        {{ form_widget(form.subject, {'attr': {'class': 'form-control', 'placeholder': 'Objet de votre message'}}) }}
+                        {{ form_errors(form.subject) }}
+                    </div>
+                    
+                    <div class="form-group mb-4">
+                        {{ form_label(form.message, 'Message', {'label_attr': {'class': 'form-label'}}) }}
+                        {{ form_widget(form.message, {'attr': {'class': 'form-control', 'rows': 5, 'placeholder': 'Votre message...'}}) }}
+                        {{ form_errors(form.message) }}
+                    </div>
+                    
+                    <button type="submit" class="btn-modern btn-primary w-100">
+                        <i class="fas fa-paper-plane"></i> Envoyer le message
+                    </button>
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Map Section -->
+<section class="py-0">
+    <div class="ratio ratio-21x9" style="max-height: 400px;">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127350.55988785867!2d9.6507844!3d4.0510564!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1061128be2e1fe6d%3A0x92daa1444781c48b!2sDouala%2C%20Cameroun!5e0!3m2!1sfr!2sfr!4v1703424000000!5m2!1sfr!2sfr" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="section-modern bg-pattern">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge">
+                <i class="fas fa-question-circle"></i> FAQ
+            </span>
+            <h2>Questions fréquentes</h2>
+        </div>
+        
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="accordion" id="faqAccordion">
+                    <div class="card-modern mb-3">
+                        <div class="card-header bg-white border-0" id="faq1">
+                            <button class="btn w-100 text-start d-flex justify-content-between align-items-center py-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+                                <strong>Comment inscrire mon enfant ?</strong>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <div id="collapse1" class="collapse show" data-bs-parent="#faqAccordion">
+                            <div class="card-body pt-0 text-muted">
+                                Vous pouvez effectuer une pré-inscription en ligne via notre formulaire, puis vous rendre à l'établissement avec les documents requis pour finaliser l'inscription.
                             </div>
                         </div>
-                        <div class="col-lg-4">
-                            <div class="info-item">
-                                <i class="fas fa-phone"></i>
-                                <h4>N° Tel</h4>
-                                <a href="tel:+242069308657">06 930 8657</a>
+                    </div>
+                    
+                    <div class="card-modern mb-3">
+                        <div class="card-header bg-white border-0" id="faq2">
+                            <button class="btn w-100 text-start d-flex justify-content-between align-items-center py-3 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+                                <strong>Quels sont les documents nécessaires ?</strong>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <div id="collapse2" class="collapse" data-bs-parent="#faqAccordion">
+                            <div class="card-body pt-0 text-muted">
+                                Acte de naissance, photos d'identité, certificat de scolarité (si transfert), carnet de vaccination et les frais d'inscription.
                             </div>
                         </div>
-                        <div class="col-lg-4">
-                            <div class="info-item">
-                                <i class="fas fa-map-marked-alt"></i>
-                                <h4>Adresse</h4>
-                                <a href="#">Victoria, Australia</a>
+                    </div>
+                    
+                    <div class="card-modern mb-3">
+                        <div class="card-header bg-white border-0" id="faq3">
+                            <button class="btn w-100 text-start d-flex justify-content-between align-items-center py-3 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+                                <strong>Y a-t-il une cantine scolaire ?</strong>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <div id="collapse3" class="collapse" data-bs-parent="#faqAccordion">
+                            <div class="card-body pt-0 text-muted">
+                                Oui, nous disposons d'une cantine qui propose des repas équilibrés. Les frais de cantine sont optionnels et facturés mensuellement.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-modern">
+                        <div class="card-header bg-white border-0" id="faq4">
+                            <button class="btn w-100 text-start d-flex justify-content-between align-items-center py-3 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4">
+                                <strong>Proposez-vous un transport scolaire ?</strong>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <div id="collapse4" class="collapse" data-bs-parent="#faqAccordion">
+                            <div class="card-body pt-0 text-muted">
+                                Oui, un service de ramassage scolaire est disponible pour certains quartiers. Contactez-nous pour connaître les zones desservies et les tarifs.
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
-    <section class="contact-us txt-color">
-        <div class="container mt-2">
-            <div class="row">
-                <div class="col-lg-6 offset-lg-3">
-                    <div class="section-heading">
-                        <h6>Contactez-nous</h6>
-                        <h4>N'hésitez pas à nous envoyer un message</h4>
-                    </div>
-                </div>
-                <div class="col-lg-10 offset-lg-1">
-                    {{ form_start(form) }}
-                        <div class="row p-4">
-                            <div class="col-lg-6">
-                                {{ form_row(form.name) }}
-                            </div>
-                            <div class="col-lg-6">
-                                {{ form_row(form.email) }}
-                            </div>
-                            <div class="col-lg-6">
-                                {{ form_row(form.subject) }}
-                            </div>
-                            <div class="col-lg-6">
-                                {{ form_row(form.phone) }}
-                            </div>
-                            <div class="col-lg-12">
-                                {{ form_row(form.message) }}
-                            </div>
-                            <div class="col-lg-12 text-center">
-                                <button type="submit" class="btn btn-outline-success"><i class="fas fa-envelope"> Envoyer</i></button>
-                            </div>
-                        </div>
-                    {{ form_end(form) }}
-                </div>
-            </div>
-        </div>
-    </section>
+    </div>
+</section>
 {% endblock %}

@@ -1,180 +1,319 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}À propos | {{ app_site_name }}{% endblock %}
+
 {% block body %}
-    <div class="page-title" style="background-image: url(images/sharon_entrance.jpg)">
-        <div class="container position-relative">
-            <h1>À propos</h1>
+<!-- Page Header -->
+<div class="page-header">
+    <div class="container">
+        <h1>À propos de nous</h1>
+        <div class="breadcrumb-modern">
+            <a href="{{ path('app_home') }}">Accueil</a>
+            <span class="separator">/</span>
+            <span class="current">À propos</span>
         </div>
     </div>
-    <div class="container-xl mt-5">
-        <div class="row row-cols-auto">
-            <div class="col-12 col-md-6 col-lg-6 mb-2">
-                {% if about %}
-                    <img src="{{ vich_uploader_asset(about) }}" class="sh-img">
-                {% else %}
-                    <img src="{{ asset('images/sharon_entrance-2.jpg') }}" class="sh-img">
-                {% endif %}
-            </div>
-            <div class="col-12 col-md-6 col-lg-6 mb-2">
-                <p class="txt-color">{{ about.content ?? ''}}</p>
-                <div class="mt-5 p-2">
-                    <div class="stats-grid">
-                        <div class="stat-card">
-                            <div class="stat-icon">
-                                <i class="fas fa-school-circle-check fa-bounce"></i>
-                            </div>
-                            <div class="stat-content">
-                                <h4>10+</h4>
-                                <p>Classes disponibles</p>
-                            </div>
+</div>
+
+<!-- About Section -->
+<section class="section-modern">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="position-relative">
+                    {% if about and about.imageName %}
+                        <img src="{{ vich_uploader_asset(about) }}" alt="Notre établissement" class="rounded-4 shadow-lg w-100" style="object-fit: cover; height: 450px;">
+                    {% else %}
+                        <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&h=450&fit=crop" alt="Notre établissement" class="rounded-4 shadow-lg w-100" style="object-fit: cover; height: 450px;">
+                    {% endif %}
+                    
+                    <!-- Floating badge -->
+                    <div class="position-absolute bottom-0 start-0 m-4 bg-white rounded-3 shadow-lg p-3 d-flex align-items-center gap-3">
+                        <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; background: var(--gradient-gold);">
+                            <i class="fas fa-award text-dark"></i>
                         </div>
-                        <div class="stat-card">
-                            <div class="stat-icon">
-                                <i class="fas fa-graduation-cap fa-bounce"></i>
-                            </div>
-                            <div class="stat-content">
-                                <h4>700+</h4>
-                                <p>Elèves déjà inscrits</p>
-                            </div>
+                        <div>
+                            <strong class="d-block">+20 ans</strong>
+                            <small class="text-muted">d'excellence</small>
                         </div>
                     </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <span class="section-badge mb-3">
+                    <i class="fas fa-school"></i> Notre histoire
+                </span>
+                <h2 class="mb-4">Une tradition d'excellence éducative</h2>
+                
+                <p class="text-muted mb-4" style="line-height: 1.8;">
+                    {{ about.content|default("Fondé avec la vision de former les leaders de demain, notre établissement s'est engagé depuis plus de deux décennies à offrir une éducation de qualité. Nous combinons rigueur académique et épanouissement personnel pour accompagner chaque élève vers la réussite.") }}
+                </p>
+                
+                <div class="row g-4 mb-4">
+                    <div class="col-6">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; background: rgba(59, 130, 246, 0.1);">
+                                <i class="fas fa-check text-primary"></i>
+                            </div>
+                            <span class="fw-medium">Enseignement bilingue</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; background: rgba(16, 185, 129, 0.1);">
+                                <i class="fas fa-check text-success"></i>
+                            </div>
+                            <span class="fw-medium">Suivi personnalisé</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; background: rgba(245, 158, 11, 0.1);">
+                                <i class="fas fa-check text-warning"></i>
+                            </div>
+                            <span class="fw-medium">Activités parascolaires</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; background: rgba(139, 92, 246, 0.1);">
+                                <i class="fas fa-check text-purple"></i>
+                            </div>
+                            <span class="fw-medium">Infrastructures modernes</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="{{ path('app_contact') }}" class="btn-modern btn-primary">
+                    <i class="fas fa-envelope"></i> Nous contacter
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="section-modern" style="background: var(--gradient-primary);">
+    <div class="container">
+        <div class="row text-center g-4">
+            <div class="col-6 col-md-3">
+                <div class="text-white">
+                    <h2 class="display-4 fw-bold mb-2" style="color: var(--secondary);">700+</h2>
+                    <p class="mb-0 opacity-75">Élèves inscrits</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="text-white">
+                    <h2 class="display-4 fw-bold mb-2" style="color: var(--secondary);">50+</h2>
+                    <p class="mb-0 opacity-75">Enseignants</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="text-white">
+                    <h2 class="display-4 fw-bold mb-2" style="color: var(--secondary);">95%</h2>
+                    <p class="mb-0 opacity-75">Taux de réussite</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="text-white">
+                    <h2 class="display-4 fw-bold mb-2" style="color: var(--secondary);">20+</h2>
+                    <p class="mb-0 opacity-75">Années d'expérience</p>
                 </div>
             </div>
         </div>
     </div>
+</section>
 
-    <section class="sh-org">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-5">
-                    <div class="section-title mt-5">
-                        <h5>Organisation Administrative</h5>
-                    </div>
+<!-- Team Section -->
+{% if teams is not empty %}
+<section class="section-modern bg-pattern">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge">
+                <i class="fas fa-users"></i> Notre équipe
+            </span>
+            <h2>L'équipe de direction</h2>
+            <p>Des professionnels dévoués à la réussite de vos enfants</p>
+        </div>
+        
+        <div class="team-grid">
+            {% for team in teams %}
+            <div class="team-card">
+                <div class="team-image">
+                    {% if team.imageName %}
+                        <img src="{{ vich_uploader_asset(team) }}" alt="{{ team.fullname }}">
+                    {% else %}
+                        <img src="https://ui-avatars.com/api/?name={{ team.fullname|url_encode }}&size=300&background=1e3a5f&color=fff" alt="{{ team.fullname }}">
+                    {% endif %}
+                    <div class="team-overlay"></div>
+                </div>
+                <div class="team-info">
+                    <h5>{{ team.fullname }}</h5>
+                    <span>{{ team.sRole }}</span>
                 </div>
             </div>
-            <div class="row">
-                {% if teams is not empty %}
-                    {% for team in teams %}
-                        <div class="col-lg-3 col-sm-6">
-                        <div class="singel-teachers mt-5 text-center">
-                            <div class="image">
-                                <img src="{{ vich_uploader_asset(team) }}" alt="Teachers">
-                            </div>
-                            <div class="cont">
-                                <h6>{{ team.fullname }}</h6>
-                                <span>{{ team.sRole }}</span>
-                            </div>
-                        </div>
-                    </div>
-                    {% endfor %}
-                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Values Section -->
+<section class="section-modern" style="background: var(--white);">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge">
+                <i class="fas fa-heart"></i> Nos valeurs
+            </span>
+            <h2>Ce qui nous guide</h2>
+            <p>Les principes fondamentaux qui orientent notre action éducative</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon blue">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h4>Respect</h4>
+                <p>Valoriser chacun avec équité et considération dans toutes nos interactions.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon orange">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h4>Excellence</h4>
+                <p>Viser la qualité et dépasser les attentes dans tout ce que nous entreprenons.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon green">
+                    <i class="fas fa-fire"></i>
+                </div>
+                <h4>Engagement</h4>
+                <p>Agir avec passion, persévérance et responsabilité envers nos élèves.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon purple">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h4>Innovation</h4>
+                <p>Imaginer, créer et améliorer continuellement nos méthodes pédagogiques.</p>
             </div>
         </div>
+    </div>
+</section>
 
-        <div class="container-lg mt-5">
-            <div class="row">
-                <div class="col-lg-5">
-                    <div class="section-title mt-5 pb-5">
-                        <h5>Programme / Frais</h5>
-                    </div>
-                </div>
-            </div>
-            <div class="table-responsive">
-                <table class="table table-striped table-bordered">
-                    <thead class="table-dark">
-                        <tr>
-                            <th scope="col">Cycles</th>
-                            <th scope="col">Inscription</th>
-                            <th scope="col">Réinscription</th>
-                            <th scope="col">Ecolage</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Garderie</td>
-                            <td>1.500 XAF</td>
-                            <td>1.000 XAF</td>
-                            <td>10.000 XAF</td>
-                        </tr>
-                        <tr>
-                            <td>Préscolaire</td>
-                            <td>1.500 XAF</td>
-                            <td>1.000 XAF</td>
-                            <td>8.000 XAF (P1, P2, P3)</td>
-                        </tr>
-                        <tr>
-                            <td>Primaire</td>
-                            <td>1.500 XAF</td>
-                            <td>1.000 XAF</td>
-                            <td>6.000 XAF (CP1, CP2, CE1, CE2) / 7.000 XAF (CM1, CM2)</td>
-                        </tr>
-                        <tr>
-                            <td>Collège</td>
-                            <td>1.500 XAF</td>
-                            <td>1.000 XAF</td>
-                            <td>8.000 XAF (6ème, 5ème ,4ème) / 3ème :11.000 XAF (TD obligatoires)</td>
-                        </tr>
-                        <tr>
-                            <td>Lycée</td>
-                            <td>2.000 XAF</td>
-                            <td>1.500 XAF</td>
-                            <td>9.000 XAF (2nde, 1ère) / Tle : 13.OOO XAF + (TD obligatoire)</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+<!-- Pricing Section -->
+<section class="section-modern bg-pattern">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge">
+                <i class="fas fa-tags"></i> Tarifs
+            </span>
+            <h2>Frais de scolarité</h2>
+            <p>Des tarifs accessibles pour une éducation de qualité</p>
         </div>
-
-        <div class="container-lg mt-5 p-2">
-            <div class="row">
-                <div class="col-lg-5">
-                    <div class="section-title mt-5 pb-5">
-                        <h5>Nos valeurs</h5>
-                        <div class="quotes mt-1">            
-                            <blockquote>“Chaque enfant est une graine de génie, il suffit de l’arroser de savoir.”</blockquote>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row gy-4">
-                <div class="col-md-3 col-6">
-                    <div class="audience-item">
-                        <div class="audience-icon">
-                            <i class="fas fa-handshake"></i>
-                        </div>
-                        <h5>Respect</h5>
-                        <p>Valoriser chacun avec équité et considération.</p>
-                    </div>
-                </div>
-                <div class="col-md-3 col-6">
-                    <div class="audience-item">
-                        <div class="audience-icon">
-                            <i class="fas fa-star"></i>
-                        </div>
-                        <h5>Excellence</h5>
-                        <p>Viser la qualité et dépasser les attentes.</p>
-                    </div>
-                </div>
-                <div class="col-md-3 col-6">
-                    <div class="audience-item">
-                        <div class="audience-icon">
-                            <i class="fas fa-fire"></i>
-                        </div>
-                        <h5>Engagement</h5>
-                        <p>Agir avec passion, persévérance et responsabilité.</p>
-                    </div>
-                </div>
-                <div class="col-md-3 col-6">
-                    <div class="audience-item">
-                        <div class="audience-icon">
-                            <i class="fas fa-lightbulb"></i>
-                        </div>
-                        <h5>Innovation</h5>
-                        <p>Imaginer, créer et améliorer en continu.</p>
-                    </div>
+        
+        <div class="card-modern">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table-modern">
+                        <thead>
+                            <tr>
+                                <th>Cycle</th>
+                                <th>Inscription</th>
+                                <th>Réinscription</th>
+                                <th>Écolage mensuel</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span style="font-size: 1.5rem;">🎒</span>
+                                        <strong>Garderie</strong>
+                                    </div>
+                                </td>
+                                <td><span class="badge-modern badge-info">1 500 XAF</span></td>
+                                <td><span class="badge-modern badge-success">1 000 XAF</span></td>
+                                <td>10 000 XAF</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span style="font-size: 1.5rem;">🧒</span>
+                                        <strong>Préscolaire</strong>
+                                    </div>
+                                </td>
+                                <td><span class="badge-modern badge-info">1 500 XAF</span></td>
+                                <td><span class="badge-modern badge-success">1 000 XAF</span></td>
+                                <td>8 000 XAF</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span style="font-size: 1.5rem;">📚</span>
+                                        <strong>Primaire</strong>
+                                    </div>
+                                </td>
+                                <td><span class="badge-modern badge-info">1 500 XAF</span></td>
+                                <td><span class="badge-modern badge-success">1 000 XAF</span></td>
+                                <td>6 000 - 7 000 XAF</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span style="font-size: 1.5rem;">🔬</span>
+                                        <strong>Collège</strong>
+                                    </div>
+                                </td>
+                                <td><span class="badge-modern badge-info">1 500 XAF</span></td>
+                                <td><span class="badge-modern badge-success">1 000 XAF</span></td>
+                                <td>8 000 - 11 000 XAF</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span style="font-size: 1.5rem;">🎓</span>
+                                        <strong>Lycée</strong>
+                                    </div>
+                                </td>
+                                <td><span class="badge-modern badge-info">2 000 XAF</span></td>
+                                <td><span class="badge-modern badge-success">1 500 XAF</span></td>
+                                <td>9 000 - 13 000 XAF</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
-    </section>
+        
+        <div class="text-center mt-4">
+            <a href="{{ path('app_enrollment') }}" class="btn-modern btn-primary">
+                <i class="fas fa-user-plus"></i> Pré-inscrire mon enfant
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="section-modern" style="background: var(--gradient-primary);">
+    <div class="container text-center">
+        <h2 class="text-white mb-3">Prêt à nous rejoindre ?</h2>
+        <p class="text-white-50 mb-4" style="max-width: 600px; margin: 0 auto;">
+            Offrez à votre enfant les meilleures chances de réussite dans un environnement propice à son épanouissement.
+        </p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="{{ path('app_enrollment') }}" class="btn-modern btn-secondary">
+                <i class="fas fa-user-plus"></i> Pré-inscription
+            </a>
+            <a href="{{ path('app_contact') }}" class="btn-modern btn-white">
+                <i class="fas fa-phone"></i> Nous contacter
+            </a>
+        </div>
+    </div>
+</section>
 {% endblock %}

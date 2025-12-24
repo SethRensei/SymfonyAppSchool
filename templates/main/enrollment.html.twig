@@ -1,60 +1,223 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Inscription Élève - {{ app_site_name }}{% endblock %}
+{% block title %}Pré-inscription | {{ app_site_name }}{% endblock %}
 
 {% block body %}
-    <div class="page-title" style="background-image: url(images/sharon_building-1.jpg)">
-        <div class="container position-relative">
-            <h1>Inscrire son enfant</h1>
+<!-- Page Header -->
+<div class="page-header">
+    <div class="container">
+        <h1>Pré-inscription en ligne</h1>
+        <div class="breadcrumb-modern">
+            <a href="{{ path('app_home') }}">Accueil</a>
+            <span class="separator">/</span>
+            <span class="current">Inscription</span>
         </div>
     </div>
+</div>
 
-    <div class="p-4">
-        <div class="container p-5 rounded-3 shadow" style="background-color: #e6f0ff;">
-            {{ form_start(form, { 'attr': { 'class': 'row text-dark' } }) }}
-            <div class="col-6 row g-3">
-                <h2 class="h4">Informations de l'élève</h2>
-                <div class="col-12">
-                    {{ form_row(form.lastname) }}
+<!-- Enrollment Section -->
+<section class="section-modern">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <!-- Info Banner -->
+                <div class="card-modern mb-4" style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(245, 158, 11, 0.05) 100%); border-color: rgba(245, 158, 11, 0.2);">
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 50px; height: 50px; background: var(--secondary);">
+                            <i class="fas fa-info text-dark"></i>
+                        </div>
+                        <div>
+                            <strong class="d-block mb-1">Important</strong>
+                            <small class="text-muted">Ce formulaire constitue une pré-inscription. Vous serez contacté par notre équipe pour finaliser l'inscription avec les documents requis.</small>
+                        </div>
+                    </div>
                 </div>
-                <div class="col-12">
-                    {{ form_row(form.firstname) }}
-                </div>
-                <div class="col-12">
-                    {{ form_row(form.gender) }}
-                </div>
-                <div class="col-12">
-                    {{ form_row(form.birthDate) }}
-                </div>
-                <div class="col-6">
-                    {{ form_row(form.classe) }}
-                </div>
-                <div class="col-6">
-                    {{ form_row(form.location) }}
+                
+                <div class="row g-4">
+                    <!-- Form -->
+                    <div class="col-lg-8">
+                        <div class="card-modern">
+                            <div class="card-header">
+                                <i class="fas fa-user-plus me-2"></i>Formulaire de pré-inscription
+                            </div>
+                            <div class="card-body">
+                                {{ form_start(form, {'attr': {'class': 'form-modern'}}) }}
+                                    <h6 class="text-muted mb-3 text-uppercase" style="font-size: 0.75rem; letter-spacing: 0.1em;">
+                                        <i class="fas fa-child me-1"></i> Informations de l'élève
+                                    </h6>
+                                    
+                                    <div class="form-row mb-3">
+                                        <div class="form-group">
+                                            {{ form_label(form.lastname, 'Nom', {'label_attr': {'class': 'form-label'}}) }}
+                                            {{ form_widget(form.lastname, {'attr': {'class': 'form-control', 'placeholder': 'Nom de famille'}}) }}
+                                            {{ form_errors(form.lastname) }}
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            {{ form_label(form.firstname, 'Prénom(s)', {'label_attr': {'class': 'form-label'}}) }}
+                                            {{ form_widget(form.firstname, {'attr': {'class': 'form-control', 'placeholder': 'Prénom(s)'}}) }}
+                                            {{ form_errors(form.firstname) }}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-row mb-3">
+                                        <div class="form-group">
+                                            {{ form_label(form.birthday, 'Date de naissance', {'label_attr': {'class': 'form-label'}}) }}
+                                            {{ form_widget(form.birthday, {'attr': {'class': 'form-control'}}) }}
+                                            {{ form_errors(form.birthday) }}
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            {{ form_label(form.classe, 'Classe souhaitée', {'label_attr': {'class': 'form-label'}}) }}
+                                            {{ form_widget(form.classe, {'attr': {'class': 'form-select'}}) }}
+                                            {{ form_errors(form.classe) }}
+                                        </div>
+                                    </div>
+                                    
+                                    <hr class="my-4">
+                                    
+                                    <h6 class="text-muted mb-3 text-uppercase" style="font-size: 0.75rem; letter-spacing: 0.1em;">
+                                        <i class="fas fa-user me-1"></i> Informations du parent/tuteur
+                                    </h6>
+                                    
+                                    <div class="form-row mb-3">
+                                        <div class="form-group">
+                                            {{ form_label(form.parent_name, 'Nom du parent', {'label_attr': {'class': 'form-label'}}) }}
+                                            {{ form_widget(form.parent_name, {'attr': {'class': 'form-control', 'placeholder': 'Nom complet du parent'}}) }}
+                                            {{ form_errors(form.parent_name) }}
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            {{ form_label(form.phone, 'Téléphone', {'label_attr': {'class': 'form-label'}}) }}
+                                            {{ form_widget(form.phone, {'attr': {'class': 'form-control', 'placeholder': '+237 6XX XXX XXX'}}) }}
+                                            {{ form_errors(form.phone) }}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group mb-4">
+                                        {{ form_label(form.email, 'Email', {'label_attr': {'class': 'form-label'}}) }}
+                                        {{ form_widget(form.email, {'attr': {'class': 'form-control', 'placeholder': 'votre@email.com'}}) }}
+                                        {{ form_errors(form.email) }}
+                                    </div>
+                                    
+                                    <button type="submit" class="btn-modern btn-primary w-100">
+                                        <i class="fas fa-paper-plane"></i> Envoyer la demande
+                                    </button>
+                                {{ form_end(form) }}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sidebar -->
+                    <div class="col-lg-4">
+                        <!-- Documents requis -->
+                        <div class="card-modern mb-4">
+                            <div class="card-header">
+                                <i class="fas fa-file-alt me-2"></i>Documents requis
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled mb-0">
+                                    <li class="d-flex align-items-start mb-3">
+                                        <i class="fas fa-check-circle text-success me-2 mt-1"></i>
+                                        <span>Acte de naissance (copie)</span>
+                                    </li>
+                                    <li class="d-flex align-items-start mb-3">
+                                        <i class="fas fa-check-circle text-success me-2 mt-1"></i>
+                                        <span>4 photos d'identité</span>
+                                    </li>
+                                    <li class="d-flex align-items-start mb-3">
+                                        <i class="fas fa-check-circle text-success me-2 mt-1"></i>
+                                        <span>Certificat de scolarité (si transfert)</span>
+                                    </li>
+                                    <li class="d-flex align-items-start mb-3">
+                                        <i class="fas fa-check-circle text-success me-2 mt-1"></i>
+                                        <span>Carnet de vaccination</span>
+                                    </li>
+                                    <li class="d-flex align-items-start">
+                                        <i class="fas fa-check-circle text-success me-2 mt-1"></i>
+                                        <span>Frais d'inscription</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- Contact -->
+                        <div class="card-modern">
+                            <div class="card-header">
+                                <i class="fas fa-question-circle me-2"></i>Besoin d'aide ?
+                            </div>
+                            <div class="card-body">
+                                <p class="text-muted small mb-3">Notre équipe est disponible pour répondre à vos questions.</p>
+                                
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px; background: rgba(59, 130, 246, 0.1);">
+                                        <i class="fas fa-phone text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <small class="text-muted d-block">Téléphone</small>
+                                        <strong>+237 6XX XXX XXX</strong>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-flex align-items-center">
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px; background: rgba(16, 185, 129, 0.1);">
+                                        <i class="fas fa-envelope text-success"></i>
+                                    </div>
+                                    <div>
+                                        <small class="text-muted d-block">Email</small>
+                                        <strong>contact@ecole.cm</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="col-6 row g-3">
-                <h2 class="h4">Informations du parent/tuteur</h2>
-                <div class="col-12">
-                    {{ form_row(form.p_lastname) }}
-                </div>
-                <div class="col-12">
-                    {{ form_row(form.p_firstname) }}
-                </div>
-                <div class="col-12">
-                    {{ form_row(form.email) }}
-                </div>
-                <div class="col-12">
-                    {{ form_row(form.phone_number) }}
-                </div>
-                <div class="col-12">
-                    {{ form_row(form.profession) }}
-                </div>
-            </div>
-            <div class="col-12 mt-4 text-center">
-                <button type="submit" class="btn btn-outline-primary rounded-pill"><i class="fas fa-envelope me-2"></i>Envoyer l'inscription</button>
-            </div>
-            {{ form_end(form) }}
         </div>
     </div>
+</section>
+
+<!-- Process Section -->
+<section class="section-modern bg-pattern">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge">
+                <i class="fas fa-list-ol"></i> Processus
+            </span>
+            <h2>Comment ça marche ?</h2>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="text-center">
+                    <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px; background: var(--gradient-primary);">
+                        <span class="text-white fw-bold fs-3">1</span>
+                    </div>
+                    <h5>Pré-inscription</h5>
+                    <p class="text-muted">Remplissez le formulaire en ligne avec les informations de l'élève.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="text-center">
+                    <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px; background: var(--gradient-gold);">
+                        <span class="text-dark fw-bold fs-3">2</span>
+                    </div>
+                    <h5>Confirmation</h5>
+                    <p class="text-muted">Notre équipe vous contacte pour confirmer et planifier un rendez-vous.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="text-center">
+                    <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px; background: linear-gradient(135deg, #10b981 0%, #34d399 100%);">
+                        <span class="text-white fw-bold fs-3">3</span>
+                    </div>
+                    <h5>Finalisation</h5>
+                    <p class="text-muted">Présentez-vous avec les documents pour finaliser l'inscription.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}

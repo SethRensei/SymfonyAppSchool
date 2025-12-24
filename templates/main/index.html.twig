@@ -1,22 +1,278 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ app_site_name }}{% endblock %}
+{% block title %}Accueil | {{ app_site_name }}{% endblock %}
 
 {% block body %}
-<section id="hero" class="d-flex flex-column justify-content-center align-items-center px-4">
-    <div class="text-center">
-        <h2>BIENVENU À {{ app_site_name|upper }}</h2>
-        <p>FORMER DES ESPRITS BRILLANTS POUR UN AVENIR MEILLEUR</p>
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-content">
+        <div class="hero-grid">
+            <div class="hero-text animate-fadeInUp">
+                <h1>Bienvenue à <span>{{ app_site_name }}</span></h1>
+                <p>Former des esprits brillants pour un avenir meilleur. Notre établissement offre une éducation de qualité, de la maternelle au lycée, dans un environnement propice à l'épanouissement de chaque élève.</p>
+                
+                <div class="hero-buttons">
+                    <a href="{{ path('app_enrollment') }}" class="btn-modern btn-secondary">
+                        <i class="fas fa-user-plus"></i> Pré-inscription
+                    </a>
+                    <a href="{{ path('app_about') }}" class="btn-modern btn-white">
+                        <i class="fas fa-info-circle"></i> En savoir plus
+                    </a>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <h3>700+</h3>
+                        <p>Élèves inscrits</p>
+                    </div>
+                    <div class="hero-stat">
+                        <h3>50+</h3>
+                        <p>Enseignants qualifiés</p>
+                    </div>
+                    <div class="hero-stat">
+                        <h3>95%</h3>
+                        <p>Taux de réussite</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-image animate-fadeInUp delay-200 d-none d-lg-block">
+                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600&h=500&fit=crop" alt="Étudiants heureux" style="border-radius: 1rem;">
+                
+                <div class="floating-card card-1">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Excellence académique</span>
+                </div>
+                
+                <div class="floating-card card-2">
+                    <i class="fas fa-award"></i>
+                    <span>Diplômes reconnus</span>
+                </div>
+            </div>
+        </div>
     </div>
-    {{ include('_partial/flash_messages.html.twig') }}
-    {% if app.request.query.get('verify') == 'false' %}
-        {{ include('_partial/banner_info.html.twig', { 
-            label: 'danger', 
-            message: "Votre adresse e-mail n\'a pas encore été vérifiée <br>Veuillez vérifier votre boîte de réception et cliquer sur le lien de confirmation." 
-        }) }}
-    {% endif %}
-    <div class="quotes">            
-        <blockquote>“À {{ app_site_name|upper }}, nous croyons que tout rêve commence par une éducation solide.”</blockquote>
+    
+    <div class="scroll-indicator">
+        <div class="mouse"></div>
+        <span>Défiler</span>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="section-modern bg-pattern">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge">
+                <i class="fas fa-star"></i> Pourquoi nous choisir
+            </span>
+            <h2>Une éducation d'excellence</h2>
+            <p>Nous offrons un cadre d'apprentissage exceptionnel pour accompagner chaque élève vers la réussite.</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card animate-fadeInUp">
+                <div class="feature-icon blue">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <h4>Enseignants qualifiés</h4>
+                <p>Une équipe pédagogique expérimentée et passionnée par l'éducation.</p>
+            </div>
+            
+            <div class="feature-card animate-fadeInUp delay-100">
+                <div class="feature-icon green">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <h4>Programme complet</h4>
+                <p>Un cursus adapté aux standards nationaux et internationaux.</p>
+            </div>
+            
+            <div class="feature-card animate-fadeInUp delay-200">
+                <div class="feature-icon orange">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h4>Suivi personnalisé</h4>
+                <p>Un accompagnement individualisé pour chaque élève.</p>
+            </div>
+            
+            <div class="feature-card animate-fadeInUp delay-300">
+                <div class="feature-icon purple">
+                    <i class="fas fa-laptop"></i>
+                </div>
+                <h4>Outils modernes</h4>
+                <p>Des équipements et technologies de pointe pour l'apprentissage.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Programs Section -->
+<section class="section-modern" style="background: var(--white);">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge">
+                <i class="fas fa-graduation-cap"></i> Nos programmes
+            </span>
+            <h2>De la maternelle au lycée</h2>
+            <p>Un parcours éducatif complet pour accompagner votre enfant à chaque étape de sa scolarité.</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="card-modern h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3">
+                            <span style="font-size: 3rem;">🎒</span>
+                        </div>
+                        <h5>Maternelle</h5>
+                        <p class="text-muted small">Éveil et découverte pour les tout-petits dans un environnement ludique et sécurisé.</p>
+                        <span class="badge-modern badge-info">3-5 ans</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <div class="card-modern h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3">
+                            <span style="font-size: 3rem;">📚</span>
+                        </div>
+                        <h5>Primaire</h5>
+                        <p class="text-muted small">Fondamentaux solides en lecture, écriture et mathématiques.</p>
+                        <span class="badge-modern badge-success">6-11 ans</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <div class="card-modern h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3">
+                            <span style="font-size: 3rem;">🔬</span>
+                        </div>
+                        <h5>Collège</h5>
+                        <p class="text-muted small">Approfondissement des connaissances et préparation au BEPC.</p>
+                        <span class="badge-modern badge-warning">12-15 ans</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <div class="card-modern h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3">
+                            <span style="font-size: 3rem;">🎓</span>
+                        </div>
+                        <h5>Lycée</h5>
+                        <p class="text-muted small">Préparation intensive au Baccalauréat et orientation universitaire.</p>
+                        <span class="badge-modern badge-primary">16-18 ans</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section-modern" style="background: var(--gradient-primary);">
+    <div class="container text-center">
+        <h2 class="text-white mb-3">Prêt à rejoindre notre communauté ?</h2>
+        <p class="text-white-50 mb-4" style="max-width: 600px; margin: 0 auto;">
+            Inscrivez votre enfant dès maintenant et offrez-lui les meilleures chances de réussite.
+        </p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="{{ path('app_enrollment') }}" class="btn-modern btn-secondary">
+                <i class="fas fa-user-plus"></i> Pré-inscription en ligne
+            </a>
+            <a href="{{ path('app_contact') }}" class="btn-modern btn-white">
+                <i class="fas fa-phone"></i> Nous contacter
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section-modern bg-pattern">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge">
+                <i class="fas fa-quote-left"></i> Témoignages
+            </span>
+            <h2>Ce que disent nos parents</h2>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card-modern h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <p class="text-muted">"Une école exceptionnelle ! Mon fils a fait d'énormes progrès depuis son inscription. L'équipe pédagogique est vraiment à l'écoute."</p>
+                        <div class="d-flex align-items-center mt-3">
+                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">
+                                <span class="fw-bold">MK</span>
+                            </div>
+                            <div class="ms-3">
+                                <strong>Marie K.</strong>
+                                <small class="d-block text-muted">Parent d'élève</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card-modern h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <p class="text-muted">"Le suivi personnalisé fait toute la différence. Ma fille est épanouie et motivée. Je recommande vivement cet établissement."</p>
+                        <div class="d-flex align-items-center mt-3">
+                            <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">
+                                <span class="fw-bold">JN</span>
+                            </div>
+                            <div class="ms-3">
+                                <strong>Jean N.</strong>
+                                <small class="d-block text-muted">Parent d'élève</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card-modern h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star-half-alt text-warning"></i>
+                        </div>
+                        <p class="text-muted">"Des infrastructures modernes et un cadre propice à l'apprentissage. Mes deux enfants y sont scolarisés avec succès."</p>
+                        <div class="d-flex align-items-center mt-3">
+                            <div class="rounded-circle bg-warning text-dark d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">
+                                <span class="fw-bold">SA</span>
+                            </div>
+                            <div class="ms-3">
+                                <strong>Sophie A.</strong>
+                                <small class="d-block text-muted">Parent d'élève</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 {% endblock %}

@@ -1,58 +1,171 @@
 {% extends 'admin/base.html.twig' %}
 
-{% block title %}Liste d'élèves | {{ app_site_name }} - Admin{% endblock %}
+{% block title %}Liste des élèves | {{ app_site_name }}{% endblock %}
+{% block page_title %}Gestion des élèves{% endblock %}
 
 {% block body %}
-    {{ include('_partial/flash_messages.html.twig') }}
-    <div class="mt-5 mb-4 fs-5 d-flex justify-content-between align-items-center">
-        <a href="{{ path('admin_student_new') }}" class="p-2 bg-primary text-white rounded-3"><i class="fas fa-plus"></i> Élève</a>
-        <p class="mb-0 me-3">Total: {{ students|length }}</p>
+<div class="dashboard-header">
+    <div>
+        <h1>Liste des élèves</h1>
+        <p class="text-muted mb-0">Gérez les inscriptions et informations des élèves</p>
     </div>
-    <h3 class="mb-4">Liste d'élèves</h3>
+    <div class="header-actions">
+        <a href="{{ path('admin_student_new') }}" class="btn-modern btn-primary">
+            <i class="fas fa-plus"></i> Nouvel élève
+        </a>
+    </div>
+</div>
 
-    <div class="table-responsive">
-        <table class="table table-striped" {{ students ? 'id="my_table"' : '' }}>
-            <thead class="table-warning">
+<div class="table-card">
+    <div class="table-header">
+        <h3><i class="fas fa-user-graduate me-2"></i>Tous les élèves</h3>
+        <div class="table-actions">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Rechercher un élève...">
+            </div>
+        </div>
+    </div>
+    
+    <div class="table-body">
+        <table class="table-modern" id="studentsTable">
+            <thead>
                 <tr>
                     <th>Matricule</th>
-                    <th>Nom & Prénom</th>
-                    <th>DDN</th>
+                    <th>Élève</th>
+                    <th>Classe</th>
                     <th>Genre</th>
-                    <th>Nationalité</th>
-                    <th>Adresse</th>
-                    <th>Parent</th>
-                    <th class="no-export">Actions</th>
+                    <th>Contact</th>
+                    <th>Inscription</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
-            <tbody class="table-group-divider align-middle">
-            {% for student in students %}
+            <tbody>
+                {% for student in students %}
                 <tr>
-                    <td>{{ student.matricule }}</td>
-                    <td>{{ student.lastname }} {{ student.firstname }}</td>
-                    <td>{{ student.birthday ? student.birthday|date('d/m/Y') : '' }}</td>
-                    <td>{{ student.gender.label() }}</td>
-                    <td>{{ student.nationality }}</td>
-                    <td>{{ student.address }}</td>
                     <td>
-                        {% if student.getHisParent() %}
-                            {{ student.getHisParent().lastname }} {{ student.getHisParent().firstname }}
-                            <br>{{ student.getHisParent().getPhoneNumber() }}
+                        <span class="badge-modern badge-primary">{{ student.matricule }}</span>
+                    </td>
+                    <td>
+                        <div class="user-cell">
+                            <div class="avatar">
+                                {{ student.lastname|slice(0, 1) }}{{ student.firstname|slice(0, 1) }}
+                            </div>
+                            <div class="user-info">
+                                <span class="name">{{ student.lastname }} {{ student.firstname }}</span>
+                                <span class="email">{{ student.email ?? 'Non renseigné' }}</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge-modern badge-info">{{ student.classe.name }}</span>
+                    </td>
+                    <td>
+                        {% if student.gender.value == 'M' %}
+                            <span class="badge-modern badge-primary">
+                                <i class="fas fa-mars me-1"></i>Masculin
+                            </span>
+                        {% else %}
+                            <span class="badge-modern badge-warning">
+                                <i class="fas fa-venus me-1"></i>Féminin
+                            </span>
                         {% endif %}
                     </td>
-                    <td class="no-export">
-                        <a href="{{ path('admin_student_show', {'id': student.id}) }}" class="btn btn-link"><i class="fas fa-eye"></i></a>
-                        <form class="d-inline" method="post" action="{{ path('admin_student_delete', {'id': student.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet élément ?');">
-                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ student.id) }}">
-                            <button class="btn d-inline"><i class="fas fa-trash text-danger"></i></button>
-                        </form>
+                    <td>
+                        {% if student.phoneNumber %}
+                            <small><i class="fas fa-phone me-1 text-muted"></i>{{ student.phoneNumber }}</small>
+                        {% else %}
+                            <small class="text-muted">-</small>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <small class="text-muted">{{ student.createdAt|date('d/m/Y') }}</small>
+                    </td>
+                    <td>
+                        <div class="table-actions-cell">
+                            <a href="{{ path('admin_student_show', {'id': student.id}) }}" class="btn-action view" title="Voir">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                            <a href="{{ path('admin_student_edit', {'id': student.id}) }}" class="btn-action edit" title="Modifier">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <button type="button" class="btn-action delete" title="Supprimer" 
+                                    data-bs-toggle="modal" 
+                                    data-bs-target="#deleteModal{{ student.id }}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Delete Modal -->
+                        <div class="modal fade" id="deleteModal{{ student.id }}" tabindex="-1">
+                            <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content">
+                                    <div class="modal-header border-0">
+                                        <h5 class="modal-title">Confirmer la suppression</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <div class="modal-body text-center py-4">
+                                        <div class="mb-3">
+                                            <i class="fas fa-exclamation-triangle text-warning" style="font-size: 3rem;"></i>
+                                        </div>
+                                        <p>Êtes-vous sûr de vouloir supprimer l'élève <strong>{{ student.lastname }} {{ student.firstname }}</strong> ?</p>
+                                        <small class="text-muted">Cette action est irréversible.</small>
+                                    </div>
+                                    <div class="modal-footer border-0 justify-content-center">
+                                        <button type="button" class="btn-modern btn-outline" data-bs-dismiss="modal">Annuler</button>
+                                        <form action="{{ path('admin_student_delete', {'id': student.id}) }}" method="post" style="display: inline;">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ student.id) }}">
+                                            <button type="submit" class="btn-modern" style="background: var(--danger); color: white;">
+                                                <i class="fas fa-trash"></i> Supprimer
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </td>
                 </tr>
-            {% else %}
+                {% else %}
                 <tr>
-                    <td colspan="8" class="text-center fs-4">Aucun enregistrement trouvé</td>
+                    <td colspan="7">
+                        <div class="empty-state">
+                            <div class="empty-icon">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <h4>Aucun élève inscrit</h4>
+                            <p>Commencez par inscrire votre premier élève.</p>
+                            <a href="{{ path('admin_student_new') }}" class="btn-modern btn-primary">
+                                <i class="fas fa-plus"></i> Inscrire un élève
+                            </a>
+                        </div>
+                    </td>
                 </tr>
-            {% endfor %}
+                {% endfor %}
             </tbody>
         </table>
     </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+    $(document).ready(function() {
+        // Initialize DataTable
+        const table = $('#studentsTable').DataTable({
+            language: {
+                url: '{{ asset("assets/datatables/fr.json") }}'
+            },
+            pageLength: 15,
+            order: [[0, 'desc']],
+            columnDefs: [
+                { orderable: false, targets: -1 }
+            ]
+        });
+        
+        // Custom search
+        $('#searchInput').on('keyup', function() {
+            table.search(this.value).draw();
+        });
+    });
+</script>
 {% endblock %}

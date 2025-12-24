@@ -1,47 +1,93 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Connexion - Admin | {{ app_site_name }}{% endblock %}
+{% block title %}Connexion | {{ app_site_name }}{% endblock %}
 
 {% block body %}
-<div class="form-login text-color">
-    <div class="wrapper">
-        <form method="post" class="d-flex justify-content-center flex-column">
-            {% if error %}
-                <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                    {{ error.messageKey|trans(error.messageData, 'security') }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
-                </div>
-            {% endif %}
-
-            {% if app.user %}
-                <div class="mb-3">
-                    Déjà connecté {{ app.user.userIdentifier }}, <a href="{{ path('app_logout') }}">Déconnecter</a>
-                </div>
-            {% endif %}
-
-            <h2 class="font-weight-normal">Connexoin</h2>
-            <div class="input-field">
-                <input type="email" value="{{ last_username }}" name="email" id="inputEmail" autocomplete="email" required autofocus>
-                <label for="inputEmail">Votre e-mail</label>
+<div class="login-page">
+    <div class="login-card animate-fadeInUp">
+        <div class="login-header">
+            <img src="{{ asset('assets/images/logo.png') }}" alt="{{ app_site_name }}">
+            <h2>Connexion</h2>
+            <p>Accédez à votre espace administration</p>
+        </div>
+        
+        {% if error %}
+            <div class="alert-modern alert-danger mb-4">
+                <i class="fas fa-exclamation-circle"></i>
+                <span>{{ error.messageKey|trans(error.messageData, 'security') }}</span>
             </div>
-            <div class="input-field">
-                <input type="password" name="password" id="inputPassword" autocomplete="current-password" required>
-                <label for="inputPassword">Votre mot de passe</label>
-                <div class="view">
-                    <i class="fas fa-eye"></i>
-                    <i class="fas fa-eye-slash"></i>
+        {% endif %}
+        
+        <form method="post" class="form-modern">
+            <div class="form-group">
+                <label for="inputEmail" class="form-label">Adresse email</label>
+                <div class="input-group">
+                    <span class="input-icon"><i class="fas fa-envelope"></i></span>
+                    <input type="email" 
+                           id="inputEmail" 
+                           name="email" 
+                           class="form-control" 
+                           value="{{ last_username }}" 
+                           placeholder="votre@email.com"
+                           required 
+                           autofocus>
                 </div>
             </div>
-            <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
-
-            <div class="forget">
-                <label for="remember">
-                    <input type="checkbox" name="_remember_me" id="remember"> Se souvenir de moi
-                </label>
+            
+            <div class="form-group">
+                <label for="inputPassword" class="form-label">Mot de passe</label>
+                <div class="input-group position-relative">
+                    <span class="input-icon"><i class="fas fa-lock"></i></span>
+                    <input type="password" 
+                           id="inputPassword" 
+                           name="password" 
+                           class="form-control" 
+                           placeholder="••••••••"
+                           required>
+                    <button type="button" class="btn position-absolute end-0 top-50 translate-middle-y" id="togglePassword" style="z-index: 10;">
+                        <i class="fas fa-eye text-muted"></i>
+                    </button>
+                </div>
             </div>
-
-            <button type="submit" class="btn-login">Se connecter</button>
+            
+            <div class="form-footer">
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="remember_me" name="_remember_me">
+                    <label class="form-check-label" for="remember_me">Se souvenir de moi</label>
+                </div>
+                <a href="#" class="text-primary">Mot de passe oublié ?</a>
+            </div>
+            
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+            
+            <button type="submit" class="btn-modern btn-primary btn-login">
+                <i class="fas fa-sign-in-alt"></i> Se connecter
+            </button>
         </form>
+        
+        <div class="text-center mt-4">
+            <a href="{{ path('app_home') }}" class="text-muted">
+                <i class="fas fa-arrow-left me-1"></i> Retour à l'accueil
+            </a>
+        </div>
     </div>
 </div>
+
+<script>
+    // Toggle password visibility
+    document.getElementById('togglePassword').addEventListener('click', function() {
+        const password = document.getElementById('inputPassword');
+        const icon = this.querySelector('i');
+        
+        if (password.type === 'password') {
+            password.type = 'text';
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+        } else {
+            password.type = 'password';
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+        }
+    });
+</script>
 {% endblock %}

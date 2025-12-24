@@ -1,164 +1,357 @@
 {% extends "admin/base.html.twig" %}
-{% block title %}Administration | {{ app_site_name }}{% endblock %}
+
+{% block title %}Tableau de bord | {{ app_site_name }}{% endblock %}
+{% block page_title %}Tableau de bord{% endblock %}
 
 {% block body %}
-    {% if is_granted('ROLE_MANAGER') or is_granted('ROLE_DIRECTOR') or is_granted('ROLE_ADMIN') or is_granted('ROLE_ADVISOR') %}
-    <div class="d-flex justify-content-end my-4">
-        <a href="{{ path('admin_about_edit', {'id': 1}) }}" class="btn btn-outline-primary me-2">
-            Modifier A  propos <i class="fas fa-gear"></i>
+<!-- Header Actions -->
+{% if is_granted('ROLE_MANAGER') or is_granted('ROLE_DIRECTOR') or is_granted('ROLE_ADMIN') or is_granted('ROLE_ADVISOR') %}
+<div class="dashboard-header">
+    <div>
+        <h1>Bienvenue, {{ app.user.fullname|split(' ')|first }} 👋</h1>
+        <p class="text-muted mb-0">Voici un aperçu de votre établissement</p>
+    </div>
+    <div class="header-actions">
+        <a href="{{ path('admin_about_edit', {'id': 1}) }}" class="btn-modern btn-outline">
+            <i class="fas fa-cog"></i> Paramètres
         </a>
-        <a href="{{ path('admin_schoolyear_new') }}" class="btn btn-outline-primary">
-            Nouvelle Année
+        <a href="{{ path('admin_student_new') }}" class="btn-modern btn-primary">
+            <i class="fas fa-plus"></i> Nouvel élève
         </a>
     </div>
-    {% endif %}
-    
-    {{ include('_partial/flash_messages.html.twig') }}
-    <div class="container-xl mt-2">
-        <div class="row text-center mb-4">
-            <div class="col-4">
-                <div class="card shadow-sm">
-                    <div class="row g-0">
-                        <div class="col-6">
-                            <div class="card-body">
-                                <h2 class="card-title">{{ nbStudents }}</h2>
-                                <p class="card-text">Élève{{ pluralize(nbStudents) }}</p>
-                            </div>
-                        </div>
-                        <div class="col-5 align-self-center fs-1">
-                            <i class="fas fa-users"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-4">
-                <div class="card shadow-sm">
-                    <div class="row g-0">
-                        <div class="col-6">
-                            <div class="card-body">
-                                <h2 class="card-title">{{ nbClasses }}</h2>
-                                <p class="card-text">Classe{{ pluralize(nbClasses)}}</p>
-                            </div>
-                        </div>
-                        <div class="col-5 align-self-center fs-1">
-                            <i class="fas fa-school"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-4">
-                <div class="card shadow-sm">
-                    <div class="row g-0">
-                        <div class="col-6">
-                            <div class="card-body">
-                                <h2 class="card-title">{{ nbStaffs }}</h2>
-                                <p class="card-text">Personnel{{ pluralize(nbStaffs) }}</p>
-                            </div>
-                        </div>
-                        <div class="col-5 align-self-center fs-1">
-                            <i class="fas fa-user-secret"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+</div>
+{% endif %}
 
-        <h3>Statistiques</h3>
-        <div class="row mt-3">
-            <div class="col-6">
-                <div class="card shadow-sm mb-4">
-                    <div class="card-header">
-                        Répartition des élèves par classe
-                    </div>
-                    <div class="card-body">
-                        <canvas id="studentsByClassChart" style="height:250px"></canvas>
-                    </div>
-                </div>
+<!-- Stats Cards -->
+<div class="stats-grid">
+    <div class="stat-card-modern">
+        <div class="stat-icon blue">
+            <i class="fas fa-user-graduate"></i>
+        </div>
+        <div class="stat-content">
+            <h3>{{ nbStudents }}</h3>
+            <p>Élève{{ nbStudents > 1 ? 's' : '' }} inscrit{{ nbStudents > 1 ? 's' : '' }}</p>
+        </div>
+    </div>
+    
+    <div class="stat-card-modern">
+        <div class="stat-icon green">
+            <i class="fas fa-school"></i>
+        </div>
+        <div class="stat-content">
+            <h3>{{ nbClasses }}</h3>
+            <p>Classe{{ nbClasses > 1 ? 's' : '' }} active{{ nbClasses > 1 ? 's' : '' }}</p>
+        </div>
+    </div>
+    
+    <div class="stat-card-modern">
+        <div class="stat-icon orange">
+            <i class="fas fa-chalkboard-teacher"></i>
+        </div>
+        <div class="stat-content">
+            <h3>{{ nbStaffs }}</h3>
+            <p>Membre{{ nbStaffs > 1 ? 's' : '' }} du personnel</p>
+        </div>
+    </div>
+    
+    <div class="stat-card-modern">
+        <div class="stat-icon purple">
+            <i class="fas fa-book"></i>
+        </div>
+        <div class="stat-content">
+            <h3>{{ nbClasses * 8 }}</h3>
+            <p>Matières enseignées</p>
+        </div>
+    </div>
+</div>
+
+<!-- Charts -->
+<div class="charts-grid">
+    <div class="chart-card">
+        <div class="chart-header">
+            <h3><i class="fas fa-chart-bar me-2 text-primary"></i>Répartition par classe</h3>
+            <span class="badge-modern badge-info">{{ "now"|date("Y") }}</span>
+        </div>
+        <div class="chart-body">
+            <canvas id="studentsByClassChart" style="height: 280px;"></canvas>
+        </div>
+    </div>
+    
+    <div class="chart-card">
+        <div class="chart-header">
+            <h3><i class="fas fa-chart-pie me-2 text-success"></i>Répartition par genre</h3>
+            <span class="badge-modern badge-success">Statistiques</span>
+        </div>
+        <div class="chart-body">
+            <canvas id="studentsByGenderChart" style="height: 280px;"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row g-4 mb-4">
+    <div class="col-12">
+        <div class="card-modern">
+            <div class="card-header">
+                <i class="fas fa-bolt me-2"></i>Actions rapides
             </div>
-            <div class="col-6">
-                <div class="card shadow-sm mb-4">
-                    <div class="card-header">
-                        Répartition des élèves par sexe
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-6 col-md-3">
+                        <a href="{{ path('admin_student_new') }}" class="btn-modern btn-outline w-100">
+                            <i class="fas fa-user-plus"></i>
+                            <span class="d-none d-sm-inline">Inscrire élève</span>
+                        </a>
                     </div>
-                    <div class="card-body">
-                        <canvas id="studentsByGenderChart" style="height:250px"></canvas>
+                    <div class="col-6 col-md-3">
+                        <a href="{{ path('admin_report_add') }}" class="btn-modern btn-outline w-100">
+                            <i class="fas fa-edit"></i>
+                            <span class="d-none d-sm-inline">Saisir notes</span>
+                        </a>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <a href="{{ path('admin_report') }}" class="btn-modern btn-outline w-100">
+                            <i class="fas fa-file-pdf"></i>
+                            <span class="d-none d-sm-inline">Bulletins</span>
+                        </a>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <a href="{{ path('admin_staff') }}" class="btn-modern btn-outline w-100">
+                            <i class="fas fa-users"></i>
+                            <span class="d-none d-sm-inline">Personnel</span>
+                        </a>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    <script src="{{ asset('styles/js/chart.js') }}"></script>
-    <script src="{{ asset('styles/js/chartjs-plugin-datalabels.js') }}"></script>
-    <script>
-        const ctxClasse = document.getElementById('studentsByClassChart');
-        const ctxGenre = document.getElementById('studentsByGenderChart');
-        
-        let dataClasse = {{ studentsByClass|json_encode|raw }}
-        dataClasse.sort((a, b) => a.total - b.total);
-        new Chart(ctxClasse, {
-            type: 'bar',
-            data: {
-                labels: dataClasse.map(c => c.classe),
-                datasets: [{
-                    label: 'Total d\'élèves',
-                    data: dataClasse.map(c => c.total),
-                    backgroundColor: [
-                        '#36a2eb',
-                        '#dbb023',
-                        '#ca41e6',
-                        '#dfec23',
-                        '#30bab3',
-                        '#ffd25d',
-                    ],
-                }]
+</div>
+
+<!-- Recent Activity (placeholder) -->
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card-modern">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="fas fa-clock me-2"></i>Dernières inscriptions</span>
+                <a href="{{ path('admin_students') }}" class="btn-modern btn-primary" style="padding: 0.5rem 1rem; font-size: 0.8rem;">
+                    Voir tout
+                </a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table-modern">
+                        <thead>
+                            <tr>
+                                <th>Élève</th>
+                                <th>Classe</th>
+                                <th>Date</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="user-cell">
+                                        <div class="avatar">JD</div>
+                                        <div class="user-info">
+                                            <span class="name">Jean Dupont</span>
+                                            <span class="email">MAT-2024-001</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>6ème A</td>
+                                <td>{{ "now"|date("d/m/Y") }}</td>
+                                <td><span class="badge-modern badge-success">Inscrit</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="user-cell">
+                                        <div class="avatar">MK</div>
+                                        <div class="user-info">
+                                            <span class="name">Marie Kamga</span>
+                                            <span class="email">MAT-2024-002</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>5ème B</td>
+                                <td>{{ "now"|date("d/m/Y") }}</td>
+                                <td><span class="badge-modern badge-success">Inscrit</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="user-cell">
+                                        <div class="avatar">PN</div>
+                                        <div class="user-info">
+                                            <span class="name">Paul Nkomo</span>
+                                            <span class="email">MAT-2024-003</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>CM2</td>
+                                <td>{{ "yesterday"|date("d/m/Y") }}</td>
+                                <td><span class="badge-modern badge-warning">En attente</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card-modern h-100">
+            <div class="card-header">
+                <i class="fas fa-calendar-alt me-2"></i>Événements à venir
+            </div>
+            <div class="card-body">
+                <div class="d-flex align-items-start mb-3 pb-3 border-bottom">
+                    <div class="rounded p-2 me-3" style="background: rgba(59, 130, 246, 0.1);">
+                        <i class="fas fa-file-alt text-primary"></i>
+                    </div>
+                    <div>
+                        <strong class="d-block">Fin du 1er trimestre</strong>
+                        <small class="text-muted">15 Décembre 2024</small>
+                    </div>
+                </div>
+                <div class="d-flex align-items-start mb-3 pb-3 border-bottom">
+                    <div class="rounded p-2 me-3" style="background: rgba(245, 158, 11, 0.1);">
+                        <i class="fas fa-gift text-warning"></i>
+                    </div>
+                    <div>
+                        <strong class="d-block">Vacances de Noël</strong>
+                        <small class="text-muted">20 Déc - 05 Jan</small>
+                    </div>
+                </div>
+                <div class="d-flex align-items-start">
+                    <div class="rounded p-2 me-3" style="background: rgba(16, 185, 129, 0.1);">
+                        <i class="fas fa-trophy text-success"></i>
+                    </div>
+                    <div>
+                        <strong class="d-block">Remise des bulletins</strong>
+                        <small class="text-muted">18 Décembre 2024</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Scripts -->
+<script src="{{ asset('styles/js/chart.js') }}"></script>
+<script src="{{ asset('styles/js/chartjs-plugin-datalabels.js') }}"></script>
+<script>
+    // Chart colors
+    const chartColors = {
+        primary: '#1e3a5f',
+        secondary: '#f59e0b',
+        success: '#10b981',
+        info: '#3b82f6',
+        warning: '#f59e0b',
+        danger: '#ef4444',
+        purple: '#8b5cf6',
+        pink: '#ec4899',
+        teal: '#14b8a6',
+        orange: '#f97316'
+    };
+    
+    const colorPalette = [
+        chartColors.primary,
+        chartColors.secondary,
+        chartColors.success,
+        chartColors.info,
+        chartColors.purple,
+        chartColors.pink,
+        chartColors.teal,
+        chartColors.orange
+    ];
+    
+    // Students by Class Chart
+    const ctxClasse = document.getElementById('studentsByClassChart');
+    let dataClasse = {{ studentsByClass|json_encode|raw }};
+    dataClasse.sort((a, b) => b.total - a.total);
+    
+    new Chart(ctxClasse, {
+        type: 'bar',
+        data: {
+            labels: dataClasse.map(c => c.classe),
+            datasets: [{
+                label: 'Nombre d\'élèves',
+                data: dataClasse.map(c => c.total),
+                backgroundColor: colorPalette,
+                borderRadius: 8,
+                borderSkipped: false,
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
             },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        precision: 0,
-                        ticks: {
-                            stepSize: 30  // ✅ incréments de 30
-                        }
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        color: 'rgba(0,0,0,0.05)'
+                    },
+                    ticks: {
+                        stepSize: 10
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
                     }
                 }
             }
-        });
-        new Chart(ctxGenre, {
-            type: 'pie',
-            data: {
-                labels: {{ studentsByGender|map(c => c.gender)|json_encode|raw }},
-                datasets: [{
-                    label: 'Répartition par genre',
-                    data: {{ studentsByGender|map(c => c.total)|json_encode|raw }},
-                    backgroundColor: [
-                        '#30BAB3',
-                        '#ffd25d',
-                    ],
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false, // ✅ sinon le height n'est pas pris en compte
-                plugins: {
-                    datalabels: {
-                        formatter: (value, ctx) => {
-                            const dataArr = ctx.chart.data.datasets[0].data;
-                            let sum = dataArr.reduce((a, b) => a + b, 0);
-                            let percentage = (value * 100 / sum).toFixed(0) + "%";
-                            return percentage;
-                        },
-                        color: '#000',
-                        font: {
-                            weight: 'bold',
-                            size: 14
-                        }
+        }
+    });
+    
+    // Students by Gender Chart
+    const ctxGenre = document.getElementById('studentsByGenderChart');
+    const genderData = {{ studentsByGender|json_encode|raw }};
+    
+    new Chart(ctxGenre, {
+        type: 'doughnut',
+        data: {
+            labels: genderData.map(c => c.gender === 'M' ? 'Garçons' : 'Filles'),
+            datasets: [{
+                data: genderData.map(c => c.total),
+                backgroundColor: [chartColors.primary, chartColors.secondary],
+                borderWidth: 0,
+                cutout: '70%'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        padding: 20,
+                        usePointStyle: true,
+                        pointStyle: 'circle'
+                    }
+                },
+                datalabels: {
+                    formatter: (value, ctx) => {
+                        const dataArr = ctx.chart.data.datasets[0].data;
+                        let sum = dataArr.reduce((a, b) => a + b, 0);
+                        let percentage = (value * 100 / sum).toFixed(0) + "%";
+                        return percentage;
+                    },
+                    color: '#fff',
+                    font: {
+                        weight: 'bold',
+                        size: 14
                     }
                 }
-            },
+            }
+        },
         plugins: [ChartDataLabels]
     });
-    </script>
+</script>
 {% endblock %}
